@@ -688,3 +688,66 @@ The auditor found no crash paths. The round-9 tests fail on 18ec4bc (4 subtests)
 **What the evidence supports now:** at 33d4a0e, the T22 wrong turn is not reproduced on the E6 bag with up
 to two missed frames and no extra detections. It is reproduced with four missed frames (10 of 420), and with
 three missed frames plus one unconfirmed box (1 of 77).
+
+## Round 10: e87f473 (2026-11-19, Codex, reviewed and adjusted by Claude; local, not pushed)
+
+`sync_fusion_node.py` md5 510ef6d7…
+
+**Changes**
+1. **Newest usable box only.** The newest contradicting box is taken over *usable* boxes only: in the image,
+   more than `lidar_conflict_sep_deg` from the tested bearing, and either ranged or confirmed by another
+   frame. This closes audit finding 1.
+2. **Walk rule removed.** The older-box walk rule is gone, together with `lidar_conflict_speed_mps`,
+   `lidar_conflict_turn_rate` and `lidar_conflict_margin_m`. After change 1 the rule could never decide,
+   and with it gone the constant turn allowance no longer matters.
+3. **Last-fix guard (P4).**
+   - A non-assisted, non-covered `track_with_lidar` cluster more than `lidar_conflict_sep_deg` from the
+     latest fix (the camera fix, or `assist_last` if newer) is refused.
+   - A refusal sets no latch and does not move the gate. It logs `[CONFLICT] last-fix` once per fix.
+   - The parameter `lidar_last_fix_guard` is true by default.
+   - Codex had placed the guard before the memory check, which skipped the `memory-track` latch and failed
+     12 tests. Claude moved it after the memory check.
+4. **Give-way exclusion.** Give-way now excludes only the box being handled, matched on (t, bearing).
+5. **Non-finite range.** A non-finite LiDAR range fails closed.
+
+**Tests**
+- `scripts/check.py` passes 287/287.
+- Four fixtures were adjusted. Their positive controls jump 20° or more from the last camera fix (for example
+  from +3° to +49°, or from +30° to +50°), so the guard now refuses them. In those parts the guard is turned
+  off, with a comment. The first fixture also asserts that with the guard on the jump is refused without a
+  latch.
+- On the 33d4a0e node, six round-10 tests fail by assertion and one with TypeError: the old node has no
+  `exclude_bearing` argument.
+- The assist-chain, covered-branch and genuine-exit positive controls pass on both nodes.
+- **Availability cost:** the +30° → +50° fixture, a genuine exit, is refused when no assist step followed
+  it.
+
+**E6 bag, 420 timings each** (`round10/`; harness `replay_drop2.py` records the md5 of node, controller and
+harness, plus per-run `[CONFLICT] on` counts):
+
+| Case | 026fe17 (robot day) | 33d4a0e | **e87f473** |
+| --- | --- | --- | --- |
+| no drop | **128 / 420** | 0 (132 runs latch) | **0** (132 runs latch) |
+| last one dropped (587.70–.80) | | 0 | **0** |
+| last two (587.55–.80) | | 0 | **0** |
+| last three (587.38–.80) | | 0 | **0** |
+| last four (587.20–.80) | | 10 | **1** (d5 p30) |
+| last three plus one −17° box injected at 587.85 s (cx 460) | | **4** | **0** |
+
+- The 026fe17 control at 420 timings reproduces T22 at 128 timings (30 %), which confirms that this sweep
+  detects the failure.
+- In the injected-box rows the `[CONFLICT]` counts are 0 because `replay_inject.py` does not record them.
+
+**The remaining four-drop case (`round10/trace_e87f473_drop4_d5_p30.txt`).**
+- The last camera fix is at +3.0° (587.072 s).
+- At 587.85 s the scan has a return nearer than the person at +3°. `track_with_lidar` takes the
+  blind_corner (covered) path, which is exempt from the guard by design, and its 40° window accepts a
+  cluster at +36.7° and 1.27 m.
+- **Known limit:** four missed frames, plus something nearer at the person's last bearing.
+
+**Still open:**
+- the full-twin cost of the guard;
+- the read-only items (`[CONFLICT]` shown to the operator, the recovery documented);
+- the −0.75 m/s reverse after a re-lock, and the E6 76.6 s non-motion;
+- re-audit of round 10;
+- the full motion gate.
