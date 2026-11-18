@@ -1,0 +1,119 @@
+[
+ {
+  "bag": "20261115T041627Z_follow_first_short",
+  "t": 1794716202.61,
+  "cmd_wz": 0.0,
+  "dur": 2.22,
+  "scan_wz": 0.015,
+  "ratio": null,
+  "fit": 0.103
+ },
+ {
+  "bag": "20261115T041627Z_follow_first_short",
+  "t": 1794716206.25,
+  "cmd_wz": -0.6,
+  "dur": 0.19,
+  "scan_wz": 0.434,
+  "ratio": 0.723,
+  "fit": 0.058
+ },
+ {
+  "bag": "20261115T041627Z_follow_first_short",
+  "t": 1794716207.71,
+  "cmd_wz": -0.4,
+  "dur": 0.29,
+  "scan_wz": 0.282,
+  "ratio": 0.705,
+  "fit": 0.067
+ },
+ {
+  "bag": "20261115T041627Z_follow_first_short",
+  "t": 1794716208.35,
+  "cmd_wz": -0.24,
+  "dur": 0.19,
+  "scan_wz": 0.0,
+  "ratio": 0.0,
+  "fit": 0.077
+ },
+ {
+  "bag": "20261115T041627Z_follow_first_short",
+  "t": 1794716211.15,
+  "cmd_wz": 0.0,
+  "dur": 1.54,
+  "scan_wz": 0.0,
+  "ratio": null,
+  "fit": 0.137
+ },
+ {
+  "bag": "20261115T041627Z_follow_first_short",
+  "t": 1794716221.18,
+  "cmd_wz": 0.0,
+  "dur": 1.54,
+  "scan_wz": 0.0,
+  "ratio": null,
+  "fit": 0.14
+ },
+ {
+  "bag": "20261115T043413Z_slam_map_1115",
+  "t": 1794717256.4,
+  "cmd_wz": -0.0,
+  "dur": 2.02,
+  "scan_wz": 0.024,
+  "ratio": null,
+  "fit": 0.167
+ },
+ {
+  "bag": "20261115T043413Z_slam_map_1115",
+  "t": 1794717258.36,
+  "cmd_wz": -0.6,
+  "dur": 1.83,
+  "scan_wz": 0.51,
+  "ratio": 0.851,
+  "fit": 0.163
+ },
+ {
+  "bag": "20261115T043413Z_slam_map_1115",
+  "t": 1794717262.32,
+  "cmd_wz": -0.6,
+  "dur": 2.89,
+  "scan_wz": 0.38,
+  "ratio": 0.634,
+  "fit": 0.17
+ },
+ {
+  "bag": "20261115T043413Z_slam_map_1115",
+  "t": 1794717266.34,
+  "cmd_wz": -0.6,
+  "dur": 2.02,
+  "scan_wz": 0.524,
+  "ratio": 0.874,
+  "fit": 0.164
+ },
+ {
+  "bag": "20261115T043413Z_slam_map_1115",
+  "t": 1794717352.24,
+  "cmd_wz": -0.0,
+  "dur": 3.28,
+  "scan_wz": 0.0,
+  "ratio": null,
+  "fit": 0.019
+ },
+ {
+  "bag": "20261115T060903Z_e6_session",
+  "t": 1794723544.09,
+  "cmd_wz": 0.0,
+  "dur": 2.41,
+  "scan_wz": 0.007,
+  "ratio": null,
+  "fit": 0.04
+ },
+ {
+  "bag": "20261115T060903Z_e6_session",
+  "t": 1794723553.48,
+  "cmd_wz": 0.0,
+  "dur": 2.12,
+  "scan_wz": 0.0,
+  "ratio": null,
+  "fit": 0.051
+ }
+]

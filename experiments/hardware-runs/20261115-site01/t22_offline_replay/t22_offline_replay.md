@@ -569,3 +569,122 @@ CI jobs pass.
   - a review of the −0.75 m/s reverse after a re-lock;
   - a read-only run with a person side-stepping and leaving the image;
   - the full motion gate.
+
+## Round 9: probe, measured yaw and independent audit (2026-11-19)
+
+Code under test is `sync_fusion_node.py` at 33d4a0e (md5 6ce30e56…) and 18ec4bc (md5 137be17f…). The bag is
+`20261115T060903Z_e6_session`. The harness is `round9_probe/replay_drop.py` (md5 7c362cc4…), which is
+`offline_replay.py` plus `--drop A B`. A drop removes the centroid messages whose bag-relative time falls in
+[A, B]. The tools and outputs are in `round9_probe/` and `yaw_measured/`. No robot was used, and nothing was
+sent to the motors.
+
+### Why the three-drop case passes at 33d4a0e: by chance, not by a rule
+
+`round9_probe/patch.py` wraps `try_sync_from_yolo`, `assist_with_lidar`, `track_with_lidar` and
+`_rejected_box_conflicts`. It logs the gate state and the memory at every call. The traces are
+`trace_drop3_{18ec4bc,33d4a0e}_{d55_p85,d60_p90}.txt`, with boxes dropped in 587.38–587.80.
+
+1. **586.9–587.1 s.** The memory holds three background-ranged (inf) boxes at +24.2°, +21.9° and +17.0°.
+   - At 33d4a0e, the newest contradicting box is +24.2°. +21.9° confirms it, so it blocks the assist and the
+     gate stays at +7.5°.
+   - At 18ec4bc, the newest box overall is +17.0°. That is within 20° of the cluster, so the walk rule
+     decides, and the assist moves the gate to −4.6°.
+2. **587.12 and 587.29 s.** Both versions accept camera boxes, but the gates leave in different states: −7.4°
+   at 33d4a0e and −4.4° at 18ec4bc.
+3. **587.405 s onward.**
+   - At 33d4a0e, the assist finds the person's own cluster (−16.8°) inside its window. It follows the person
+     out of the image on the correct side, to −63°.
+   - At 18ec4bc, the cluster is outside the window around −4.4°. The assist returns None from then on, and
+     at 588.005 s `track_with_lidar` takes the +30° cluster at 1.26 m, which is the wrong-way turn.
+
+No rule blocks a wrong publish in the 33d4a0e run. A different gate state upstream simply avoids it, so the
+three-drop "0 of 420" is not evidence that T22 is fixed.
+
+**Four drops, 420 timings (`sweep_33d4a0e_drop4_droplate.txt`):**
+
+| Boxes dropped | 33d4a0e wrong turns | `/synced_target` total |
+| --- | --- | --- |
+| last four (587.20–587.80) | **10 / 420** (d5–d30, at 587.66–588.06 s) | 72915 |
+| last two again (587.50–587.80) | 0 / 420 | 78408 |
+
+**Known limit P4 is open at 33d4a0e.** With the −6.9° box missing as well, nothing contradicts the drifted
+track.
+
+### Measured yaw rate (`yaw_measured/`)
+
+- **`/odom` cannot be used as measured yaw.** It exists only in the SLAM bag (joystick driving), and its yaw
+  rate equals the command exactly: the twist is 0.600 at command 0.6, and the measured/command median is
+  1.000. The bridge appears to integrate the command, not the encoders.
+- **Scan matching instead.** The rotation is the circular shift of consecutive `/scan` frames that
+  minimises the clipped range difference, accumulated in steps of about 0.3 s (`yaw_win.py`):
+
+| Window | Command | Scan-measured |
+| --- | --- | --- |
+| SLAM bag, in place, 3 turns | 0.6 rad/s | 0.48–0.53 rad/s (about 85 %) |
+| E6 session 16.4–17.6 s, turning while driving forward | 0.8 rad/s | 0.72 rad/s over 1.06 s; 0.62–0.79 over 0.3–0.4 s sub-windows |
+| first follow 0.0–1.2 s | 0.6–0.8 rad/s | 0.51–0.59 rad/s |
+| idle (no command) | 0 | 0.00–0.02 rad/s |
+
+- **No window exceeds the 0.8 rad/s allowance.** The constant does not under-allow. It over-allows by up to
+  about 20 %, which makes the older-box walk rule slightly permissive.
+- **Recommendation:** derive the allowance from `follow_stop`'s angular limit (or a measured yaw rate), not
+  from a separate constant.
+- **Open:** in the E6 session at 76.6–77.6 s, `/cmd_vel` asks for vx −0.75 with wz +0.8 for about 1 s. Over
+  that time the scan shows no rotation, and the front range stays at 4.04–4.12 m, so the robot did not move.
+  The cause is unknown (bridge state, watchdog or drive fault). It must be explained before the reverse
+  after a re-lock is reviewed.
+
+### Independent audit of 33d4a0e (safety-auditor, 2026-11-19)
+
+**Verdict:**
+- **Read-only run with the drive physically disabled:** approve with changes.
+- **Motion:** NO-GO.
+- **"T22 fixed offline":** needs evidence.
+
+**Findings:**
+1. **High. q6 is only half closed.**
+   - **Mechanism:** `newest_time` is taken before the unranged-confirmation filter. An unconfirmed unranged
+     (or background-ranged) contradicting box becomes the "newest" and is then skipped, so the real ranged
+     contradiction falls back to the walk timer.
+   - **Reproduction:** end to end on the E6 bag (`round9_probe/auditor_replay_inject.py`). The boxes in
+     587.38–587.80 are dropped and one box is injected at 587.85 s, cx 460 (−17°). With d20 p75, the
+     result is cx 0 and wz +0.8 at 587.995 s, which is T22. It happens at 1 of 77 timings.
+   - **Fix checked as a mutation:** take the newest only over contradicting boxes that are ranged or
+     confirmed. This gives 0 of 77. It breaks only `tests/test_walk_up.py:348`, which encodes the demotion,
+     and it leaves the older-box walk rule effectively dead.
+2. **Medium. Evidence.**
+   - The drop harness and the 420-timing driver were not committed. They are committed in this round
+     (`round9_probe/`).
+   - The sweep JSONs lack the code hash, the parameters, the bag md5 and per-run `[CONFLICT]` counts.
+   - There is no 420-timing control on 026fe17.
+   - At the default timings the gate simply follows the person, so most runs never exercise the new rule.
+3. **Medium. Availability.**
+   - The latch lasts about 60 s (587.995 to 648.245 s).
+   - An old contradicting box now blocks at any age up to `lidar_track_max_s`.
+   - Give-way is blocked by any contradicting box since the last fix.
+   - The first command after recovery is still the unreviewed −0.75 m/s reverse.
+4. **Low.** `exclude_time` skips every box of the same frame, not only the box being handled.
+5. **Low.** With a non-finite LiDAR range, a skipped newest box returns None (fail open). No current caller
+   passes one.
+
+The auditor found no crash paths. The round-9 tests fail on 18ec4bc (4 subtests), and `check.py` passes
+283/283 at 33d4a0e.
+
+**Required before a read-only run:**
+- the drive physically disabled;
+- `follow_allowed` not remapped;
+- `[CONFLICT]` visible to the operator;
+- the recovery documented;
+- preferably the finding-1 fix, with a test that fails on 33d4a0e.
+
+**Required before any motion:**
+- finding 1 fixed and the walk rule resolved;
+- the evidence with hashes and per-run conflict counts, plus a 026fe17 control at 420 timings;
+- P4 (four drops, 10 of 420) addressed, for example by the last-accepted-bearing guard;
+- the reverse reviewed, and the 76.6 s non-motion explained;
+- the measured-yaw allowance;
+- the full motion gate.
+
+**What the evidence supports now:** at 33d4a0e, the T22 wrong turn is not reproduced on the E6 bag with up
+to two missed frames and no extra detections. It is reproduced with four missed frames (10 of 420), and with
+three missed frames plus one unconfirmed box (1 of 77).
