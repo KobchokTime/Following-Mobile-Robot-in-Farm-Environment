@@ -457,10 +457,8 @@ class SyncFusionNode(Node):
         self.declare_parameter('lidar_track_max_s', 5.0)    # give up after this long without the camera
         self.declare_parameter('lidar_conflict_sep_deg', 20.0)
         self.declare_parameter('lidar_conflict_behind_m', 1.5)
-        self.declare_parameter('lidar_conflict_speed_mps', 1.5)
-        self.declare_parameter('lidar_conflict_turn_rate', 0.8)
-        self.declare_parameter('lidar_conflict_margin_m', 0.1)
         self.declare_parameter('lidar_conflict_confirm_s', 0.5)
+        self.declare_parameter('lidar_last_fix_guard', True)
         self.declare_parameter('lidar_edge_deg', 8.0)  # only when last seen this close to the image edge
         self.declare_parameter('lidar_scan_max_age_s', 0.3)  # older scans are never used to track
         # a box's range from the LiDAR cluster centred on it, not the nearest return in its sector
@@ -519,17 +517,12 @@ class SyncFusionNode(Node):
         self.lidar_conflict_sep = math.radians(float(
             self.get_parameter('lidar_conflict_sep_deg').value))
         self.lidar_conflict_behind = float(self.get_parameter('lidar_conflict_behind_m').value)
-        self.lidar_conflict_speed = float(self.get_parameter('lidar_conflict_speed_mps').value)
-        self.lidar_conflict_turn_rate = float(self.get_parameter('lidar_conflict_turn_rate').value)
-        self.lidar_conflict_margin = float(self.get_parameter('lidar_conflict_margin_m').value)
         self.lidar_conflict_confirm = float(self.get_parameter('lidar_conflict_confirm_s').value)
+        self.lidar_last_fix_guard = bool(self.get_parameter('lidar_last_fix_guard').value)
         if not math.isfinite(self.lidar_conflict_sep) or self.lidar_conflict_sep <= 0.0 \
                 or self.lidar_conflict_sep >= math.radians(self.camera_hfov_deg):
             raise ValueError('lidar_conflict_sep_deg must be finite, > 0, and < camera_hfov_deg')
         for name, value in (('lidar_conflict_behind_m', self.lidar_conflict_behind),
-                            ('lidar_conflict_speed_mps', self.lidar_conflict_speed),
-                            ('lidar_conflict_turn_rate', self.lidar_conflict_turn_rate),
-                            ('lidar_conflict_margin_m', self.lidar_conflict_margin),
                             ('lidar_conflict_confirm_s', self.lidar_conflict_confirm)):
             if not math.isfinite(value) or value < 0.0:
                 raise ValueError(f'{name} must be finite and >= 0')
@@ -562,12 +555,11 @@ class SyncFusionNode(Node):
              'lidar_assist_speed_mps': self.assist_speed, 'occluded_gap_m': self.occl_gap,
              'lidar_conflict_sep_deg': math.degrees(self.lidar_conflict_sep),
              'lidar_conflict_behind_m': self.lidar_conflict_behind,
-             'lidar_conflict_speed_mps': self.lidar_conflict_speed,
-             'lidar_conflict_turn_rate': self.lidar_conflict_turn_rate,
-             'lidar_conflict_margin_m': self.lidar_conflict_margin,
-             'lidar_conflict_confirm_s': self.lidar_conflict_confirm}.items())))
+             'lidar_conflict_confirm_s': self.lidar_conflict_confirm,
+             'lidar_last_fix_guard': float(self.lidar_last_fix_guard)}.items())))
         self.last_camera_fix = None  # time of the last camera detection accepted as the target
         self.last_camera_bearing = 0.0
+        self.last_fix_guard_logged = None
         # Once an in-image box contradicts a LiDAR-only edge prediction, do not let LiDAR
         # keep commanding toward that edge. Resume only after the camera gate accepts a fix.
         self.camera_lidar_conflict = False
@@ -759,6 +751,20 @@ class SyncFusionNode(Node):
             self._set_camera_lidar_conflict(True, 'memory-track', box_b, box_r, bearing,
                                             age=age, distance=d, newest=newest)
             return
+        # after the memory check, so a contradicted track still latches memory-track; this only refuses
+        # a jump away from the latest fix that no remembered box contradicts (P4: four missed frames)
+        if assisted is None and self.covered_fix != self.last_camera_fix and self.lidar_last_fix_guard:
+            fix = (self.last_camera_fix, self.last_camera_bearing, 'camera')
+            if self.assist_last is not None and self.assist_last[0] > fix[0]:
+                fix = (self.assist_last[0], self.assist_last[1], 'assist')
+            fix_time, fix_bearing, fix_source = fix
+            if abs(bearing - fix_bearing) > self.lidar_conflict_sep:
+                if self.last_fix_guard_logged != fix_time:
+                    self.get_logger().info(f'[CONFLICT] last-fix cluster={math.degrees(bearing):.1f}deg '
+                                           f'fix={math.degrees(fix_bearing):.1f}deg age={now - fix_time:.3f}s '
+                                           f'source={fix_source}')
+                    self.last_fix_guard_logged = fix_time
+                return
         if assisted is None:
             self.gate.accept_lidar(now, bearing, rng)
         # the image edge on the target's side: the controller turns that way at its full turn rate. A target
@@ -773,7 +779,8 @@ class SyncFusionNode(Node):
         _, cy, _, _ = self.last_target
         self.publish_synced(cx, cy, rng, sector, 0.0)
 
-    def _rejected_box_conflicts(self, now, lidar_bearing, exclude_time=None, lidar_range=None):
+    def _rejected_box_conflicts(self, now, lidar_bearing, exclude_time=None, lidar_range=None,
+                                exclude_bearing=None):
         """Whether a recent rejected in-image box contradicts this LiDAR bearing."""
         if self.last_camera_fix is None:
             return False
@@ -784,16 +791,11 @@ class SyncFusionNode(Node):
         self.rejected_camera_boxes = [entry for entry in self.rejected_camera_boxes
                                       if entry[0] >= self.last_camera_fix
                                       and now - entry[0] <= self.lidar_max]
-        entries = [entry for entry in self.rejected_camera_boxes if entry[0] != exclude_time]
-        # newest among the boxes that contradict this bearing: a newer box near the (drifted) track, such as a
-        # false positive or a bystander the track drifted onto, must not demote the real contradiction to the
-        # walk timer (round-8 audit, finding 1)
-        newest_time = max((t_box for t_box, box_bearing, _ in entries
-                           if abs(box_bearing) < half_fov
-                           and abs(box_bearing - lidar_bearing) > self.lidar_conflict_sep), default=None)
+        entries = [entry for entry in self.rejected_camera_boxes
+                   if not (entry[0] == exclude_time and
+                           (exclude_bearing is None or entry[1] == exclude_bearing))]
+        usable = []
         for t_box, box_bearing, box_range in entries:
-            if t_box == exclude_time:
-                continue
             if abs(box_bearing) >= half_fov or abs(box_bearing - lidar_bearing) <= self.lidar_conflict_sep:
                 continue
             if not math.isfinite(box_range):
@@ -802,25 +804,20 @@ class SyncFusionNode(Node):
                                 for other_t, other_b, _ in self.rejected_camera_boxes)
                 if not confirmed:
                     continue
-            age = now - t_box
-            newest = t_box == newest_time
-            if lidar_range is None or not math.isfinite(lidar_range):
-                if newest:
-                    return box_bearing, box_range, age, 0.0, True
-                continue
-            ranges = [lidar_range]
-            if math.isfinite(box_range) and box_range <= lidar_range + self.lidar_conflict_behind:
-                ranges.append(box_range)
-            d = min(math.hypot(r * math.cos(box_bearing) - lidar_range * math.cos(lidar_bearing),
-                               r * math.sin(box_bearing) - lidar_range * math.sin(lidar_bearing))
-                    for r in ranges)
-            if newest:
-                return box_bearing, box_range, age, d, True
-            feasible = (self.lidar_conflict_speed + self.lidar_conflict_turn_rate * lidar_range) * age \
-                + self.lidar_conflict_margin
-            if d > feasible:
-                return box_bearing, box_range, age, d, False
-        return None
+            usable.append((t_box, box_bearing, box_range))
+        if not usable:
+            return None
+        t_box, box_bearing, box_range = max(usable, key=lambda entry: entry[0])
+        age = now - t_box
+        if lidar_range is None or not math.isfinite(lidar_range):
+            return box_bearing, box_range, age, 0.0, True
+        ranges = [lidar_range]
+        if math.isfinite(box_range) and box_range <= lidar_range + self.lidar_conflict_behind:
+            ranges.append(box_range)
+        d = min(math.hypot(r * math.cos(box_bearing) - lidar_range * math.cos(lidar_bearing),
+                           r * math.sin(box_bearing) - lidar_range * math.sin(lidar_bearing))
+                for r in ranges)
+        return box_bearing, box_range, age, d, True
 
     def _set_camera_lidar_conflict(self, active, reason=None, box_bearing=None, box_range=None,
                                    lidar_bearing=None, age=None, distance=None, newest=None):
@@ -934,7 +931,8 @@ class SyncFusionNode(Node):
                 target_bearing = camera_bearing_rad(self.last_target[0], self.image_width,
                                                     self.camera_hfov_deg)
                 conflict = self._rejected_box_conflicts(ty, target_bearing, exclude_time=ty,
-                                                        lidar_range=self.last_target[3])
+                                                        lidar_range=self.last_target[3],
+                                                        exclude_bearing=bearing)
                 if conflict:
                     box_b, box_r, age, d, newest = conflict
                     self._set_camera_lidar_conflict(True, 'memory-track', box_b, box_r, target_bearing,

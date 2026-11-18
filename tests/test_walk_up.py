@@ -137,6 +137,12 @@ class WalkUpTest(unittest.TestCase):
         node.scan_time = 2.4
         before = len(node.published)
         node.track_with_lidar()
+        self.assertEqual(len(node.published), before)  # +49 deg is 46 deg from the +3 deg fix: last-fix guard
+        self.assertFalse(node.camera_lidar_conflict)  # refused without a latch
+        # precondition for the memory rule: the jump from the last camera fix is over lidar_conflict_sep_deg, so
+        # the round-10 last-fix guard would refuse it; that guard is tested on its own
+        node.lidar_last_fix_guard = False
+        node.track_with_lidar()
         self.assertEqual(len(node.published), before + 1)
         self.assertEqual(node.published[-1][0], 0.0)
 
@@ -175,6 +181,9 @@ class WalkUpTest(unittest.TestCase):
         self.assertGreaterEqual(abs(predicted), node.edge_rad)
         self.assertLessEqual(abs(1.8 - node.scan_time), node.scan_max_age)
         self.assertIsNotNone(_load().lidar_track(node.scan_points, predicted, pr, math.radians(25), 0.5))
+        # precondition for the memory rule: the jump from the last camera fix is over lidar_conflict_sep_deg, so
+        # the round-10 last-fix guard would refuse it; that guard is tested on its own
+        node.lidar_last_fix_guard = False
         node.track_with_lidar()
         self.assertFalse(node.camera_lidar_conflict)
         self.assertTrue(node.published)
@@ -278,12 +287,97 @@ class WalkUpTest(unittest.TestCase):
             with self.subTest(behind=value), self.assertRaises(ValueError):
                 make_node(lidar_conflict_behind_m=value)
 
-    def test_new_conflict_parameters_require_finite_nonnegative_values(self):
+    def test_removed_walk_parameters_are_absent_and_last_fix_guard_is_listed(self):
+        _, node = make_node()
         for name in ('lidar_conflict_speed_mps', 'lidar_conflict_turn_rate',
-                     'lidar_conflict_margin_m', 'lidar_conflict_confirm_s'):
-            for value in (-0.01, float('nan'), float('inf')):
-                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
-                    make_node(**{name: value})
+                     'lidar_conflict_margin_m'):
+            self.assertNotIn(name, node.parameters)
+        self.assertTrue(node.parameters['lidar_last_fix_guard'])
+        gate_line = next(line for line in node.logs if line.startswith('[GATE]'))
+        self.assertIn('lidar_last_fix_guard=1', gate_line)
+        self.assertNotIn('lidar_conflict_speed_mps', gate_line)
+        self.assertNotIn('lidar_conflict_turn_rate', gate_line)
+        self.assertNotIn('lidar_conflict_margin_m', gate_line)
+
+    def test_unconfirmed_newest_box_does_not_demote_robot_day_conflict(self):
+        real = [(1.2, -6.9, 0.92), (1.365, -17.3, 0.89),
+                (1.567, -26.6, 0.89), (1.721, -30.5, 0.87)]
+        extras = ((1.821, 5.0, math.inf), (1.821, 7.0, math.inf),
+                  (2.051, -17.0, math.inf))
+        for extra in extras:
+            with self.subTest(extra=extra):
+                _, node = make_node(lidar_assist=False)
+                node.gate.accept(0.0, 0.0, 0.92)
+                node.gate.accept(1.2, 0.0, 0.92)
+                node.last_camera_fix, node.last_camera_bearing = 1.2, math.radians(27.9)
+                node.last_target = (320, 240, 4, 0.92)
+                node.rejected_camera_boxes = [(t, math.radians(b), r) for t, b, r in real + [extra]]
+                now = extra[0] + 0.195
+                node.gate.bearing, node.gate.range, node.gate.t = math.radians(27.9), 0.92, now
+                node.gate.bearing_rate = node.gate.range_rate = 0.0
+                node.now_sec = lambda: now
+                node.scan_points = [(math.radians(b), 0.92) for b in range(21, 36)]
+                node.scan_time = now
+                node.track_with_lidar()
+                self.assertEqual(node.published, [])
+                self.assertTrue(node.camera_lidar_conflict)
+                self.assertIn('reason=memory-track', next(x for x in node.logs if x.startswith('[CONFLICT] on')))
+
+    def test_nonfinite_lidar_range_returns_older_ranged_contradiction(self):
+        _, node = make_node(lidar_assist=False)
+        node.last_camera_fix = 0.0
+        node.rejected_camera_boxes = [(1.0, math.radians(-30), 0.9),
+                                      (1.1, math.radians(5), math.inf)]
+        conflict = node._rejected_box_conflicts(1.2, math.radians(30), lidar_range=float('nan'))
+        self.assertIsNotNone(conflict)
+        self.assertAlmostEqual(math.degrees(conflict[0]), -30.0)
+
+    def test_same_frame_give_way_excludes_only_handled_box(self):
+        _, node = make_node(lidar_assist=False)
+        node.last_camera_fix = 1.0
+        node.rejected_camera_boxes = [(1.2, math.radians(-30), 0.9),
+                                      (1.2, math.radians(-5), 0.9)]
+        conflict = node._rejected_box_conflicts(1.3, math.radians(30), exclude_time=1.2,
+                                                exclude_bearing=math.radians(-5), lidar_range=0.9)
+        self.assertIsNotNone(conflict)
+        self.assertAlmostEqual(math.degrees(conflict[0]), -30.0)
+
+    def test_last_fix_guard_blocks_nonassisted_drift_once_and_can_be_disabled(self):
+        _, node = make_node(lidar_assist=False)
+        node.gate.accept(0.0, 0.0, 0.9)
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(37), 0.9, 2.0
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(2.6)
+        node.last_target = (320, 240, 4, 0.9)
+        node.now_sec = lambda: 2.0
+        node.scan_points = [(math.radians(b), 0.9) for b in range(30, 45)]
+        node.scan_time = 2.0
+        gate_before = (node.gate.bearing, node.gate.range, node.gate.t)
+        node.track_with_lidar()
+        self.assertEqual(node.published, [])
+        self.assertFalse(node.camera_lidar_conflict)
+        self.assertEqual((node.gate.bearing, node.gate.range, node.gate.t), gate_before)
+        self.assertEqual(sum('[CONFLICT] last-fix' in x for x in node.logs), 1)
+        node.track_with_lidar()
+        self.assertEqual(sum('[CONFLICT] last-fix' in x for x in node.logs), 1)
+        node.lidar_last_fix_guard = False
+        node.track_with_lidar()
+        self.assertTrue(node.published)
+
+    def test_latest_assist_fix_allows_following_cluster(self):
+        _, node = make_node(lidar_assist=False)
+        node.gate.accept(0.0, 0.0, 0.9)
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(-30), 0.9, 1.6
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        node.last_camera_fix, node.last_camera_bearing = 1.2, math.radians(-7)
+        node.assist_last = (1.5, math.radians(-27.4), 0.9)
+        node.last_target = (320, 240, 4, 0.9)
+        node.now_sec = lambda: 1.8
+        node.scan_points = [(math.radians(b), 0.9) for b in range(-37, -23)]
+        node.scan_time = 1.8
+        node.track_with_lidar()
+        self.assertTrue(node.published)
+        self.assertFalse(any('[CONFLICT] last-fix' in x for x in node.logs))
 
     def test_newest_zigzag_box_blocks_even_when_walk_feasible(self):
         _, node = make_node(lidar_assist=False)
@@ -345,24 +439,16 @@ class WalkUpTest(unittest.TestCase):
                 line = next(item for item in node.logs if item.startswith('[CONFLICT] on'))
                 self.assertIn('newest=1', line)
 
-    def test_older_box_uses_turn_allowance_but_still_requires_separation(self):
-        # The older-box walk rule applies only when the newest contradicting box is skipped: here an unranged
-        # box at -30 deg with no confirming box within 20 deg (the +5 deg box is 35 deg away).
+    def test_unconfirmed_newest_box_does_not_demote_older_usable_conflict(self):
         _, node = make_node(lidar_assist=False)
         node.last_camera_fix = 0.0
         node.last_target = (320, 240, 4, 0.95)
         node.rejected_camera_boxes = [(1.15, math.radians(5), 0.95),
                                       (1.2, math.radians(-30), math.inf)]
-        # +5 deg is 25 deg from the +30 deg cluster and about 0.41 m from it, 0.15 s old: feasible only with
-        # the turn allowance (1.5 + 0.8 * 0.95) * 0.15 + 0.1 = 0.44 m
-        self.assertIsNone(node._rejected_box_conflicts(1.3, math.radians(30), lidar_range=0.95))
-        node.lidar_conflict_turn_rate = 0.0
         conflict = node._rejected_box_conflicts(1.3, math.radians(30), lidar_range=0.95)
         self.assertIsNotNone(conflict)
         self.assertAlmostEqual(math.degrees(conflict[0]), 5.0)
-        self.assertFalse(conflict[4])  # decided by the older-box walk rule, not as the newest box
-        node.lidar_conflict_sep = math.radians(26)  # +5 deg no longer contradicts +30 deg
-        self.assertIsNone(node._rejected_box_conflicts(1.3, math.radians(30), lidar_range=0.95))
+        self.assertTrue(conflict[4])
 
     def test_newer_box_near_the_drifted_track_does_not_demote_the_real_contradiction(self):
         # Round-8 audit finding 1: robot-day boxes, then a newer rejected box near the drifted +27.9 deg track
@@ -455,32 +541,6 @@ class WalkUpTest(unittest.TestCase):
         self.assertIn(f'lidar_bearing={math.degrees(candidate[0]):.1f}deg', line)
         self.assertIn('newest=1', line)
 
-    def test_walk_speed_feasibility_blocks_same_zigzag_geometry_after_0_1_seconds(self):
-        _, node = make_node(lidar_assist=False)
-        node.gate.accept(0.0, 0.0, 1.0)
-        node.gate.accept(1.0, 0.0, 1.0)
-        node.gate.bearing, node.gate.range, node.gate.t = math.radians(29.1), 0.85, 1.1
-        node.gate.bearing_rate = node.gate.range_rate = 0.0
-        # last camera fix 0.7 s: the LiDAR track is allowed (more than lidar_track_after_s ago); box at 1.0 s
-        node.last_camera_fix, node.last_camera_bearing = 0.7, math.radians(-5.0)
-        node.last_target = (320, 240, 4, 1.0)
-        node.recent_ranges = [(0.7, 1.0)]
-        node.rejected_camera_boxes = [(1.0, math.radians(-7.2), 1.66)]
-        node.now_sec = lambda: 1.1
-        node.scan_points = [(math.radians(deg), 0.85) for deg in range(22, 37)]
-        node.scan_time = 1.1
-        self.assertGreaterEqual(1.1 - node.last_camera_fix, node.lidar_after)
-        self.assertGreaterEqual(abs(node.gate._predict(1.1)[0]), node.edge_rad)
-        self.assertIsNotNone(_load().lidar_track(node.scan_points, math.radians(29.1), 0.85,
-                                                 math.radians(25), 0.5))
-        before = len(node.published)
-        node.track_with_lidar()
-        self.assertEqual(len(node.published), before)
-        self.assertTrue(node.camera_lidar_conflict)
-        conflict_line = next(line for line in node.logs if line.startswith('[CONFLICT] on'))
-        self.assertIn('age=', conflict_line)
-        self.assertIn(' d=', conflict_line)
-
     def test_single_unranged_box_does_not_latch_but_second_nearby_frame_does(self):
         _, node = make_node(lidar_assist=False)
         node.gate.accept(0.0, 0.0, 1.0)
@@ -514,6 +574,9 @@ class WalkUpTest(unittest.TestCase):
         node.scan_points = [(math.radians(deg), 0.95) for deg in range(42, 56)]
         node.scan_time = 1.8
         before = len(node.published)
+        # precondition for the memory rule: the jump from the last camera fix is over lidar_conflict_sep_deg, so
+        # the round-10 last-fix guard would refuse it; that guard is tested on its own
+        node.lidar_last_fix_guard = False
         node.track_with_lidar()
         self.assertEqual(len(node.published), before + 1)
         self.assertFalse(node.camera_lidar_conflict)
@@ -734,6 +797,9 @@ class WalkUpTest(unittest.TestCase):
         self.assertTrue(any(0.15 <= width <= 0.8 and abs(b - predicted_bearing) <= math.radians(25.0)
                             and abs(r - predicted_range) <= 0.5
                             for b, r, width in clusters), clusters)
+        # precondition for the memory rule: the jump from the last camera fix is over lidar_conflict_sep_deg, so
+        # the round-10 last-fix guard would refuse it; that guard is tested on its own
+        node.lidar_last_fix_guard = False
         node.track_with_lidar()
         self.assertTrue(node.published, 'edge-track precondition should publish before the conflict latch')
         self.assertEqual(node.published[-1][0], 0.0)  # +35 deg is clamped to the left image edge
