@@ -14,5 +14,12 @@ LID="ros2 launch ydlidar_ros2_driver x3_ydlidar_launch.py params_file:=/home/yak
 LIDAR_TF="lidar_angle_offset_deg:=6.2 lidar_angle_sign:=-1.0"
 STEER="${1:-sector}"
 case "$STEER" in sector|bearing) ;; *) echo "steer must be sector or bearing"; exit 2 ;; esac
+# MODEL_PATH=<folder> switches the YOLO OpenVINO model (step 2b: the 320 px export). Default: launch default.
+MODEL_ARG=""
+if [ -n "$MODEL_PATH" ]; then
+  [ -f "$MODEL_PATH/metadata.yaml" ] || { echo "no metadata.yaml in MODEL_PATH=$MODEL_PATH"; exit 1; }
+  MODEL_ARG="model_path:=${MODEL_PATH%/}/"
+  echo "YOLO model: $MODEL_PATH"
+fi
 exec ros2 launch ros2_yolo_ws/launch/follow_bringup.launch.py bridge:=false $LIDAR_TF \
-     steer_mode:=$STEER camera_cmd:="$CAM" lidar_cmd:="$LID"
+     steer_mode:=$STEER $MODEL_ARG camera_cmd:="$CAM" lidar_cmd:="$LID"

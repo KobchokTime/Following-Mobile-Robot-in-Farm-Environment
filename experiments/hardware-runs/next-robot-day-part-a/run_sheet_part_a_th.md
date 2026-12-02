@@ -22,9 +22,10 @@ branch นี้**ยังไม่มีการแก้ทิศเดิ�
 
 | # | ทำอะไร | เวลา |
 | --- | --- | --- |
-| 0 | เตรียมหุ่น: ดิสก์, checkout, recorder, imports + บันทึก spec เครื่อง | 25 นาที |
-| 1 | เปิดระบบ + `lidar_health` + เช็คมุมเยื้อง 6.2° | 10 นาที |
+| 0 | `setup_robot_day.sh` + บันทึก spec เครื่อง | 10 นาที |
+| 1 | เปิดระบบ + `lidar_health` + เปิด `cpu_log` + เช็คมุมเยื้อง 6.2° | 10 นาที |
 | 2 | E3: 7 ระยะ × หันหน้า/หันหลัง (14 รอบ) | 15 นาที |
+| 2b | E3 ซ้ำด้วยโมเดล YOLO 320 px (14 รอบ) | 15 นาที |
 | 3 | E1: จุดเทป 21 จุด | 45 นาที |
 | 4 | E4: คน 2 คน 6 แบบ | 30 นาที |
 | 5 | T22 แบบหุ่นไม่ขยับ: ก้าวข้างและเดินออกนอกภาพ (8 รอบ) | 20 นาที |
@@ -35,12 +36,22 @@ E3 ทำก่อน E1 เพราะผล E3 บอกว่าที่ 0.
 
 ## 0. เตรียมหุ่น
 
+ของที่ต้องทำก่อนวันจริงอยู่ใน [`pre_field_checklist_th.md`](pre_field_checklist_th.md) ใบบันทึกอยู่ใน [`field_log_th.md`](field_log_th.md)
+
+**ทางหลัก: คำสั่งเดียว** สคริปต์จะเช็คดิสก์, สร้าง checkout `33d4a0e`, เปลี่ยน recorder เป็น sqlite3,
+copy เครื่องมือทั้งหมดจาก git มาไว้ที่ `~`, เช็ค imports และแสดงรายการโมเดล YOLO ที่มีในเครื่อง
+รันซ้ำได้ ไม่ลบอะไร และไม่เปิดบริดจ์ ครั้งแรกต้อง copy สคริปต์ตัวนี้ไปที่หุ่นเองก่อน (ครั้งต่อไปสคริปต์จะ copy ตัวเองมาให้):
+
 ```bash
-df -h /
+git -C ~/robot-follow-clean-20261107 fetch origin claude/robot-day-part-a
+git -C ~/robot-follow-clean-20261107 show origin/claude/robot-day-part-a:experiments/hardware-runs/next-robot-day-part-a/setup_robot_day.sh > ~/setup_robot_day.sh
+chmod +x ~/setup_robot_day.sh && ~/setup_robot_day.sh
 ```
 
-- ☐ ดิสก์เหลือ ≥ 5 GB ถ้าไม่ถึง ต้องย้ายข้อมูลเก่าใน `~/robot_day_recordings` ออก ข้อมูลวันที่ 7 และ 15 พ.ย. มีสำเนาในโน้ตบุ๊กแล้ว
-  (ตรวจกับ `robot_day_recordings.md5` ของแต่ละวัน) **ลบได้ต่อเมื่อไทม์สั่งเท่านั้น**
+- ☐ ไม่มีบรรทัด `FAIL` (บรรทัด `WARN` อ่านแล้วตัดสินใจเอง)
+- ☐ ดิสก์เหลือ ≥ 5 GB **ลบข้อมูลเก่าได้ต่อเมื่อไทม์สั่งเท่านั้น**
+
+**ทางสำรอง (ถ้าหุ่น fetch จาก GitHub ไม่ได้):** ทำทีละขั้นตามด้านล่าง และ copy สคริปต์จากโน้ตบุ๊กด้วย `scp`
 
 ทำ checkout ใหม่ของ `33d4a0e` แยกจากของเดิม (ของเดิม `~/robot-follow-clean-20261107` ไม่แตะ):
 
@@ -59,11 +70,11 @@ sed -i 's/--storage mcap/--storage sqlite3/g; s/"storage_id": "mcap"/"storage_id
 ```
 
 copy สคริปต์จากโน้ตบุ๊กไปไว้ที่ `~` ของหุ่น:
-- `next-robot-day-part-a/start_part_a.sh` และ `check_part_a.py`
+- `next-robot-day-part-a/start_part_a.sh`, `check_part_a.py`, `robot_spec.sh`, `cpu_log.sh`
 - `20261115-site01/lidar_health.py` และ `e6_check.py`
 
 ```bash
-chmod +x ~/start_part_a.sh
+chmod +x ~/start_part_a.sh ~/robot_spec.sh ~/cpu_log.sh
 source /opt/ros/humble/setup.bash && source ~/ydlidar_ros2_ws/install/setup.bash && source ~/openvino_env/bin/activate
 python3 -c "import rclpy, cv_bridge, ultralytics, numpy, rosbag2_py; print('imports ok')"
 ```
@@ -74,10 +85,10 @@ python3 -c "import rclpy, cv_bridge, ultralytics, numpy, rosbag2_py; print('impo
 
 ใน git ยังไม่มีข้อมูลรุ่นบอร์ด, CPU, RAM, ดิสก์, OS และ iGPU แต่ข้อแนะนำเรื่องการเร่ง YOLO
 (INT8, iGPU, ลดขนาดภาพ) ต้องใช้ข้อมูลพวกนี้ สคริปต์นี้อ่านอย่างเดียว ไม่แก้อะไรในเครื่องและไม่ต้องใช้ sudo
-copy `next-robot-day-part-a/robot_spec.sh` ไปที่ `~` ของหุ่นก่อน แล้วรัน**ตอนที่ยังไม่ได้เปิด launch**:
+`setup_robot_day.sh` copy ตัวนี้มาให้แล้ว ให้รัน**ตอนที่ยังไม่ได้เปิด launch**:
 
 ```bash
-chmod +x ~/robot_spec.sh && ~/robot_spec.sh --bench
+~/robot_spec.sh --bench
 ```
 
 - ☐ ได้ไฟล์ `~/robot_spec_<เวลา>.md` ให้ copy มาที่โน้ตบุ๊ก แล้ว commit ไว้ในโฟลเดอร์ผลของวันนั้น
@@ -90,9 +101,12 @@ chmod +x ~/robot_spec.sh && ~/robot_spec.sh --bench
 ```bash
 ~/start_part_a.sh            # terminal 1: steer_mode=sector
 python3 ~/lidar_health.py    # terminal 2 (source ROS + ydlidar + venv ก่อน)
+~/cpu_log.sh partA_640       # terminal 3: เปิดค้างไว้ทั้งช่วงขั้น 2–6
 ```
 
 - ☐ `lidar_health` ผ่าน (beam ใช้ได้ ≥ 70 % และ ≥ 7 Hz) ถ้า FAIL ให้ Ctrl+C แล้วเปิด launch ใหม่ (วันที่ 15 เคยเกิดครั้งหนึ่ง)
+- ☐ `cpu_log` เขียนไฟล์ `~/cpu_log_<เวลา>_partA_640.csv` ทุก 2 วินาที เก็บ % CPU รวม, % CPU ของ YOLO, RAM, MHz และอุณหภูมิ
+  ใช้ตอบว่า UP Board มีเวลาเหลือพอไหม และร้อนจนลดความเร็วตัวเองหรือเปล่า
 - ☐ เช็คมุมเยื้องว่ายังเป็น 6.2° (ถ้ามีคนขยับ LiDAR ค่านี้จะเปลี่ยน): ให้คนยืนบนจุด E1 `0°, 2 m` (ดูตารางข้อ 3)
   แล้วอัด `e1_b0_d2.0` (คำสั่งในข้อ 3) ใน `check_part_a.py` ระยะ LiDAR ควรได้ประมาณ 1.8 m และมุมใกล้ 0°
   ถ้าขึ้น `no LiDAR return at the camera bearing` แปลว่ามุมเยื้องเปลี่ยน **ให้หยุดและวัดมุมใหม่ก่อน**
@@ -114,6 +128,28 @@ ros2_yolo_ws/scripts/record_robot_day.sh --scenario e3_d0.5_front --countdown 10
 
 - `check_part_a` จะสั่งอัดซ้ำ (RETAKE) เฉพาะเมื่อเฟรมไม่พอ
 - อัตราการตรวจจับต่ำที่ระยะใกล้ **คือผลการทดลอง ไม่ต้องอัดซ้ำ** ให้จดไว้ เพราะวันที่ 15 พบว่าที่ระยะ < 0.6 m กล้องเห็นแค่ขา
+
+## 2b. E3 ซ้ำด้วยโมเดล YOLO 320 px
+
+**ทำไม:** วันที่ 20 ก.ย. วัดไว้ว่าโมเดล 320 px เร็ว **14.1 FPS** ส่วน 640 px ได้ 3.7 FPS รายงานวิจัยแนะนำให้ลดขนาดภาพเป็นข้อแรกในการเร่ง YOLO
+ขั้นนี้วัดว่า 320 px ยังเห็นคนได้ดีพอไหมที่ระยะตามจริง โดยใช้ท่ายืนและระยะเดียวกับ E3
+
+ต้องมีโมเดล 320 px ในเครื่องก่อน (วิธี export อยู่ใน `pre_field_checklist_th.md`) ถ้าไม่มี **ให้ข้ามขั้นนี้**
+
+1. หยุด launch ของขั้น 1 (Ctrl+C) และหยุด `cpu_log` (Ctrl+C)
+2. เปิดใหม่ด้วยโมเดล 320 แล้วรัน `lidar_health` อีกรอบ:
+   ```bash
+   MODEL_PATH=~/yolo320/yolov8n_openvino_model ~/start_part_a.sh
+   ~/cpu_log.sh partA_320
+   ```
+3. อัด 14 รอบเหมือนขั้น 2 แต่**เก็บไว้ต่างโฟลเดอร์** (`analyze.py` อ่านขนาดภาพจากชื่อรอบไม่ได้ จึงแยกด้วยโฟลเดอร์แทน):
+   ```bash
+   ros2_yolo_ws/scripts/record_robot_day.sh --output-root ~/robot_day_recordings_320 \
+     --scenario e3_d0.5_front --countdown 10 --duration 10 \
+     && python3 ~/check_part_a.py ~/robot_day_recordings_320/$(ls -t ~/robot_day_recordings_320 | head -1)
+   ```
+4. **กลับมาใช้โมเดลปกติก่อนขั้น 3:** Ctrl+C แล้วเปิด `~/start_part_a.sh` (ไม่ใส่ `MODEL_PATH`), `lidar_health` และ `~/cpu_log.sh partA_640` ใหม่
+   E1 และ E4 ใช้โมเดลเดียวกับที่ใช้บนหุ่นตอนนี้ จะได้เทียบกับข้อมูลเดิมได้
 
 ## 3. E1: กล้องและ LiDAR ชี้ทิศตรงกันไหม
 
@@ -234,7 +270,12 @@ ros2_yolo_ws/scripts/record_robot_day.sh --scenario obs_tall_1 --countdown 10 --
 ```bash
 python3 tools/robot_day/analyze.py ~/robot_day_recordings/<วันที่>T* \
     --lidar-angle-offset-deg 6.2 --lidar-angle-sign -1 --out robot_day_report.json
+python3 tools/robot_day/analyze.py ~/robot_day_recordings_320 \
+    --lidar-angle-offset-deg 6.2 --lidar-angle-sign -1 --out robot_day_report_320.json
 ```
+
+   เทียบ `e3` ของสองไฟล์ (อัตราการตรวจจับ, FPS, ความมั่นใจ) เพื่อตัดสินว่าจะเปลี่ยนไปใช้ 320 px ไหม
+   และ copy `~/robot_spec_*.md`, `~/cpu_log_*.csv` มาด้วย
 
 3. commit รายงาน (ไม่รวมไฟล์ bag) ไว้ที่ `experiments/hardware-runs/<วันที่>-site01/` พร้อมสรุปสั้น ๆ
    และรูปถ่ายจุดเทปกับเสื้อ
