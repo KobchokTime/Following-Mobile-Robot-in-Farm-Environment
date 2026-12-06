@@ -751,3 +751,25 @@ harness, plus per-run `[CONFLICT] on` counts):
 - the −0.75 m/s reverse after a re-lock, and the E6 76.6 s non-motion;
 - re-audit of round 10;
 - the full motion gate.
+
+**Full twin of e87f473 (run 47711895635): 105/110 on the baseline set, 0 contacts, 105/115 overall.**
+This is below the bar of 106. The PR CI (offline-twin) passes.
+
+| Scenario | 33d4a0e | e87f473 |
+| --- | --- | --- |
+| `blind_corner` | 2/5 | **0/5** |
+| `fast_side_step_left` | 0/5 | 0/5 (the scenario's path runs into clutter) |
+| every other scenario | 5/5 | 5/5 |
+
+- **The last-fix guard costs `blind_corner` s0, s1, s2 and s4.** In each run it refuses exactly once:
+  - s0: fix +29.8°, cluster +55.5°, age 2.69 s;
+  - s1: fix +30.0°, cluster +52.0°, age 0.84 s;
+  - s2: fix +27.6°, cluster +49.0°, age 0.86 s;
+  - s4: fix +34.1°, cluster +57.0°, age 0.75 s.
+- **These are genuine exits.** The last camera fix lies inside the edge band (|bearing| ≥ `edge_rad` =
+  35 − 8 = 27°), and the cluster is on the same side and further out.
+- **The P4 case is different.** There the last fix is near the centre (+2.6° to +3.0°).
+- **Candidate refinement (not applied):** exempt a cluster from the guard when the latest fix is inside the
+  edge band and the cluster is on the same side and further out. That would keep every P4 trace refused
+  and let these exits through. It needs a new twin run and E6 sweeps.
+- The summary is in `twin_full_summary_e87f473.md`.
