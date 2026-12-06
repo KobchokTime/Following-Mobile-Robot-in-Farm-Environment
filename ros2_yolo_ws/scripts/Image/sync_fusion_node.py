@@ -758,7 +758,10 @@ class SyncFusionNode(Node):
             if self.assist_last is not None and self.assist_last[0] > fix[0]:
                 fix = (self.assist_last[0], self.assist_last[1], 'assist')
             fix_time, fix_bearing, fix_source = fix
-            if abs(bearing - fix_bearing) > self.lidar_conflict_sep:
+            edge_exit = (abs(fix_bearing) >= self.edge_rad and bearing * fix_bearing > 0 and
+                         abs(bearing) >= abs(fix_bearing))
+            # An outward exit from the edge band is the target leaving the image; T22 starts inside it.
+            if abs(bearing - fix_bearing) > self.lidar_conflict_sep and not edge_exit:
                 if self.last_fix_guard_logged != fix_time:
                     self.get_logger().info(f'[CONFLICT] last-fix cluster={math.degrees(bearing):.1f}deg '
                                            f'fix={math.degrees(fix_bearing):.1f}deg age={now - fix_time:.3f}s '

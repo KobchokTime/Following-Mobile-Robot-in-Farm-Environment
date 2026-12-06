@@ -347,11 +347,16 @@ class WalkUpTest(unittest.TestCase):
         node.gate.accept(0.0, 0.0, 0.9)
         node.gate.bearing, node.gate.range, node.gate.t = math.radians(37), 0.9, 2.0
         node.gate.bearing_rate = node.gate.range_rate = 0.0
-        node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(2.6)
+        node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(3.0)
         node.last_target = (320, 240, 4, 0.9)
         node.now_sec = lambda: 2.0
         node.scan_points = [(math.radians(b), 0.9) for b in range(30, 45)]
         node.scan_time = 2.0
+        self.assertLess(abs(node.last_camera_bearing), node.edge_rad)
+        self.assertGreaterEqual(abs(node.gate._predict(2.0)[0]), node.edge_rad)
+        candidate = _load().lidar_track(node.scan_points, node.gate._predict(2.0)[0], 0.9,
+                                        math.radians(25), 0.5)
+        self.assertIsNotNone(candidate)
         gate_before = (node.gate.bearing, node.gate.range, node.gate.t)
         node.track_with_lidar()
         self.assertEqual(node.published, [])
@@ -363,6 +368,82 @@ class WalkUpTest(unittest.TestCase):
         node.lidar_last_fix_guard = False
         node.track_with_lidar()
         self.assertTrue(node.published)
+
+    def test_last_fix_guard_allows_outward_edge_exit(self):
+        for fix_deg, cluster_deg in ((29.8, 55.5), (27.6, 49.0)):
+            with self.subTest(fix_deg=fix_deg, cluster_deg=cluster_deg):
+                _, node = make_node(lidar_assist=False)
+                node.gate.accept(0.0, 0.0, 0.9)
+                node.gate.bearing, node.gate.range, node.gate.t = math.radians(cluster_deg - 18), 0.9, 2.0
+                node.gate.bearing_rate = node.gate.range_rate = 0.0
+                node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(fix_deg)
+                node.assist_last = None
+                node.covered_fix = None
+                node.last_target = (320, 240, 4, 0.9)
+                node.now_sec = lambda: 2.0
+                node.scan_points = [(math.radians(cluster_deg + k), 0.9) for k in range(-7, 7)]
+                node.scan_time = 2.0
+                predicted = node.gate._predict(2.0)[0]
+                candidate = _load().lidar_track(node.scan_points, predicted, 0.9,
+                                                math.radians(25), 0.5)
+                self.assertGreaterEqual(abs(math.radians(fix_deg)), node.edge_rad)
+                self.assertGreaterEqual(abs(predicted), node.edge_rad)
+                self.assertIsNotNone(candidate)
+                self.assertGreater(candidate[0] * math.radians(fix_deg), 0)
+                self.assertGreaterEqual(abs(candidate[0]), abs(math.radians(fix_deg)))
+                node.track_with_lidar()
+                self.assertTrue(node.published)
+                self.assertFalse(any('[CONFLICT] last-fix' in x for x in node.logs))
+
+    def test_last_fix_guard_still_blocks_opposite_side_and_inward_clusters(self):
+        for fix_deg, cluster_deg in ((30.0, -30.0), (32.0, 5.0)):
+            with self.subTest(fix_deg=fix_deg, cluster_deg=cluster_deg):
+                _, node = make_node(lidar_assist=False)
+                node.gate.accept(0.0, 0.0, 0.9)
+                node.gate.bearing, node.gate.range, node.gate.t = math.radians(cluster_deg), 0.9, 2.0
+                node.gate.bearing_rate = node.gate.range_rate = 0.0
+                node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(fix_deg)
+                node.assist_last = None
+                node.covered_fix = None
+                node.last_target = (320, 240, 4, 0.9)
+                node.now_sec = lambda: 2.0
+                node.scan_points = [(math.radians(cluster_deg + k), 0.9) for k in range(-7, 8)]
+                node.scan_time = 2.0
+                candidate = _load().lidar_track(node.scan_points, math.radians(cluster_deg), 0.9,
+                                                math.radians(25), 0.5)
+                self.assertIsNotNone(candidate)
+                self.assertGreaterEqual(abs(math.radians(fix_deg)), node.edge_rad)
+                node.track_with_lidar()
+                self.assertFalse(node.published)
+                self.assertEqual(sum('[CONFLICT] last-fix' in x for x in node.logs), 1)
+
+    def test_last_fix_guard_boundary_uses_edge_band(self):
+        for offset, expected_publish in ((-0.5, False), (0.5, True)):
+            with self.subTest(offset=offset):
+                _, node = make_node(lidar_assist=False)
+                cluster_deg = 55.0
+                fix_deg = math.degrees(node.edge_rad) + offset
+                node.gate.accept(0.0, 0.0, 0.9)
+                node.gate.bearing, node.gate.range, node.gate.t = math.radians(cluster_deg), 0.9, 2.0
+                node.gate.bearing_rate = node.gate.range_rate = 0.0
+                node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(fix_deg)
+                node.assist_last = None
+                node.covered_fix = None
+                node.last_target = (320, 240, 4, 0.9)
+                node.now_sec = lambda: 2.0
+                node.scan_points = [(math.radians(b), 0.9) for b in range(48, 63)]
+                node.scan_time = 2.0
+                predicted = node.gate._predict(2.0)[0]
+                candidate = _load().lidar_track(node.scan_points, predicted, 0.9,
+                                                math.radians(25), 0.5)
+                self.assertIsNotNone(candidate)
+                self.assertGreaterEqual(abs(predicted), node.edge_rad)
+                self.assertGreaterEqual(abs(candidate[0] - math.radians(fix_deg)), node.lidar_conflict_sep)
+                self.assertGreaterEqual(abs(math.radians(cluster_deg) - math.radians(fix_deg)),
+                                        node.lidar_conflict_sep)
+                node.track_with_lidar()
+                self.assertEqual(bool(node.published), expected_publish)
+                self.assertEqual(any('[CONFLICT] last-fix' in x for x in node.logs), not expected_publish)
 
     def test_latest_assist_fix_allows_following_cluster(self):
         _, node = make_node(lidar_assist=False)
