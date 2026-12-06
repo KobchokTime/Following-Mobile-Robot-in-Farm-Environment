@@ -773,3 +773,62 @@ This is below the bar of 106. The PR CI (offline-twin) passes.
   edge band and the cluster is on the same side and further out. That would keep every P4 trace refused
   and let these exits through. It needs a new twin run and E6 sweeps.
 - The summary is in `twin_full_summary_e87f473.md`.
+
+## Round 10b: fa63212 (2026-12-07, Codex, reviewed by Claude; pushed to PR #21)
+
+`sync_fusion_node.py` md5 7b377083…
+
+**Change.** The last-fix guard no longer refuses an outward exit from the edge band. An exit qualifies
+when:
+- the latest fix bearing is at |b| ≥ `edge_rad` (27°);
+- the cluster is on the same side;
+- the cluster is at least as far out as the fix.
+
+A fix near the centre (T22 / P4), a cluster on the opposite side, and a cluster coming back inward are
+still refused.
+
+**Tests.**
+- `scripts/check.py` passes 290/290.
+- New tests:
+  - `test_last_fix_guard_allows_outward_edge_exit`, with the twin geometries +29.8° → +55.5° and
+    +27.6° → +49.0°;
+  - `test_last_fix_guard_still_blocks_opposite_side_and_inward_clusters`;
+  - `test_last_fix_guard_boundary_uses_edge_band`.
+- On e87f473 the exemption subtests and the boundary subtest fail, while the still-refused cases pass on
+  both versions.
+- Claude fixed two Codex fixtures that passed float bearings to `range()` (TypeError).
+
+**E6 bag, 420 timings each** (`round10b/`, harness `round10/replay_drop2.py`):
+
+| Case | 026fe17 | 33d4a0e | e87f473 | **fa63212** |
+| --- | --- | --- | --- | --- |
+| no drop | 128 | 0 | 0 | **0** (132 runs latch) |
+| last one / two / three dropped | | 0 / 0 / 0 | 0 / 0 / 0 | **0 / 0 / 0** |
+| last four (587.20–.80) | | 10 | 1 | **1** (d5 p30, the covered-path case) |
+| three dropped + one −17° box injected | | 4 | 0 | **0** |
+
+**Full twin (run 47714273961): 106/110 on the baseline set, 0 contacts, 106/115 overall.** This meets the
+bar of 106, and the PR CI passes.
+- `blind_corner` scores 1/5 (the baseline also scored 1/5). Every other baseline scenario scores 5/5.
+  `fast_side_step_left` scores 0/5, from the scenario's path running into clutter.
+- No `[CONFLICT] last-fix` line appears in any twin run.
+- The four `blind_corner` failures were not caused by the guard. This scenario has varied between runs
+  since round 5, and these logs have not been analysed.
+- The summary is in `twin_full_summary_fa63212.md`.
+
+**Known limits:**
+- **Four missed frames plus a nearer return at the person's last bearing.** This is the covered path,
+  which is exempt from the guard (1 of 420).
+- **A person last seen in the edge band who reverses unseen for several frames** is followed outward on the
+  last-seen side until the camera sees them. This is not the T22 pattern, because the camera does not see
+  the person on the other side.
+
+**Still required before a read-only run:**
+- a re-audit of rounds 10 and 10b;
+- `[CONFLICT]` (including `last-fix`) visible to the operator;
+- the recovery documented.
+
+**Still required before any motion:**
+- a review of the −0.75 m/s reverse after a re-lock;
+- the E6 76.6 s non-motion explained;
+- the full motion gate.
