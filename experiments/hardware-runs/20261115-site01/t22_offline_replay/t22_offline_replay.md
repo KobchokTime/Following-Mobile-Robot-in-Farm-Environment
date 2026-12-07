@@ -915,3 +915,84 @@ person's last bearing". It is the target covering itself.
 - the E6 76.6 s non-motion explained;
 - the full `MOTOR_TRANSPORT_GATE`: E-stop tested, wheels raised, operator confirmations, and the RS485 manual
   matched to the drive revision.
+
+## Round 11 (3fe7611, local): covered-motion and assist-step guards
+
+**Code** (PR #21 branch `codex/robot/t22-edge-track`, on fa63212; Codex brief, Claude review):
+- **Covered mode (audit finding 1).** The node remembers the previous camera bearing when two accepted fixes
+  are at most 1.0 s apart. In covered mode, a non-assisted cluster more than `lidar_conflict_sep` from the
+  last camera bearing is refused when it lies against the camera's last motion. There is no latch. With
+  only one fix in the last second, covered mode stays unguarded, which is a known limit.
+- **Assist step (finding 2).** `assist_with_lidar` refuses a cluster more than `lidar_conflict_sep` from the
+  latest fix (camera, or assist if newer). There is no latch. An assist fix no longer qualifies for the
+  `edge_exit` exemption.
+- **Finding 5.** `lidar_edge_deg` is validated: `0 < edge_rad < hfov/2`, else `ValueError`.
+- **Finding 6.** Once-per-fix logs are keyed on (fix, side). New info lines: `[CONFLICT] covered-motion`,
+  `[CONFLICT] assist-jump`, `[CONFLICT] edge-exit allowed` and `[COVER] on`.
+- **Finding 4.** The robot-day demotion test now uses an extra box at 0 deg. The +35 deg box Codex chose
+  did not contradict the +28 deg track. The 0 deg box fails on 33d4a0e and passes on e87f473, fa63212 and
+  3fe7611.
+- **Review.** Four of Codex's new tests failed on their fixtures, not on the node:
+  - a gate range outside the lock range;
+  - a cluster narrower than 0.15 m;
+  - a time inside `lidar_track_after_s`;
+  - the `person()` range.
+
+  I fixed them. The assist-chain test now runs to -32 deg, so its last two steps need the assist
+  reference. A mutation that drops `assist_last` from the step guard fails it.
+- **Suite.** `scripts/check.py` passes 298/298. The discriminating new tests fail on fa63212 (5 tests, 7
+  subtest failures).
+
+**E6 sweeps** use the `round11/replay3.py` and `sweep3.py` harness. It is round 10's drop and inject
+harness, plus per-run log kinds and md5s. The md5 of the LF-normalised code equals the md5 of the git blob,
+and the bag md5, params and sweep md5 are stamped in every summary.
+
+| Case | Wrong turns /420 | Runs with `[CONFLICT] on` | Synced total (r10b fa63212) |
+| --- | --- | --- | --- |
+| nodrop | 0 | 132 | 78555 (79122) |
+| drop1 | 0 | 132 | 78627 (78671) |
+| drop2 | 0 | 132 | 78114 (78114) |
+| drop3 | 0 | 129 | 76004 (76684) |
+| drop4 | **0** (r10b: 1) | 118 | 72813 (72806) |
+| drop3 + inject cx 460 | 0 | 133 | 76870 (77939) |
+
+**Stamps:**
+
+| Item | md5 |
+| --- | --- |
+| Code, LF (blob) | 0caed726461bf8c88f5ac079a000d36e |
+| Code, working copy | 006515557f237e31be59fca1a2af6efb |
+| follow_stop, LF | 1cfbb0939b3bd11d507d5c7f43e4af09 |
+| Harness | 5988558465f0515c9ed1fa11e070687e |
+| Sweep script | 694b6206c7f1d429b9a72b03e6ee45e3 |
+| Bag `_0.db3` | 9f5d58be8d9a8f9653c3c7001a3607e5 |
+
+The md5 is consistent across all 420 runs of every sweep.
+
+**Log kinds (runs with at least one line):**
+- **drop4:** `covered-motion` fires in 1 run, d5 p30, which is the run that turned wrong on fa63212. `[COVER] on`
+  fires in 7 runs.
+- **`assist-jump`:**
+
+  | Case | Runs |
+  | --- | --- |
+  | nodrop | 42 |
+  | drop1 | 1 |
+  | drop2 | 0 |
+  | drop3 | 19 |
+  | drop4 | 7 |
+  | inject | 57 |
+- **`edge-exit allowed`:** fires in 20 nodrop runs.
+
+**Open.**
+- **Cost on E6.**
+  - Synced output drops by up to 1.4% (inject) and by 0.7% with no drop.
+  - The `assist-jump` refusals in 42 runs with no drop are not yet analysed.
+  - Each refusal is an assist the old code would have taken. Whether any of them was the person is
+    unchecked.
+- **Twin.** Not run yet: the bar is >= 106/110 with 0 contacts.
+- **Known limits:**
+  - covered mode with one recent fix is unguarded;
+  - a chain of steps of 20 deg or less can still walk onto a bystander;
+  - the latch and the -0.75 m/s reverse are unreviewed.
+- **Motion.** Still blocked.
