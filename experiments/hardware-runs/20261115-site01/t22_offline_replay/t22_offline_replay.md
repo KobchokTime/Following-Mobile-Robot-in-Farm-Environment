@@ -1223,3 +1223,107 @@ worked offline. It edited nothing tracked and committed nothing.
 - The full `MOTOR_TRANSPORT_GATE`.
 
 Motion is still blocked.
+
+## Round 12 (db0cc7b, local, not pushed): audit-r11 findings 1-4
+
+**Code** (PR #21 branch `codex/robot/t22-edge-track`, on 1cf69aa). Codex wrote it to the brief in
+`round12/codex_brief_round12.md`, and Claude reviewed it.
+
+1. **Covered mode filters before it chooses (findings 1 and 4).**
+   - The camera's motion is "known" only when two accepted fixes are at most 1.0 s apart and at least
+     `lidar_covered_motion_deadband_deg` (2.0) apart. Otherwise it is unknown.
+   - Candidates are filtered before `lidar_track`. A cluster is kept when it is within
+     `lidar_conflict_sep` of the last camera bearing, or on the forward side of a known motion. A refused
+     cluster can therefore no longer hide a valid one.
+   - The old post-selection guard is removed.
+   - `[CONFLICT] covered-motion ... motion=known|unknown` logs once per (fix, side).
+2. **Covered speed bound.** A covered cluster farther than `1.5 m/s * age + 0.15 m` from the last camera
+   position is refused. It logs `[CONFLICT] covered-speed`, with no latch.
+3. **Out-of-view limits (finding 2).**
+   - The reference age of the assist speed check is capped by `lidar_assist_ref_max_s` (0.5).
+   - LiDAR-only following beyond the image (more than `hfov/2`) stops after `lidar_out_of_view_max_s`
+     (2.0 s) or beyond `lidar_max_bearing_deg` (90). This applies in both the assist and the track.
+   - It logs `[LIDAR] out-of-view stop ... reason=age|bearing`. There is no latch and the gate is not moved.
+4. **Tests (finding 3).** The covered tests now make their camera fixes through `try_sync_from_yolo`.
+
+**Review.**
+- 11 of Codex's new tests failed on their fixtures, not on the node:
+  - the setup fixes published;
+  - the person's front range set `seen` to 0.75 m;
+  - there was no cover point in the stationary case;
+  - the clusters were narrower than 0.15 m;
+  - a gate was never locked;
+  - `scan()` covers only ±90°.
+- I fixed them and added `test_refused_cluster_nearer_the_prediction_no_longer_hides_a_valid_one`.
+- `scripts/check.py` passes 307/307.
+- The new tests fail on 1cf69aa (20 failures, 1 error).
+- **Mutations** (`round12/mutations/`): all 8 are killed, each failing at least one test.
+  - M1: previous bearing never set (6 tests and 1 error);
+  - M2: no 1.0 s window;
+  - no deadband;
+  - no covered filter;
+  - no covered-speed bound;
+  - no out-of-view stop;
+  - out-of-view stop in the assist only;
+  - no reference-age cap. This one first survived because its probe was refused for another reason, so I
+    fixed the probe and added a positive control.
+- The auditor's M4 (`<= 0`) no longer exists, because the deadband filter replaced the sign product.
+
+**E6 sweeps** use the new `round12/replay4.py` and `sweep4.py` harness: replay3/sweep3 plus an
+out-of-view measure.
+- **Blind turns** are turn commands with no camera box within 0.3 s, which the E6 wrong-turn rule cannot
+  judge.
+- **Edge publishes** are synced messages at the image-edge column, meaning LiDAR-only with the target out of
+  view.
+- **Max gap** is the longest time a turn was commanded after the last camera box.
+
+**Stamps:**
+
+| Item | md5 |
+| --- | --- |
+| Node, LF (= git blob) | 02e80e33f55c44af760c3adbe86694e5 |
+| Harness | 042c0fedee89010abc53bd7572f8f175 |
+| Sweep script | fafd5d2eab34c39031f25ed8760d4052 |
+| Bag | 9f5d58be8d9a8f9653c3c7001a3607e5 |
+
+The md5 is consistent across every run.
+
+| Case | Wrong /420 | Synced | Blind turns | Edge publishes | Max gap (s) |
+| --- | --- | --- | --- | --- | --- |
+| nodrop | 0 | 68496 | 2524 | 2387 | 2.08 |
+| drop1 | 0 | 68338 | 2614 | 2914 | 1.20 |
+| drop2 | 0 | 68424 | 2601 | 3466 | 1.20 |
+| drop3 | 0 | 68672 | 2249 | 3084 | 1.39 |
+| drop4 | 0 | 67618 | 1515 | 2075 | 2.63 |
+| drop3 + inject 460 | 0 | 68893 | 2473 | 3210 | 1.79 |
+
+**Baseline 1cf69aa on the same harness** (`round12/baseline_1cf69aa/`). Its wrong turns, synced totals and
+`[CONFLICT] on` counts match the committed round-11b sweeps.
+
+| Case | Synced | Blind turns | Edge publishes | Max gap (s) |
+| --- | --- | --- | --- | --- |
+| nodrop | 78855 -> 68496 (-10359) | 13151 -> 2524 | 12746 -> 2387 (-10359) | 5.10 -> 2.08 |
+| drop4 | 72813 -> 67618 (-5195) | 6712 -> 1515 | 7270 -> 2075 (-5195) | 4.29 -> 2.63 |
+
+- **Every synced message removed is an edge publish.** Synced output inside the image is unchanged.
+- **Blind turns fall by 77-81%.**
+- **Max gap over 2.0 s.** The gap is measured from the last bag box, not from the node's last *accepted*
+  fix, and the controller holds its last command briefly, so a value above 2.0 s does not mean the 2.0 s
+  limit was broken.
+
+**Log kinds (runs with at least one line):**
+- **out-of-view stop:** 269-292 runs per case.
+- **inject:**
+  - covered-motion in 27 runs, the unknown-motion single-fix entries that 1cf69aa left unguarded;
+  - covered-speed in 15 runs;
+  - `[COVER] on` in 34 runs.
+- **drop4:** covered-motion only in d5 p30.
+
+**Not known yet.**
+- **Whether the removed out-of-view chains were the person.** E6 has no camera ground truth there, so it
+  cannot say whether the 2.0 s stop costs real following.
+- **The twin** has to measure that cost, and the bar is >= 106/110 with 0 contacts. It has not been run on
+  db0cc7b, and db0cc7b is not pushed.
+
+Motion is still blocked: the latch, the -0.75 m/s reverse, the E6 76.6 s non-motion and `MOTOR_TRANSPORT_GATE`
+are all still open.
