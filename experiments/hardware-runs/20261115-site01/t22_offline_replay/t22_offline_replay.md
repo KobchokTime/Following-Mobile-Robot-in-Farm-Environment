@@ -996,3 +996,39 @@ The md5 is consistent across all 420 runs of every sweep.
   - a chain of steps of 20 deg or less can still walk onto a bystander;
   - the latch and the -0.75 m/s reverse are unreviewed.
 - **Motion.** Still blocked.
+
+### Round 11 twin (3fe7611): 105/110, 0 contacts, below the 106 bar
+
+GitHub Actions run 47728281348 on `claude/twin-full/t22-3fe7611` (3fe7611 + c199129 = 5e56c5b), seeds 0-4.
+Rows and summary are in `twin_full_rows_3fe7611.json` and `twin_full_summary_3fe7611.md`.
+
+| Run | fa63212 | 3fe7611 |
+| --- | --- | --- |
+| blind_corner | 1/5 | 2/5 (s1 and s2 now pass) |
+| side_step s2 | pass (view 0.974) | **FAIL** (view 0.889) |
+| pass_by s3 | pass (view 1.0) | **FAIL** (view 0.88) |
+
+- **side_step s2 is the assist-step guard refusing the target.**
+  - The person side-stepped from 3 deg to 30.7 deg between 6.0 and 6.4 s.
+  - `[CONFLICT] assist-jump cluster=23.5deg fix=2.5deg` refused that cluster. It was the target: one step of
+    21 deg, over the 20 deg limit.
+  - The robot stood still from 7.0 to 9.6 s while the target walked out to 2 m, and the camera reacquired it
+    at 9.8 s.
+  - So the 20 deg-per-step limit is tighter than a real fast side step, and finding 2's +3 -> +28.5 deg probe
+    (25.5 deg) is too close to it to separate by angle alone.
+- **pass_by s3 has no guard line at all**: no covered-motion, assist-jump, last-fix or edge-exit line, so no
+  refusal. Its view share was 0.906-1.0 over the earlier twin runs, near the bar. This failure is not
+  attributed to round 11, but it is not shown to be noise either.
+
+**E6 without the assist-step guard** (`round11/variant_no_assist_step/`, variant node md5 LF e88ed442, offline
+only):
+
+| Case | Wrong /420 | Synced: variant (3fe7611, fa63212) |
+| --- | --- | --- |
+| nodrop | 0 | 78855 (78555, 79122) |
+| drop3 | 0 | 76684 (76004, 76684) |
+| drop4 | 0 | 72813 (72813, 72806) |
+| drop3 + inject 460 | 0 | 77856 (76870, 77939) |
+
+The E6 wrong-turn result does not depend on the assist-step guard. The guard took nothing off the wrong
+turns, and cost about 0.4-1.3% of synced output. The covered-motion guard alone closes drop4 d5 p30.
