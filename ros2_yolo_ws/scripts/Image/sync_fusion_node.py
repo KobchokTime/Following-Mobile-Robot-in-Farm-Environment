@@ -561,7 +561,6 @@ class SyncFusionNode(Node):
         self.last_camera_bearing = 0.0
         self.prev_camera_bearing = None
         self.last_fix_guard_logged = set()
-        self.assist_jump_logged = set()
         self.cover_logged = set()
         self.covered_motion_logged = set()
         self.edge_exit_logged = set()
@@ -690,18 +689,9 @@ class SyncFusionNode(Node):
         conflict = self._rejected_box_conflicts(now, bearing, lidar_range=rng)
         if conflict:
             return None  # do not move the gate onto a cluster contradicted by the newest camera box
-        # Keep assist steps tied to the latest target fix; small steps can continue, a remote jump cannot.
-        latest_fix = (self.last_camera_fix, self.last_camera_bearing)
-        if self.assist_last is not None and self.assist_last[0] > latest_fix[0]:
-            latest_fix = (self.assist_last[0], self.assist_last[1])
-        if self.lidar_last_fix_guard and abs(bearing - latest_fix[1]) > self.lidar_conflict_sep:
-            side = 1 if bearing > latest_fix[1] else -1
-            log_key = (latest_fix[0], side)
-            if log_key not in self.assist_jump_logged:
-                self.get_logger().info(f'[CONFLICT] assist-jump cluster={math.degrees(bearing):.1f}deg '
-                                       f'fix={math.degrees(latest_fix[1]):.1f}deg')
-                self.assist_jump_logged.add(log_key)
-            return None
+        # An angular assist-step limit refused a real 21 deg side step (twin side_step s2). Assist is bounded
+        # by lidar_assist_dist_m from prediction, the walking-speed check and crowd check. Assist never waives
+        # the edge-exit guard.
         # the last fix of the target, by the camera or by an earlier assist
         last = (self.last_camera_fix, self.last_camera_bearing, self.last_target[3]) \
             if self.last_target is not None else None

@@ -436,7 +436,7 @@ class WalkUpTest(unittest.TestCase):
         self.assertTrue(node.published)
         self.assertFalse(any('covered-motion' in line for line in node.logs))
 
-    def test_assist_jump_guard_refuses_distant_cluster_without_moving_gate(self):
+    def test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard(self):
         _, node = make_node(lidar_assist=True, lidar_assist_speed_mps=10.0)
         node.gate.accept(0.0, math.radians(3.0), 1.0)
         node.gate.accept(1.2, math.radians(3.0), 1.0)
@@ -454,11 +454,44 @@ class WalkUpTest(unittest.TestCase):
                                         node.assist_dist, width_m=(0.05, 0.8))
         self.assertIsNotNone(candidate)
         self.assertAlmostEqual(math.degrees(candidate[0]), 28.5, delta=1.0)
-        before = (node.gate.bearing, node.gate.range, node.gate.t)
-        self.assertIsNone(node.assist_with_lidar())
-        self.assertEqual((node.gate.bearing, node.gate.range, node.gate.t), before)
-        self.assertIsNone(node.assist_last)
-        self.assertEqual(sum('assist-jump' in line for line in node.logs), 1)
+        self.assertIsNotNone(node.assist_with_lidar())
+        self.assertAlmostEqual(math.degrees(node.assist_last[1]), 28.5, delta=1.0)
+        self.assertGreater(node.assist_last[0], node.last_camera_fix)
+
+        node.now_sec = lambda: 1.6
+        node.scan_points = scan(person(math.cos(math.radians(55.0)), math.sin(math.radians(55.0))))
+        node.scan_time = 1.6
+        # Keep the +55 degree candidate inside the normal 25 degree search window.
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(30.0), 1.0, 1.6
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        predicted, pr = node.gate._predict(1.6)
+        candidate = _load().lidar_track(node.scan_points, predicted, pr, math.radians(25.0), 0.5)
+        self.assertIsNotNone(candidate)
+        node.track_with_lidar()
+        self.assertEqual(node.published, [])
+        lines = [line for line in node.logs if '[CONFLICT] last-fix' in line]
+        self.assertEqual(len(lines), 1)
+        self.assertIn('source=assist', lines[0])
+        self.assertFalse(any('edge-exit allowed' in line for line in node.logs))
+
+    def test_assist_accepts_a_21_degree_side_step(self):
+        _, node = make_node(lidar_assist=True, lidar_assist_speed_mps=10.0)
+        node.gate.accept(0.0, math.radians(2.5), 0.8)
+        node.gate.accept(1.2, math.radians(2.5), 0.8)
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(23.5), 0.8, 1.2
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        node.last_target = (320, 240, 4, 0.8)
+        node.last_camera_fix, node.last_camera_bearing = 1.2, math.radians(2.5)
+        node.now_sec = lambda: 1.6
+        node.scan_points = scan(person(math.cos(math.radians(23.5)), math.sin(math.radians(23.5))))
+        node.scan_time = 1.6
+        node.assist_scan_time = None
+
+        accepted = node.assist_with_lidar()
+
+        self.assertIsNotNone(accepted)
+        self.assertAlmostEqual(math.degrees(node.assist_last[1]), 23.5, delta=1.0)
+        self.assertFalse(any('assist-jump' in line for line in node.logs))
 
     def test_assist_step_chain_continues_from_latest_fix(self):
         _, node = make_node(lidar_assist=True, lidar_assist_speed_mps=10.0)
