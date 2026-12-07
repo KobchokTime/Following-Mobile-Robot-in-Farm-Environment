@@ -832,3 +832,86 @@ bar of 106, and the PR CI passes.
 - a review of the −0.75 m/s reverse after a re-lock;
 - the E6 76.6 s non-motion explained;
 - the full motion gate.
+
+## Independent audit of rounds 10 and 10b (fa63212), 2026-12-07
+
+**Verdict:**
+- **Read-only run with the drive physically disabled:** approve with changes.
+- **Motion:** BLOCK.
+- **"T22 not reproduced offline on E6 except the documented limits":** approve with changes.
+
+**Checks the auditor ran.** `check.py` passes 290/290. The worktree is clean. The E6 bag md5 matches the
+MANIFEST (9f5d58be…). The auditor's own instrumented drop-4 sweep also gives 1 of 420 (d5 p30). The probes,
+the sweeps and the two mutation diffs are in `audit_r10/`.
+
+**Correction to the round-10 and 10b sections.** The remaining drop-4 case is not "something nearer at the
+person's last bearing". It is the target covering itself.
+- 7 of the 420 drop-4 runs enter covered mode. In all 7, the "cover" is the person's own cluster (0.93–1.06
+  m, against a last camera range of 0.95 m).
+- That cluster counts as a cover only because the gate's predicted range had run out to 1.34–1.55 m.
+- The `far` filter then drops the person, and the 40° window picks a side by chance: the correct side in 6
+  runs and +36.7° in 1.
+- Once `covered_fix` is set, the guard stays off until the next camera fix. In d5 p30 the track published
+  about 35 times over 4.2 s, with single-tick jumps of about 37°.
+
+**Findings:**
+1. **High. The covered path is a self-cover hole and stays unguarded for the rest of the outage.**
+   - **Candidate guard, tested only as a mutation** (`audit_r10/mut2_covered_guard.diff`): in covered mode,
+     refuse a cluster more than the separation from the last camera fix when it lies against the camera's
+     own last motion. That motion is the sign of the last two camera bearings, taken ≤ 1 s apart.
+   - **Result:** drop-4 goes from 1 to 0 of 420, and the unit suite stays at 290/290.
+   - **Not yet measured:** the twin, nodrop and drop1–3. It does nothing when there is no pair of fixes.
+   - A range-based fix (`mut1_range_cover.diff`, cover < seen − 0.2) made drop-4 worse, at 6 of 420.
+2. **Medium. The assist path bypasses the guard and moves its reference point.**
+   - Probe U2: the camera fix is at +3°, frames are missed, and the prediction drifts to +26°. The assist
+     takes an isolated cluster at +28.5° and publishes it unguarded.
+   - `assist_last` (+28.5°) then lies inside the edge band, so `edge_exit` waves through any further outward
+     cluster.
+   - This existed before round 10. It is not exercised on E6 (0 assisted publishes above +10° in drop-4).
+   - **Proposed fix:** check assist steps against the last camera fix, and never let an assist fix qualify
+     for `edge_exit`.
+3. **Medium. Evidence.**
+   - The inject sweeps have no code md5 and no `[CONFLICT]` counts, because `replay_inject.py` does not
+     stamp them.
+   - The bag md5 and the parameters are not in the sweep JSONs.
+   - The recorded node md5s are of the CRLF working copy. For fa63212 the working copy is 7b377083… and the
+     git blob is c69f086b….
+   - Neither `edge_exit` nor covered-mode entry is logged, so the twin cannot show how often the exemption
+     fires.
+   - The four blind_corner failures have not been analysed.
+4. **Low.** `test_unconfirmed_newest_box_does_not_demote_robot_day_conflict` already passes on 33d4a0e. The
+   test that actually covers finding 1 is `test_unconfirmed_newest_box_does_not_demote_older_usable_conflict`,
+   together with the inject sweep.
+5. **Low.** `edge_rad` is not validated. With `lidar_edge_deg ≥ hfov/2` it becomes negative, and
+   `edge_exit` then exempts any outward jump on the same side. The constructor should require
+   `0 < edge_rad`.
+6. **Low.**
+   - `last_fix_guard_logged` is keyed on the fix time only, so a second refusal for the same fix is silent.
+   - `round10/patch2.py` wraps `_rejected_box_conflicts` without `exclude_bearing`, which affects only the
+     tracing harness.
+7. **Low.** `ros2_yolo_live.py` publishes one message per box with its own timestamp. Two boxes from one
+   image can therefore confirm each other. This fails closed and costs availability only.
+
+**Answers:**
+- **Round-9 finding 1 is closed.** A 20,000-case fuzz test found 0 mismatches against the spec, and adding a
+  box never removed a conflict.
+- **Removing the walk rule** makes blocking strictly stronger than in round 9. The twin shows no measured
+  cost.
+- **No crash paths were found.**
+- **The four adjusted fixtures** still test what they claim.
+
+**Required before a read-only run:**
+- the drive physically disabled, and `follow_allowed` not remapped;
+- `[CONFLICT]` (on and last-fix) shown to the operator;
+- log lines for `edge_exit` and for covered-mode entry;
+- the recovery documented;
+- `edge_rad` validation.
+
+**Required before motion:**
+- finding 1 closed, measured with the twin, E6 nodrop/drop1–4 and the inject sweeps;
+- finding 2 closed or bounded;
+- hashes in the inject sweeps;
+- the −0.75 m/s reverse reviewed;
+- the E6 76.6 s non-motion explained;
+- the full `MOTOR_TRANSPORT_GATE`: E-stop tested, wheels raised, operator confirmations, and the RS485 manual
+  matched to the drive revision.
