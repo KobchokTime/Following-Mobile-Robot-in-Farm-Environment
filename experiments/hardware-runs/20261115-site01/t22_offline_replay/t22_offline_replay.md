@@ -1032,3 +1032,67 @@ only):
 
 The E6 wrong-turn result does not depend on the assist-step guard. The guard took nothing off the wrong
 turns, and cost about 0.4-1.3% of synced output. The covered-motion guard alone closes drop4 d5 p30.
+
+## Round 11b (1cf69aa): assist-step guard removed
+
+**Code** (PR #21, pushed): the round-11 assist-step guard is removed and a comment says why. Everything else
+from round 11 stays:
+- the covered-motion guard;
+- `edge_exit` for camera fixes only;
+- `edge_rad` validation;
+- the logs.
+
+**Tests:**
+- `test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard`: the probe's +28.5 deg assist
+  is taken, and a later +55 deg cluster is refused with `last-fix source=assist`.
+- `test_assist_accepts_a_21_degree_side_step`.
+
+Both fail on 3fe7611. A mutation that lets an assist fix waive the edge guard fails 2 tests. Codex's tests
+passed on the first run. `scripts/check.py` passes 299/299.
+
+**E6** (`round11b/`, LF md5 66ea345c, md5 consistent across every run): 0/420 wrong turns in all six cases.
+
+| Case | Synced |
+| --- | --- |
+| nodrop | 78855 |
+| drop1 | 78671 |
+| drop2 | 78114 |
+| drop3 | 76684 |
+| drop4 | 72813 |
+| inject | 77856 |
+
+`covered-motion` fires only in drop4 d5 p30.
+
+### Round 11b twin (1cf69aa): 105/110, 0 contacts, below the 106 bar
+
+Run 47737316027 on `claude/twin-full/t22-1cf69aa` (c111878). Rows and summary are in
+`twin_full_rows_1cf69aa.json` and `twin_full_summary_1cf69aa.md`.
+- `side_step` s2 passes again.
+- `blind_corner` is 1/5 (s0).
+- `zigzag` s0 fails: gap 3.886 m, view 0.247. It is the first `zigzag` failure in 11 full-twin runs; every
+  earlier run passed with view >= 0.985.
+
+**zigzag s0 is a false memory-track latch on the target's own box.**
+- The target swung from -14 deg (9.0 s) to +28 deg (9.6 s), +48 deg (9.9 s) and +59 deg (10.2 s).
+- The LiDAR track held it correctly at 48.5 deg.
+- The memory check found the target's own earlier box at 20 deg: non-finite range, age 0.271 s, `newest=1`.
+  It latched `[CONFLICT] on reason=memory-track ... d=0.304m`.
+- The robot stopped, and the target walked out to 2.4 m at 60-80 deg, outside the image.
+- The latch clears only on an accepted camera fix, so it never cleared.
+
+There is no round-11/11b line in this run (no covered-motion, last-fix or edge-exit line). The latch rule is
+round 10's: the walk allowance was removed in e87f473. Round 11b did not add it. It is a timing-dependent
+cost of that rule that the earlier twin runs did not hit.
+
+**The twin is not deterministic.** The same scenario and seed vary between runs whose code differences
+cannot touch them. For example, `straight_s0` publishes 252-272 messages across versions. So `blind_corner`
+passes move between seeds from run to run:
+
+| Version | blind_corner seeds passed |
+| --- | --- |
+| bddb041 | s0, s3, s4 |
+| ba53ed2 | none |
+| 3fe7611 | s1, s2 |
+| 1cf69aa | s0 |
+
+A single 105 vs 106 is within that noise.
