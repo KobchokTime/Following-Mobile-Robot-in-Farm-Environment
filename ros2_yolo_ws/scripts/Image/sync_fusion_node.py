@@ -559,11 +559,18 @@ class SyncFusionNode(Node):
              'lidar_last_fix_guard': float(self.lidar_last_fix_guard)}.items())))
         self.last_camera_fix = None  # time of the last camera detection accepted as the target
         self.last_camera_bearing = 0.0
-        self.last_fix_guard_logged = None
+        self.prev_camera_bearing = None
+        self.last_fix_guard_logged = set()
+        self.assist_jump_logged = set()
+        self.cover_logged = set()
+        self.covered_motion_logged = set()
+        self.edge_exit_logged = set()
         # Once an in-image box contradicts a LiDAR-only edge prediction, do not let LiDAR
         # keep commanding toward that edge. Resume only after the camera gate accepts a fix.
         self.camera_lidar_conflict = False
         self.edge_rad = math.radians(self.camera_hfov_deg / 2.0 - float(self.get_parameter('lidar_edge_deg').value))
+        if not 0.0 < self.edge_rad < math.radians(self.camera_hfov_deg / 2.0):
+            raise ValueError('lidar_edge_deg must be > 0 and < camera_hfov_deg / 2')
 
         # ---------- buffers ----------
         self.buf_yolo = deque()
@@ -683,6 +690,18 @@ class SyncFusionNode(Node):
         conflict = self._rejected_box_conflicts(now, bearing, lidar_range=rng)
         if conflict:
             return None  # do not move the gate onto a cluster contradicted by the newest camera box
+        # Keep assist steps tied to the latest target fix; small steps can continue, a remote jump cannot.
+        latest_fix = (self.last_camera_fix, self.last_camera_bearing)
+        if self.assist_last is not None and self.assist_last[0] > latest_fix[0]:
+            latest_fix = (self.assist_last[0], self.assist_last[1])
+        if self.lidar_last_fix_guard and abs(bearing - latest_fix[1]) > self.lidar_conflict_sep:
+            side = 1 if bearing > latest_fix[1] else -1
+            log_key = (latest_fix[0], side)
+            if log_key not in self.assist_jump_logged:
+                self.get_logger().info(f'[CONFLICT] assist-jump cluster={math.degrees(bearing):.1f}deg '
+                                       f'fix={math.degrees(latest_fix[1]):.1f}deg')
+                self.assist_jump_logged.add(log_key)
+            return None
         # the last fix of the target, by the camera or by an earlier assist
         last = (self.last_camera_fix, self.last_camera_bearing, self.last_target[3]) \
             if self.last_target is not None else None
@@ -725,6 +744,10 @@ class SyncFusionNode(Node):
             # remembered until the next camera fix: once the target has come out beyond the one who covered
             # it, they no longer cover the bearing it was last seen at (blind_corner s3 on a30c90d)
             self.covered_fix = self.last_camera_fix
+            if self.covered_fix not in self.cover_logged:
+                self.get_logger().info(f'[COVER] on fix={self.covered_fix:.3f} cover={cover:.2f} '
+                                       f'pr={pr:.2f} seen={max([r0 for _, r0 in self.recent_ranges] + [self.last_target[3]]):.2f}')
+                self.cover_logged.add(self.covered_fix)
         if assisted is not None:
             bearing, rng = assisted  # the assist already moved the track to the target's own cluster
         else:
@@ -753,21 +776,44 @@ class SyncFusionNode(Node):
             return
         # after the memory check, so a contradicted track still latches memory-track; this only refuses
         # a jump away from the latest fix that no remembered box contradicts (P4: four missed frames)
-        if assisted is None and self.covered_fix != self.last_camera_fix and self.lidar_last_fix_guard:
+        if assisted is None and self.lidar_last_fix_guard:
             fix = (self.last_camera_fix, self.last_camera_bearing, 'camera')
             if self.assist_last is not None and self.assist_last[0] > fix[0]:
                 fix = (self.assist_last[0], self.assist_last[1], 'assist')
             fix_time, fix_bearing, fix_source = fix
-            edge_exit = (abs(fix_bearing) >= self.edge_rad and bearing * fix_bearing > 0 and
+            edge_exit = (fix_source == 'camera' and abs(fix_bearing) >= self.edge_rad and bearing * fix_bearing > 0 and
                          abs(bearing) >= abs(fix_bearing))
+            if self.covered_fix == self.last_camera_fix and self.prev_camera_bearing is not None \
+                    and abs(bearing - self.last_camera_bearing) > self.lidar_conflict_sep:
+                # With only one recent camera fix, covered-mode motion cannot be inferred and stays unguarded.
+                against_motion = ((self.last_camera_bearing - self.prev_camera_bearing) *
+                                  (bearing - self.last_camera_bearing) <= 0)
+                if against_motion:
+                    side = 1 if bearing > self.last_camera_bearing else -1
+                    log_key = (self.last_camera_fix, side)
+                    if log_key not in self.covered_motion_logged:
+                        self.get_logger().info(f'[CONFLICT] covered-motion cluster={math.degrees(bearing):.1f}deg '
+                                               f'fix={math.degrees(self.last_camera_bearing):.1f}deg '
+                                               f'prev={math.degrees(self.prev_camera_bearing):.1f}deg')
+                        self.covered_motion_logged.add(log_key)
+                    return
             # An outward exit from the edge band is the target leaving the image; T22 starts inside it.
-            if abs(bearing - fix_bearing) > self.lidar_conflict_sep and not edge_exit:
-                if self.last_fix_guard_logged != fix_time:
+            if abs(bearing - fix_bearing) > self.lidar_conflict_sep and not edge_exit \
+                    and self.covered_fix != self.last_camera_fix:
+                side = 1 if bearing > fix_bearing else -1
+                log_key = (fix_time, side)
+                if log_key not in self.last_fix_guard_logged:
                     self.get_logger().info(f'[CONFLICT] last-fix cluster={math.degrees(bearing):.1f}deg '
                                            f'fix={math.degrees(fix_bearing):.1f}deg age={now - fix_time:.3f}s '
                                            f'source={fix_source}')
-                    self.last_fix_guard_logged = fix_time
+                    self.last_fix_guard_logged.add(log_key)
                 return
+            if edge_exit and self.covered_fix != self.last_camera_fix \
+                    and abs(bearing - fix_bearing) > self.lidar_conflict_sep \
+                    and fix_time not in self.edge_exit_logged:
+                self.get_logger().info(f'[CONFLICT] edge-exit allowed cluster={math.degrees(bearing):.1f}deg '
+                                       f'fix={math.degrees(fix_bearing):.1f}deg')
+                self.edge_exit_logged.add(fix_time)
         if assisted is None:
             self.gate.accept_lidar(now, bearing, rng)
         # the image edge on the target's side: the controller turns that way at its full turn rate. A target
@@ -947,6 +993,8 @@ class SyncFusionNode(Node):
             return  # while latched nothing is published from any path: the controller stops
         self.last_target = (cx, cy, sector_id, dist)  # the target's own range, before any give-way
         self.recent_ranges = [(t0, r0) for t0, r0 in self.recent_ranges if ty - t0 <= 1.0] + [(ty, dist)]
+        old_fix, old_bearing = self.last_camera_fix, self.last_camera_bearing
+        self.prev_camera_bearing = old_bearing if old_fix is not None and ty - old_fix <= 1.0 else None
         self.last_camera_fix = ty
         self.last_camera_bearing = bearing
         self.rejected_camera_boxes.clear()
