@@ -1096,3 +1096,41 @@ passes move between seeds from run to run:
 | 1cf69aa | s0 |
 
 A single 105 vs 106 is within that noise.
+
+### Round 11b twin, attempt 2 (same commit): 106/110, 0 contacts, meets the bar
+
+This is run 47737316027 attempt 2: the same workflow on the same commit (c111878 = 1cf69aa + c199129). Rows
+and summary are in `twin_full_rows_1cf69aa_attempt2.json` and `twin_full_summary_1cf69aa_attempt2.md`.
+
+**Noise between two attempts of identical code:**
+- 114 of 115 runs published a different number of messages.
+- Three runs changed result:
+
+  | Run | Attempt 1 (view) | Attempt 2 (view) |
+  | --- | --- | --- |
+  | `zigzag` s0 | FAIL (0.247) | pass (0.974) |
+  | `blind_corner` s4 | FAIL (0.469) | pass (0.904) |
+  | `blind_corner` s0 | pass (0.911) | FAIL (0.336) |
+
+The twin is not deterministic, so a single full-twin run cannot separate 105 from 106. The `zigzag` s0
+false memory-track latch in attempt 1 is a real mechanism, with its logs and ground truth recorded above, but
+it is timing-dependent. It did not recur here. It stays open as a known cost of the round-10 memory rule: the
+latch clears only on a camera fix, so a target that has left the image is lost.
+
+**Round 11b standing:**
+
+| Check | Result |
+| --- | --- |
+| E6, all six cases | 0/420 wrong turns |
+| Twin, attempt 1 | 105/110, 0 contacts |
+| Twin, attempt 2 | 106/110, 0 contacts |
+
+Still open, before motion:
+- an audit of rounds 11 and 11b;
+- the memory-latch recovery for a target outside the image;
+- the single-fix covered limit;
+- the -0.75 m/s reverse;
+- the E6 76.6 s non-motion;
+- the full `MOTOR_TRANSPORT_GATE`.
+
+Motion is still blocked.
