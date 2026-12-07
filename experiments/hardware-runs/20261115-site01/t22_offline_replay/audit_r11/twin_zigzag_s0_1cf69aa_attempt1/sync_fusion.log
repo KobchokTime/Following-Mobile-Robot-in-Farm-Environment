@@ -1,0 +1,25 @@
+[INFO] [1796612032.817985364] [sync_fusion_node]: [GATE] ambiguity_radius_m=1 ambiguity_window_s=1 bearing_sigma_deg=5 crowd_from_scan=1 crowd_radius_m=0.5 hist_weight=0.25 lateral_sigma_m=0.15 lidar_assist=1 lidar_assist_dist_m=0.35 lidar_assist_speed_mps=1.5 lidar_conflict_behind_m=1.5 lidar_conflict_confirm_s=0.5 lidar_conflict_sep_deg=20 lidar_last_fix_guard=1 occluded_gap_m=0.4 range_sigma_m=0.15 reacquire_after_s=1 reacquire_bearing_deg=35 reacquire_colour_max=1 reacquire_dist_m=0.8 reacquire_dist_max_m=3 reacquire_speed_mps=1.5
+[INFO] [1796612032.824755886] [sync_fusion_node]: SyncFusion started ✅ | yolo=/target_centroid_sector lidar=/lidar_sector_dists max_dt=0.100s buffer=2.0s
+[INFO] [1796612035.155119728] [sync_fusion_node]: [CROWD] on t=1796612035.15 reason=gate
+[INFO] [1796612035.955729703] [sync_fusion_node]: [CROWD] off t=1796612035.95
+[INFO] [1796612036.255319880] [sync_fusion_node]: [SYNC] cx=322.0, cy=5.0, dist=0.56m, sector=4, dt=97.9ms
+[INFO] [1796612037.255354141] [sync_fusion_node]: [SYNC] cx=320.0, cy=0.0, dist=0.50m, sector=4, dt=98.5ms
+[INFO] [1796612038.255365689] [sync_fusion_node]: [SYNC] cx=273.0, cy=43.0, dist=0.72m, sector=3, dt=98.5ms
+[INFO] [1796612039.255841521] [sync_fusion_node]: [SYNC] cx=215.0, cy=45.0, dist=0.73m, sector=3, dt=98.9ms
+[INFO] [1796612040.255691913] [sync_fusion_node]: [SYNC] cx=246.0, cy=47.0, dist=0.72m, sector=3, dt=98.5ms
+[INFO] [1796612041.255720629] [sync_fusion_node]: [SYNC] cx=340.0, cy=34.0, dist=0.66m, sector=4, dt=98.7ms
+[INFO] [1796612042.255878759] [sync_fusion_node]: [SYNC] cx=484.0, cy=35.0, dist=0.73m, sector=6, dt=98.7ms
+[INFO] [1796612043.455795429] [sync_fusion_node]: [SYNC] cx=465.0, cy=54.0, dist=0.80m, sector=6, dt=98.7ms
+[INFO] [1796612044.525614778] [sync_fusion_node]: [CONFLICT] on reason=memory-track box_bearing=20.0deg box_range=infm lidar_bearing=48.5deg age=0.271s d=0.304m newest=1
+Traceback (most recent call last):
+  File "/repo/ros2_yolo_ws/scripts/Image/sync_fusion_node.py", line 1015, in <module>
+    main()
+  File "/repo/ros2_yolo_ws/scripts/Image/sync_fusion_node.py", line 1011, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

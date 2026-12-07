@@ -1134,3 +1134,92 @@ Still open, before motion:
 - the full `MOTOR_TRANSPORT_GATE`.
 
 Motion is still blocked.
+
+## Independent audit of rounds 11 and 11b (1cf69aa), 2026-12-07
+
+Full report and every probe, mutation and re-run are in `audit_r11/AUDIT.md`. The auditor (safety-auditor)
+worked offline. It edited nothing tracked and committed nothing.
+
+**Verdict:**
+- **Read-only run with the drive physically disabled:** approve with changes. The changes are logging,
+  recording and an operator procedure.
+- **Motion:** BLOCK.
+
+**Checks the auditor ran:**
+- **Suite:** `check.py` passes 299/299 at 1cf69aa.
+- **New tests against the parent commits:** they fail on fa63212 (7 failures in 5 tests) and on 3fe7611 (2),
+  all by assertion.
+- **Stamps:** all code, harness and bag md5s equal the git blobs and the MANIFEST.
+- **E6 sweeps reproduced:** the auditor re-ran drop4 and nodrop at 1cf69aa (420 runs each). Both match the
+  committed JSONs exactly, with 0 differing fields. Round-10 finding 3 (evidence stamps) is closed.
+
+**Findings:**
+1. **High, blocks motion. The covered-motion guard closes the d5 p30 timing, not the self-cover hole.**
+   - The person's own return still counts as a cover.
+   - With the camera's last motion reversed, the same +36.7 deg cluster publishes. Clusters on the
+     with-motion side publish out to +60 deg with no log line.
+   - The motion sign is mostly pixel noise: 3987 of 7231 consecutive E6 fix pairs differ by less than 1 deg.
+   - The "single fix" limit is reached on E6: 27 of the 34 inject runs that enter covered mode have no
+     previous bearing.
+   - Mutation M1 (the previous bearing is never recorded) passes all 299 tests and makes drop4 d5 p30 wrong
+     again.
+2. **High, blocks motion (acceptable for read-only). The assist is effectively unbounded after a gap.**
+   - On nodrop, 42/420 runs take assist steps larger than 20 deg. All of them are outside the camera view.
+   - That gives 839 assisted publishes, 693 of them more than 90 deg off centre, up to 4.98 s after the
+     camera fix.
+   - The walking-speed check bounds nothing after about 1 s.
+   - Probe U2 publishes a +28.5 deg turn for a target at -22 deg, plus 39 more publishes over 3.9 s.
+   - The E6 wrong-turn rule cannot see this, because it needs a camera box within 0.3 s.
+3. **Medium, blocks motion. No test drives the previous-bearing bookkeeping.** Mutations M1 (bearing never
+   recorded), M2 (no 1.0 s window) and M4 (`<= 0` becomes `< 0`) each pass 299/299.
+4. **Medium. A stationary camera refuses a legitimate covered exit on both sides.**
+   - A refused cluster near the prediction hides a valid one: 0 publishes over 4.7 s.
+   - This fails closed and ends at the 5 s limit.
+   - The twin never enters covered mode, so it never measures this.
+5. **Medium, blocks motion. The zigzag s0 false memory-track latch is confirmed.**
+   - The command was zero from 9.6 s to the end, and the target walked out to 4.09 m.
+   - Only an accepted camera box clears the latch.
+6. **Medium. Evidence.**
+   - The zigzag s0 logs lived only in the scratchpad. They are now copied, with md5s, to
+     `audit_r11/twin_zigzag_s0_1cf69aa_attempt1/`.
+   - The "twin noise" argument is sound for 105 vs 106. It does not cover the covered guard, which the twin
+     never exercises, or the latch rate.
+7. **Low. Logs.**
+   - Allowances share the `[CONFLICT]` prefix.
+   - There is no `[COVER] off` line.
+   - The once-only sets are never pruned.
+   - No crash paths were found.
+8. **Low. Correct as built.**
+   - The `edge_exit` source is correct, and the camera fix wins a tie.
+   - `prev_camera_bearing` is set in one place and is cleared on lock-on, unlock and reacquire.
+   - Exactly 1.0 s comes out as None because of floating point, which is immaterial.
+
+**Claude's verification (independent re-runs):**
+- **M1 reproduced:** a fresh `git archive` of 1cf69aa with the one-line M1 change passes `check.py` 299/299.
+- **E6 drop4 d5 p30 with `round11/replay3.py`:**
+  - the mutant gives 3 wrong-direction commands (t = 587.85, 587.95 and 588.05; bearing -30.5 deg; wz +0.8);
+  - unmutated 1cf69aa gives 0, with `[CONFLICT] covered-motion cluster=36.7deg fix=3.0deg prev=9.3deg`.
+- **Probe reproduced:** `audit_r11/probe_r11.py`, re-run on a clean 1cf69aa export, reproduces
+  `probe_r11_1cf69aa.txt` byte for byte (after CR stripping).
+- **zigzag copies:** all six files match `MD5SUMS.txt`.
+
+**Required before a read-only run:**
+- the drive physically disabled, and `follow_allowed` not remapped;
+- the `[CONFLICT]` and `[COVER]` lines shown to the operator, with only `on/off` marked as a latch;
+- recording of `/scan`, the centroid topics, `/yolo_frame`, `/synced_target` and `/cmd_vel`;
+- a written latch recovery procedure.
+
+**Required before motion:**
+- Finding 1 fixed: a fallback or deadband when the camera's motion is unknown, plus a speed bound and the
+  cover test. Measure it on E6 (all cases) and on a twin scenario that enters covered mode.
+- Finding 2 bounded by reference age, field of view and duration, with an out-of-view measure in the
+  harness.
+- Tests that kill mutations M1, M2 and M4.
+- A decision on finding 4.
+- The latch rate over at least 3 twin attempts, and an identity-gated release.
+- The twin judged on per-scenario rates.
+- The -0.75 m/s reverse reviewed.
+- The E6 76.6 s non-motion explained.
+- The full `MOTOR_TRANSPORT_GATE`.
+
+Motion is still blocked.
