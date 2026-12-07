@@ -397,20 +397,31 @@ class WalkUpTest(unittest.TestCase):
                 self.assertTrue(node.published)
                 self.assertFalse(any('[CONFLICT] last-fix' in x for x in node.logs))
 
-    def _covered_motion_node(self, cluster_deg, prev_deg=9.3):
+    def _covered_motion_node(self, cluster_deg, gap=0.14, first_deg=9.3, last_deg=3.0, cluster_range=1.3):
         _, node = make_node(lidar_assist=False)
-        node.gate.accept(0.0, math.radians(3.0), 0.95)
-        # the gate's predicted range ran out past the person's own return, as on E6 four drops (1.34-1.55 m)
-        node.gate.bearing, node.gate.range, node.gate.t = math.radians(3.0), 1.45, 1.7
-        node.gate.bearing_rate = node.gate.range_rate = 0.0
-        node.last_camera_fix, node.last_camera_bearing = 1.53, math.radians(3.0)
-        node.prev_camera_bearing = None if prev_deg is None else math.radians(prev_deg)
+        node.gate.accept(0.0, math.radians(9.3), 0.95)
+        node.gate.accept(1.0, math.radians(9.3), 0.95)
         node.last_target = (320, 240, 4, 0.95)
-        node.recent_ranges = [(1.53, 0.95)]
-        node.now_sec = lambda: 1.9  # past lidar_track_after_s (0.3 s) since the last camera fix
-        node.scan_points = [(math.radians(3.0), 0.95)] + [
-            (math.radians(cluster_deg + k), 1.3) for k in range(-4, 5)]
-        node.scan_time = 1.9
+        f = (WalkUpTest.W / 2.0) / math.tan(math.radians(WalkUpTest.HFOV) / 2.0)
+        for t, deg in ((1.2, first_deg), (1.2 + gap, last_deg)):
+            b = math.radians(deg)
+            cx = int(round(WalkUpTest.W / 2.0 - f * math.tan(b)))
+            # person() returns its front 0.2 m nearer than its centre: the camera range is 0.95 m
+            node.scan_points = scan(person(1.15 * math.cos(b), 1.15 * math.sin(b)))
+            node.scan_time = t
+            node.buf_lidar.clear()
+            node.buf_lidar.append((t, [0.95]))
+            node.try_sync_from_yolo(t, cx, 240, 4)
+        # The gate's predicted range ran out past the person's own return, as on E6 four drops.
+        self.assertEqual(node.last_camera_fix, 1.2 + gap)  # both fixes were accepted
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(last_deg), 1.45, 1.7
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        node.now_sec = lambda: 1.2 + gap + 0.4  # covered-speed limit 1.5 * 0.4 + 0.15 = 0.75 m
+        # the person's own return at the last camera bearing is the "cover"
+        node.scan_points = [(math.radians(last_deg), 0.95)] + [
+            (math.radians(cluster_deg + k), cluster_range) for k in range(-4, 5)]
+        node.scan_time = 1.2 + gap + 0.4
+        node.published.clear()  # the two camera fixes published; only the LiDAR track is under test
         return node
 
     def test_covered_motion_guard_refuses_cluster_against_camera_motion(self):
@@ -423,18 +434,160 @@ class WalkUpTest(unittest.TestCase):
         self.assertIsNone(node.assist_last)
         lines = [line for line in node.logs if 'covered-motion' in line]
         self.assertEqual(len(lines), 1)
+        self.assertIn('motion=known', lines[0])
         self.assertTrue(any(line.startswith('[COVER] on') for line in node.logs))
 
     def test_covered_motion_guard_allows_cluster_with_camera_motion(self):
         node = self._covered_motion_node(-25.0)
+        self.assertIsNotNone(node.prev_camera_bearing)
+        self.assertGreaterEqual(abs(node.last_camera_bearing - node.prev_camera_bearing),
+                                node.lidar_covered_motion_deadband)
         node.track_with_lidar()
-        self.assertTrue(node.published)
-
-    def test_covered_motion_guard_without_previous_fix_keeps_existing_behavior(self):
-        node = self._covered_motion_node(36.7, prev_deg=None)
-        node.track_with_lidar()
-        self.assertTrue(node.published)
+        self.assertTrue(node.published)  # with M1 (prev always None) motion is unknown and -25 deg is filtered
         self.assertFalse(any('covered-motion' in line for line in node.logs))
+
+    def test_refused_cluster_nearer_the_prediction_no_longer_hides_a_valid_one(self):
+        # Audit r11 finding 4: lidar_track returns only the best cluster. The against-motion +25 deg cluster is
+        # nearer the prediction (3 deg) than the with-motion -20 deg one, so a refusal after choosing hid -20.
+        node = self._covered_motion_node(-20.0)
+        node.scan_points = [(math.radians(3.0), 0.95)] + [
+            (math.radians(25.0 + k), 1.3) for k in range(-4, 5)] + [
+            (math.radians(-20.0 + k), 1.3) for k in range(-4, 5)]
+        node.track_with_lidar()
+        self.assertEqual(len(node.published), 1)  # on the first tick
+        cx = node.published[0][0]
+        self.assertGreater(cx, node.image_width / 2.0)  # right of centre: the -20 deg cluster
+        lines = [line for line in node.logs if 'covered-motion' in line]
+        self.assertEqual(len(lines), 1)
+        self.assertIn('cluster=25.0deg', lines[0])
+        self.assertIn('motion=known', lines[0])
+
+    def test_covered_motion_deadband_marks_small_motion_unknown_and_boundary_known(self):
+        small = self._covered_motion_node(-25.0, gap=0.14, last_deg=7.4)
+        # Accepted camera bearings differ by 1.9 degrees, below the configured 2 degree deadband.
+        small.track_with_lidar()
+        self.assertFalse(small.published)
+        self.assertTrue(any('motion=unknown' in line for line in small.logs if 'covered-motion' in line))
+
+        known = self._covered_motion_node(-25.0, gap=0.14, last_deg=7.2)
+        self.assertGreaterEqual(abs(known.last_camera_bearing - known.prev_camera_bearing),
+                                known.lidar_covered_motion_deadband)
+        known.track_with_lidar()
+        self.assertTrue(known.published)
+
+    def test_covered_motion_1_2_second_gap_has_unknown_motion(self):
+        node = self._covered_motion_node(-25.0, gap=1.2)
+        self.assertIsNone(node.prev_camera_bearing)
+        node.track_with_lidar()
+        self.assertFalse(node.published)
+        self.assertTrue(any('motion=unknown' in line for line in node.logs if 'covered-motion' in line))
+
+    def test_stationary_covered_camera_keeps_separation_band_only(self):
+        near = self._covered_motion_node(15.0, first_deg=9.3, last_deg=9.3)
+        near.track_with_lidar()
+        self.assertTrue(near.published)
+
+        far = self._covered_motion_node(36.7, first_deg=9.3, last_deg=9.3)
+        far.track_with_lidar()
+        self.assertFalse(far.published)
+        self.assertTrue(any('motion=unknown' in line for line in far.logs if 'covered-motion' in line))
+
+    def test_covered_speed_bound_refuses_far_cluster_and_allows_inside_bound(self):
+        # with the camera's motion, but 0.91 m from the last camera position (3 deg, 0.95 m) after 0.4 s
+        far = self._covered_motion_node(-35.0, cluster_range=1.45)
+        far.track_with_lidar()
+        self.assertFalse(far.published)
+        self.assertEqual(sum('covered-speed' in line for line in far.logs), 1)
+        self.assertFalse(any('covered-motion' in line for line in far.logs))
+
+        near = self._covered_motion_node(-25.0)
+        near.track_with_lidar()
+        self.assertTrue(near.published)
+
+    def test_covered_motion_guard_without_previous_fix_keeps_only_nearby_cluster(self):
+        node = self._covered_motion_node(36.7, gap=1.2)
+        self.assertIsNone(node.prev_camera_bearing)
+        node.track_with_lidar()
+        self.assertFalse(node.published)
+        self.assertTrue(any('covered-motion' in line and 'motion=unknown' in line for line in node.logs))
+
+    def test_new_lidar_parameter_validation(self):
+        invalid = (
+            ('lidar_covered_motion_deadband_deg', -1.0),
+            ('lidar_covered_motion_deadband_deg', 20.0),
+            ('lidar_covered_motion_deadband_deg', math.nan),
+            ('lidar_assist_ref_max_s', 0.0),
+            ('lidar_assist_ref_max_s', math.inf),
+            ('lidar_out_of_view_max_s', 0.0),
+            ('lidar_out_of_view_max_s', math.nan),
+            ('lidar_max_bearing_deg', 35.0),
+            ('lidar_max_bearing_deg', 181.0),
+            ('lidar_max_bearing_deg', math.inf),
+        )
+        for name, value in invalid:
+            with self.subTest(name=name, value=value):
+                with self.assertRaisesRegex(ValueError, name):
+                    make_node(**{name: value})
+
+    def test_out_of_view_age_and_bearing_limits_log_once_and_leave_gate_unchanged(self):
+        for bearing_deg, age, reason, should_publish in ((-50, 1.5, 'age', True),
+                                                          (-50, 2.5, 'age', False),
+                                                          (-100, 1.5, 'bearing', False)):
+            with self.subTest(bearing=bearing_deg, age=age):
+                _, node = make_node(lidar_assist=False, lidar_last_fix_guard=False)
+                node.gate.accept(0.0, 0.0, 0.9)
+                node.gate.bearing, node.gate.range, node.gate.t = math.radians(bearing_deg), 0.9, 1.2
+                node.gate.bearing_rate = node.gate.range_rate = 0.0
+                node.last_camera_fix, node.last_camera_bearing = 1.0, math.radians(3.0)
+                node.last_target = (320, 240, 4, 0.9)
+                node.now_sec = lambda: 1.0 + age
+                node.scan_points = [(math.radians(bearing_deg + k), 0.9) for k in range(-6, 7)]  # 0.19 m wide
+                node.scan_time = 1.0 + age
+                before = (node.gate.bearing, node.gate.range, node.gate.t)
+                node.track_with_lidar()
+                self.assertEqual(bool(node.published), should_publish)
+                if not should_publish:
+                    self.assertEqual((node.gate.bearing, node.gate.range, node.gate.t), before)
+                    self.assertEqual(sum(f'reason={reason}' in line for line in node.logs), 1)
+
+    def test_assist_reference_age_cap_and_out_of_view_bearing_stop(self):
+        def probe(cap):
+            _, node = make_node(lidar_assist=True, lidar_assist_ref_max_s=cap)
+            node.gate.accept(0.0, math.radians(3.0), 0.95)
+            node.gate.accept(1.2, math.radians(3.0), 0.95)
+            self.assertTrue(node.gate.locked)
+            # 1.0 s after the camera fix (3 deg, 0.95 m) the person is at 60 deg, front 1.0 m: 0.93 m away,
+            # inside the old walking bound (1.5 * 1.0 + 0.08 = 1.58 m), outside the capped one (0.83 m)
+            node.gate.bearing, node.gate.range, node.gate.t = math.radians(60.0), 1.2, 2.2
+            node.gate.bearing_rate = node.gate.range_rate = 0.0
+            node.last_target = (320, 240, 4, 0.95)
+            node.last_camera_fix, node.last_camera_bearing = 1.2, math.radians(3.0)
+            node.now_sec = lambda: 2.2
+            node.scan_points = scan(person(1.2 * math.cos(math.radians(60.0)), 1.2 * math.sin(math.radians(60.0))))
+            node.scan_time = 2.2
+            node.assist_scan_time = None
+            return node
+        self.assertIsNotNone(probe(cap=100.0).assist_with_lidar())  # precondition: only the cap refuses it
+        node = probe(cap=0.5)
+        before = (node.gate.bearing, node.gate.range, node.gate.t)
+        self.assertIsNone(node.assist_with_lidar())
+        self.assertEqual((node.gate.bearing, node.gate.range, node.gate.t), before)
+        self.assertFalse(any('out-of-view' in line for line in node.logs))  # in time and bearing limits
+
+        _, far = make_node(lidar_assist=True)
+        far.gate.accept(0.0, math.radians(-3.0), 1.0)
+        far.gate.accept(1.0, math.radians(-3.0), 1.0)
+        self.assertTrue(far.gate.locked)
+        far.gate.bearing, far.gate.range, far.gate.t = math.radians(-100.0), 1.0, 1.2
+        far.gate.bearing_rate = far.gate.range_rate = 0.0
+        far.last_target = (320, 240, 4, 1.0)
+        far.last_camera_fix, far.last_camera_bearing = 1.0, math.radians(-30.0)
+        far.now_sec = lambda: 1.5
+        # scan() covers only +-90 deg: put the person-sized cluster behind the robot directly (0.21 m wide)
+        far.scan_points = [(math.radians(-100.0 + k), 1.0) for k in range(-6, 7)]
+        far.scan_time = 1.5
+        self.assertIsNone(far.assist_with_lidar())
+        self.assertEqual(sum('reason=bearing' in line for line in far.logs), 1)
 
     def test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard(self):
         _, node = make_node(lidar_assist=True, lidar_assist_speed_mps=10.0)
