@@ -1327,3 +1327,56 @@ The md5 is consistent across every run.
 
 Motion is still blocked: the latch, the -0.75 m/s reverse, the E6 76.6 s non-motion and `MOTOR_TRANSPORT_GATE`
 are all still open.
+
+### Round 12 twin (db0cc7b): 105/110, 0 contacts, below the 106 bar
+
+GitHub Actions run 48965764105 on `claude/twin-full/t22-db0cc7b` (db0cc7b + c199129 = 58c7f01), seeds 0-4.
+db0cc7b is now pushed to PR #21. Rows and summary are in `twin_full_rows_db0cc7b.json` and
+`twin_full_summary_db0cc7b.md`.
+
+| Run | 1cf69aa attempt 1 / 2 | db0cc7b |
+| --- | --- | --- |
+| blind_corner | 1/5 (s0) / 1/5 (s4) | 1/5 (s4) |
+| pass_by s1 | pass (0.974) / pass (1.0) | **FAIL** (view 0.864, gap 0.546) |
+| zigzag, side_step | 5/5 | 5/5 |
+
+**Round-12 lines in the twin.** Out of 115 runs:
+- `out-of-view stop` fires in 2 runs, both failures: blind_corner s1 and s3;
+- `covered-motion` and `covered-speed` fire in 0;
+- `[COVER] on` fires in 1.
+
+So, as the r11 audit said, the twin hardly exercises covered mode.
+
+- **blind_corner s1 is a real cost of the 2.0 s out-of-view limit.**
+  - The edge exit was allowed at 53.5 deg. The LiDAR then followed the real target, which ground truth puts
+    at 54.8 deg, 1.17 m, at t = 14.0.
+  - At age 2.08 s, `[LIDAR] out-of-view stop bearing=59.0deg` stopped it while the target was coming back
+    toward the image (43.8 -> 35.3 deg).
+  - The robot stood still from 14.5 to 16.5 s until the camera reacquired. The run ended with gap 0.519 m
+    and view 0.841, just under the bar.
+  - s1 also failed on both 1cf69aa attempts and on fa63212. It passed on 3fe7611 and b6d1862.
+- **blind_corner s3 is not caused by round 12.**
+  - The round-10 `last-fix` guard refused the target at 58.5 deg (fix 20.4 deg) after 2.0 s.
+  - The robot was already stationary from about 12 s, while the target walked out to 3.1 m at 72 deg.
+  - The out-of-view stop came 0.1 s after the refusal.
+  - s3 failed on both 1cf69aa attempts as well.
+- **pass_by s1 is not attributed.**
+  - It is the first pass_by s1 failure in 13 full-twin runs.
+  - It has no round-12 line.
+  - Ground truth keeps the target inside the image (at most 27 deg), with a camera fix almost every tick.
+  - So none of the round-12 paths is active:
+    - covered mode needs a cover;
+    - the out-of-view limits need more than 35 deg;
+    - the reference-age cap binds only after a gap of more than 0.5 s with no fix.
+  - Against 1cf69aa attempt 2, the trajectories already differ by t = 6 s (target -3.2 vs -1 deg), before
+    any LiDAR-only period. That is consistent with the twin's run-to-run noise (114/115 runs differed
+    between two identical 1cf69aa attempts), but this one run cannot prove it.
+
+**Standing.**
+- E6 is 0/420 in all six cases.
+- The twin is 105/110 with 0 contacts in one attempt. A single run cannot separate 105 from 106 (see the
+  1cf69aa attempts).
+- The one cost attributable to round 12 is the 2.0 s out-of-view stop on a real target in blind_corner s1.
+  Options are a longer limit, or resetting the age while the LiDAR track stays continuous and in range.
+
+Motion is still blocked.
