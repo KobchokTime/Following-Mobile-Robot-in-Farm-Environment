@@ -1,0 +1,23 @@
+M1_prev_never_set
+  Ran 299 tests in 4.656s
+  OK
+M2_no_1s_window
+  Ran 299 tests in 5.130s
+  OK
+M3_prev_after_overwrite
+  FAIL: test_a_nearer_person_at_the_edge_is_not_taken_as_the_target (test_walk_up.LidarAssistTest.test_a_nearer_person_at_the_edge_is_not_taken_as_the_target)
+  FAIL: test_a_target_that_walks_behind_someone_and_out_of_view_is_followed_with_the_lidar (test_walk_up.LidarAssistTest.test_a_target_that_walks_behind_someone_and_out_of_view_is_followed_with_the_lidar)
+  Ran 299 tests in 5.341s
+  FAILED (failures=2)
+M4_strict_lt
+  Ran 299 tests in 5.157s
+  OK
+M5_assist_edge_exit
+  FAIL: test_assist_fix_does_not_qualify_for_edge_exit (test_walk_up.WalkUpTest.test_assist_fix_does_not_qualify_for_edge_exit) (assist_fix=True)
+  FAIL: test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard (test_walk_up.WalkUpTest.test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard)
+  Ran 299 tests in 4.663s
+  FAILED (failures=2)
+M6_no_covered_guard
+  FAIL: test_covered_motion_guard_refuses_cluster_against_camera_motion (test_walk_up.WalkUpTest.test_covered_motion_guard_refuses_cluster_against_camera_motion)
+  Ran 299 tests in 4.196s
+  FAILED (failures=1)

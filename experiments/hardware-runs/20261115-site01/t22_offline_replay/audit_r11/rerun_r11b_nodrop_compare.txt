@@ -1,0 +1,5 @@
+runs 420 420 | wrong 0 0 | conflict runs 132 132 | synced 78855 78855 | md5_consistent True True
+stamps equal: {'md5': True, 'bag_md5': True, 'sweep_md5': True, 'params': True, 'args': True, 'log_kind_runs': True}
+row fields differing: 0 []
+log_kind_runs {'[CONFLICT] on': 132, '[CONFLICT] last-fix': 255, '[CONFLICT] covered-motion': 0, '[CONFLICT] assist-jump': 0, '[CONFLICT] edge-exit': 16, '[COVER] on': 6}
+covered-motion runs: []

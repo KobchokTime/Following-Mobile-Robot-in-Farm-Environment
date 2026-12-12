@@ -1,0 +1,11 @@
+--- a/sync_fusion_node.py
++++ b/sync_fusion_node.py
+@@ -771,7 +771,7 @@
+             if self.assist_last is not None and self.assist_last[0] > fix[0]:
+                 fix = (self.assist_last[0], self.assist_last[1], 'assist')
+             fix_time, fix_bearing, fix_source = fix
+-            edge_exit = (fix_source == 'camera' and abs(fix_bearing) >= self.edge_rad and bearing * fix_bearing > 0 and
++            edge_exit = (abs(fix_bearing) >= self.edge_rad and bearing * fix_bearing > 0 and
+                          abs(bearing) >= abs(fix_bearing))
+             if self.covered_fix == self.last_camera_fix and self.prev_camera_bearing is not None \
+                     and abs(bearing - self.last_camera_bearing) > self.lidar_conflict_sep:

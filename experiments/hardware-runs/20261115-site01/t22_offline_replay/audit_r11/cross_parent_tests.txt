@@ -1,0 +1,22 @@
+== 1cf69aa test_walk_up.py against fa63212 node
+      2 AssertionError: ValueError not raised
+      1 Ran 74 tests in 1.748s
+      1 FAILED (failures=7)
+      1 FAIL: test_lidar_edge_deg_must_be_inside_half_hfov (test_walk_up.WalkUpTest.test_lidar_edge_deg_must_be_inside_half_hfov) (edge=36.0)
+      1 FAIL: test_lidar_edge_deg_must_be_inside_half_hfov (test_walk_up.WalkUpTest.test_lidar_edge_deg_must_be_inside_half_hfov) (edge=35.0)
+      1 FAIL: test_last_fix_conflict_logs_once_per_side (test_walk_up.WalkUpTest.test_last_fix_conflict_logs_once_per_side)
+      1 FAIL: test_covered_motion_guard_refuses_cluster_against_camera_motion (test_walk_up.WalkUpTest.test_covered_motion_guard_refuses_cluster_against_camera_motion)
+      1 FAIL: test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard (test_walk_up.WalkUpTest.test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard)
+      1 FAIL: test_assist_fix_does_not_qualify_for_edge_exit (test_walk_up.WalkUpTest.test_assist_fix_does_not_qualify_for_edge_exit) (assist_fix=True)
+      1 FAIL: test_assist_fix_does_not_qualify_for_edge_exit (test_walk_up.WalkUpTest.test_assist_fix_does_not_qualify_for_edge_exit) (assist_fix=False)
+      1 AssertionError: True != False
+      1 AssertionError: Lists differ: [[0.0, 240.0, 1.3, 0.0, 0.0, 0.0]] != []
+      1 AssertionError: Lists differ: [[0.0, 240.0, 0.8000000000000002, 0.0, 0.0, 0.0]] != []
+      1 AssertionError: False != True
+      1 AssertionError: 1 != 2
+== 1cf69aa test_walk_up.py against 3fe7611 node
+      2 AssertionError: unexpectedly None
+      1 Ran 74 tests in 1.950s
+      1 FAILED (failures=2)
+      1 FAIL: test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard (test_walk_up.WalkUpTest.test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard)
+      1 FAIL: test_assist_accepts_a_21_degree_side_step (test_walk_up.WalkUpTest.test_assist_accepts_a_21_degree_side_step)

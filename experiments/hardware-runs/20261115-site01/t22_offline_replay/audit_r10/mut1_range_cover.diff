@@ -1,0 +1,12 @@
+--- /c/Users/Time/AppData/Local/Temp/claude/53ec1b726144c09b/4e2abf63-0ae0-4bcd-8cc5-7bd4e1f68040/scratchpad/code_fa63212/ros2_yolo_ws/scripts/Image/sync_fusion_node.py	2026-12-07 06:07:12.000000000 +0700
++++ /c/Users/Time/AppData/Local/Temp/claude/53ec1b726144c09b/4e2abf63-0ae0-4bcd-8cc5-7bd4e1f68040/scratchpad/audit_r10/code_mut/ros2_yolo_ws/scripts/Image/sync_fusion_node.py	2026-12-07 06:56:22.776244400 +0700
+@@ -720,7 +720,8 @@
+         if abs(self.last_camera_bearing) < self.edge_rad and abs(pb) < self.edge_rad \
+                 and self.covered_fix != self.last_camera_fix:
+             cover = box_range(self.scan_points, self.last_camera_bearing)
+-            if cover is None or cover >= pr - max(self.occl_gap, 0.2):
++            seen_cov = max([r0 for _, r0 in self.recent_ranges] + [self.last_target[3]])
++            if cover is None or cover >= pr - max(self.occl_gap, 0.2) or cover >= seen_cov - 0.2:
+                 return
+             # remembered until the next camera fix: once the target has come out beyond the one who covered
+             # it, they no longer cover the bearing it was last seen at (blind_corner s3 on a30c90d)
