@@ -1470,8 +1470,10 @@ it. The other 11 were not traced.
 - Closing is measured in the robot's frame, so the robot's own turn also closes a stationary person or post. The
   condition shows that the camera will soon see the cluster, not that the cluster is the target. The cap and the
   continuity with the earlier track are what bound the risk.
-- The extension has been exercised only by unit tests and by 7 simulated runs, none with a second person near the
-  track while it was active.
+- The extension has been exercised only by unit tests and by 7 simulated runs. In all 7 it followed the real target:
+  when it started, the LiDAR bearing was within 3 deg of the target's true bearing, and the camera then got the
+  target back. The bystander was 0.82-0.96 m from the target at that moment but 95-107 deg to the side, outside the
+  90 deg bearing limit. So no run tests a second person on the path between the target and the image.
 - Not yet run: the CI twin on 4e17875, and an independent audit of rounds 12 and 13.
 
 The bag reader had to be replaced for these runs; see `round13/bag_reader/README.md`.
