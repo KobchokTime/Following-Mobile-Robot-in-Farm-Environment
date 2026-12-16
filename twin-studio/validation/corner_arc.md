@@ -71,8 +71,12 @@ Sensitivity (80 runs each, seeds 0-19, the same trigger before a last fix to slo
 
 ## T22 replay gate (E6)
 
-Not finished when this was written: the replay with `avoid_arc` on (6 cases x 420 timings) was still running, so there is no
-result yet. With the option off the controller behaves as in round 13.
+The T22 replay of the recorded E6 session (`round13/replay5.py`, unmodified) with `avoid_arc` on: **0 wrong turns in 2520 runs**,
+the same six cases x 420 timings as the round 13 reference. The option was really in use: it took an arc in 2478 of them, at
+about 586 s. Every run has the same number of target messages and commands as its reference run.
+
+The replay feeds recorded sensor data, so it shows what the controller commands, not where the robot would have gone. It ran
+on the round 13 fusion code, not round 14.
 
 ## Before this goes on the robot
 
