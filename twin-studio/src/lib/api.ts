@@ -1,0 +1,24 @@
+import type { Job, Params, RunFile, RunSummary, Version } from '../types';
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`/api/${path}`, init);
+  const body = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
+  return body as T;
+}
+
+const post = (body: unknown): RequestInit => ({
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+export const api = {
+  runs: () => call<RunSummary[]>('runs'),
+  run: (id: string) => call<RunFile>(`runs/${id}`),
+  versions: () => call<{ default: string; versions: Version[] }>('versions'),
+  jobs: () => call<Job[]>('jobs'),
+  start: (body: { code: string; scenario: string; seeds: number[]; attempts: number[]; params: Params }) =>
+    call<Job[]>('experiments', post(body)),
+  cancel: (id: number) => call<Job>(`jobs/${id}/cancel`, post({})),
+};

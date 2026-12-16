@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.cache/
+data/local/
+code_versions.local.json
+__pycache__/

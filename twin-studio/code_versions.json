@@ -1,0 +1,20 @@
+{
+  "comment": "Versions of the twin and robot nodes the Experiment panel can run. Files are read with git, never from a working tree. 'repo' is a folder; '.' is this repository. Versions that exist only on one PC go in code_versions.local.json (same format, not in git).",
+  "default": "r12",
+  "versions": [
+    {
+      "id": "r12",
+      "label": "T22 round 12 (db0cc7b)",
+      "commit": "db0cc7b",
+      "repo": ".",
+      "note": "The code of the two recorded blind_corner runs. Stops LiDAR-only following 2.0 s after the last camera fix."
+    },
+    {
+      "id": "r11b",
+      "label": "T22 round 11b (1cf69aa)",
+      "commit": "1cf69aa",
+      "repo": ".",
+      "note": "Before the out-of-view limits."
+    }
+  ]
+}
