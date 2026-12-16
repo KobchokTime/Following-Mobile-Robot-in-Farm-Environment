@@ -30,6 +30,7 @@ npm --prefix twin-studio start
   - แถบบน: เป้าอยู่ในมุมกล้องหรือหลุด
   - แถบล่าง: เขียวคือเคลื่อนที่ เหลืองคือคำสั่งเป็นศูนย์แล้วแต่ล้อยังหมุน เทาคือหยุดนิ่ง
   - สามเหลี่ยม: บรรทัด log สำคัญ คลิกเพื่อไปที่เวลานั้น
+    สีแดง = ล็อกให้หยุดตามเพราะกล้องกับ LiDAR เห็นคนละที่ สีขาว = เจอกล่องไกลผิดปกติหนึ่งกล่อง กำลังรอกล่องที่สอง (r14) สีเหลือง = อย่างอื่น
 - **รันทั้งหมด / ทดลอง / ผล / กราฟ / Log**: เลือกรันเป็น A หรือ B เมื่อเปิดครบสองรัน ทุกหน้าจะเทียบให้บนเวลาเดียวกัน
 
 ลิงก์บนแถบที่อยู่เก็บรัน แท็บ และเวลาที่เปิดอยู่ เช่น
@@ -66,6 +67,16 @@ twin ตัวจริงรันบน ROS 2 ใน GitHub Actions เคร�
 ```powershell
 python twin-studio/runner/local_twin.py run --code r12 --scenario blind_corner --seed 1 --attempt 1 --out twin-studio/data/local/my_run
 ```
+
+### จูนหลายค่าพร้อมกัน
+
+[`runner/tune.py`](runner/tune.py) รันหลายชุดค่า หลาย seed แบบขนาน แล้วนับผ่าน ทำเป้าหลุด ชน และตามผิดคน เทียบกันทีละรัน
+
+```powershell
+python twin-studio/runner/tune.py --scenarios blind_corner --seeds 0-9 --attempts 1-2 --grid twin-studio/validation/corner_arc/grid_one_at_a_time.json --out rows.json
+```
+
+**เลือกชุดค่าที่ดีที่สุดแล้วต้องลองกับ seed ใหม่เสมอ** ชุดที่ชนะจาก 120 ชุดเคยได้ 13/20 แต่เหลือ 6/20 บน seed ใหม่ ผลการจูน `blind_corner` อยู่ใน [`validation/corner_arc.md`](validation/corner_arc.md) และผล T22 รอบ 14 เทียบรอบ 13 อยู่ใน [`validation/round14.md`](validation/round14.md)
 
 ### เพิ่มโค้ดหุ่นรุ่นอื่น
 

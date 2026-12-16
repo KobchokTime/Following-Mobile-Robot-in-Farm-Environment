@@ -1,0 +1,191 @@
+{
+ "baseline": {},
+ "bearing": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing"
+   }
+  }
+ },
+ "dist0.6": {
+  "params": {
+   "follow_stop": {
+    "target_distance": 0.6
+   }
+  }
+ },
+ "dist0.7": {
+  "params": {
+   "follow_stop": {
+    "target_distance": 0.7
+   }
+  }
+ },
+ "dist0.8": {
+  "params": {
+   "follow_stop": {
+    "target_distance": 0.8
+   }
+  }
+ },
+ "dist1.0": {
+  "params": {
+   "follow_stop": {
+    "target_distance": 1.0
+   }
+  }
+ },
+ "bearing_dist0.6": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "target_distance": 0.6
+   }
+  }
+ },
+ "bearing_dist0.7": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "target_distance": 0.7
+   }
+  }
+ },
+ "bearing_dist0.8": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "target_distance": 0.8
+   }
+  }
+ },
+ "bearing_dist1.0": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "target_distance": 1.0
+   }
+  }
+ },
+ "bearing_gain1.5": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "bearing_gain": 1.5
+   }
+  }
+ },
+ "bearing_gain4.0": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "bearing_gain": 4.0
+   }
+  }
+ },
+ "bearing_dead1.0": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "bearing_deadband_deg": 1.0
+   }
+  }
+ },
+ "bearing_dead6.0": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "bearing_deadband_deg": 6.0
+   }
+  }
+ },
+ "front0": {
+  "params": {
+   "follow_stop": {
+    "front_band_radius": 0,
+    "wide_front_radius": 0
+   }
+  }
+ },
+ "ang0.6": {
+  "params": {
+   "follow_stop": {
+    "angular_gain": 0.6
+   }
+  }
+ },
+ "delay0.0": {
+  "params": {
+   "follow_stop": {
+    "avoid_delay_s": 0.0
+   }
+  }
+ },
+ "bearing_delay0.0": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.0
+   }
+  }
+ },
+ "delay0.3": {
+  "params": {
+   "follow_stop": {
+    "avoid_delay_s": 0.3
+   }
+  }
+ },
+ "bearing_delay0.3": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.3
+   }
+  }
+ },
+ "delay2.0": {
+  "params": {
+   "follow_stop": {
+    "avoid_delay_s": 2.0
+   }
+  }
+ },
+ "bearing_delay2.0": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 2.0
+   }
+  }
+ },
+ "noback": {
+  "params": {
+   "follow_stop": {
+    "avoid_back_mps": 0.0
+   }
+  }
+ },
+ "back0.2": {
+  "params": {
+   "follow_stop": {
+    "avoid_back_mps": 0.2
+   }
+  }
+ },
+ "bearing_back0.2": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_back_mps": 0.2
+   }
+  }
+ },
+ "noavoid": {
+  "params": {
+   "follow_stop": {
+    "obstacle_avoid": false
+   }
+  }
+ }
+}

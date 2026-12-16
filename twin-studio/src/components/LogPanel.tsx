@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { LogLine, Run } from '../lib/derive';
 import { playback, usePlayback } from '../lib/playback';
 import { cx, Empty, Slot } from './common';
-import { TAGS } from './Timeline';
+import { eventLook } from './Timeline';
 
 export function LogPanel({ a, b }: { a: Run; b: Run | null }) {
   const [routine, setRoutine] = useState(true);
@@ -57,7 +57,7 @@ function Line({ line: l, index, current, future }: { line: LogLine; index: numbe
     <div
       data-i={index}
       className={cx('flex gap-3 px-3 leading-[19px] hover:bg-raised', l.t !== null && 'cursor-pointer', current && 'bg-accent/20', future && !current && 'text-muted')}
-      title={l.tag ? TAGS[l.tag] : undefined}
+      title={l.tag ? eventLook(l).label : undefined}
       onClick={() => {
         if (l.t === null) return;
         playback.pause();

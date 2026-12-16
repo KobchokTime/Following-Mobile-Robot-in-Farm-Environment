@@ -16,7 +16,7 @@ const VIEW = {
   out: { label: 'เป้าหลุดมุมกล้อง', style: 'bg-critical' },
 };
 
-export const TAGS: Record<string, string> = {
+const TAGS: Record<string, string> = {
   INIT: 'ล็อกเป้าแล้ว เริ่มเดินตาม',
   WAIT: 'รอเป้าเข้าระยะเริ่มต้น',
   CROWD: 'มีคนอื่นอยู่ใกล้เป้า',
@@ -30,7 +30,25 @@ export const TAGS: Record<string, string> = {
   AVOID: 'เบี่ยงหลบสิ่งกีดขวาง',
   BACK: 'ถอยหลัง',
   TRAIL: 'เดินตามรอยเป้า',
+  ARC: 'อ้อมคนที่ยืนชิดทาง',
 };
+
+/** Lines whose tag alone does not say which way the decision went. */
+const DETAILS: [string, string, string?][] = [
+  ['[CONFLICT] on', 'กล้องเห็นคนคนละที่กับ LiDAR ล็อกให้หยุดตาม', 'bg-critical'],
+  ['[CONFLICT] far-box waiting', 'กล่องไกลผิดปกติหนึ่งกล่อง รอกล่องที่สองยืนยัน ยังไม่ล็อก', 'bg-text'],
+  ['[CONFLICT] off', 'กล้องยืนยันเป้าแล้ว ปลดล็อก'],
+  ['[CONFLICT] edge-exit', 'เป้าเดินออกทางขอบภาพ ให้ LiDAR ตามต่อ'],
+  ['[CONFLICT] last-fix', 'จุดจาก LiDAR กระโดดจากตำแหน่งล่าสุดที่กล้องเห็น ไม่ใช้'],
+  ['[LIDAR] extended follow', 'เป้าพ้นมุมกล้องเกิน 2 วินาที ตามต่อด้วย LiDAR'],
+  ['[LIDAR] out-of-view stop', 'เป้าพ้นมุมกล้อง หยุดตามด้วย LiDAR'],
+  ['[ARC] off', 'เลิกอ้อม กลับไปเดินตามปกติ'],
+];
+
+export function eventLook(l: LogLine) {
+  const d = DETAILS.find(([start]) => l.text.startsWith(start));
+  return { label: d?.[1] ?? TAGS[l.tag!] ?? l.tag ?? '', style: d?.[2] ?? 'bg-amber' };
+}
 
 export function Timeline({ runs }: { runs: Run[] }) {
   const playing = usePlayback((p) => p.playing);
@@ -140,9 +158,9 @@ function Events({ events, left }: { events: LogLine[]; left: (v: number) => stri
       {events.map((e) => (
         <button
           key={e.key}
-          className="absolute -top-[9px] h-2 w-[7px] -translate-x-1/2 bg-amber [clip-path:polygon(0_0,100%_0,50%_100%)] hover:bg-text"
+          className={cx('absolute -top-[9px] h-2 w-[7px] -translate-x-1/2 [clip-path:polygon(0_0,100%_0,50%_100%)] hover:brightness-125', eventLook(e).style)}
           style={{ left: left(e.t!) }}
-          title={`${e.t!.toFixed(2)} s · ${TAGS[e.tag!] ?? e.tag}\n${e.text}`}
+          title={`${e.t!.toFixed(2)} s · ${eventLook(e).label}\n${e.text}`}
           aria-label={`ไปที่ ${e.t!.toFixed(2)} วินาที ${e.text}`}
           onPointerDown={(ev) => ev.stopPropagation()}
           onClick={() => {

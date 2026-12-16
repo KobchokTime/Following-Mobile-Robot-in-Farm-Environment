@@ -1,0 +1,89 @@
+# `blind_corner`: tuning, and a controller change that fixes most of it
+
+2026-12-17. Simulation only: the local runner (`runner/local_twin.py`), not the CI twin and not the robot.
+Base code: T22 round 13 (4e17875). Change: commit eac329d on `claude/robot/corner-arc`, one new option
+`follow_stop.avoid_arc`, **off by default**. No fusion code changed.
+
+## Result
+
+Project bar: at least 106 of 110 runs passed (22 scenarios x seeds 0-4, without `fast_side_step_left`), 0 contacts.
+
+| Seeds 0-4, one column per attempt | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Round 13 | 104 | 105 | 105 | 107 | 107 |
+| Round 13 + `avoid_arc` | 109 | 110 | 108 | 110 | 108 |
+
+| Seeds never used while tuning | Round 13 | + `avoid_arc` |
+| --- | --- | --- |
+| `blind_corner`, seeds 200-239, 2 attempts | 19/80 (24 %) | 63/80 (79 %, 95 % CI 69-86 %) |
+| The 22 scenarios, seeds 200-209, 2 attempts | 425/440 | 434/440 |
+| Contacts | 0 | 0 |
+| Runs that followed somebody else for 1 s or longer | 0 | 0 |
+
+No other scenario lost a run in these sets. `fast_side_step_left` fails every time with both versions.
+Round 13 on the CI twin scored 108/110 in one attempt (T22 report, run 49866847972), so it can meet the bar
+without this change; the local runner puts it at 104-107. The change has not been run on CI.
+
+## Why the robot lost the target
+
+The bystander stands 0.55 m from the robot's straight path, so their near side is 5 cm outside the 0.30 m corridor.
+Scan noise is about 3 cm per ray and the nearest ray counts, so on many scans they are inside it. The obstacle stop
+holds the robot beside them. It then turns in place towards the target, which puts the bystander between the two
+of them, and the target messages stop.
+
+## Parameters alone do not fix it
+
+120 random sets of the controller's own parameters (steering, gains, avoid timing) were tried, with every safety
+setting left alone. The best passed 13/20 against 3/20. On new seeds the same set passed 6/20 against 8/20 for the
+untouched code: it had been picked by luck. The ten best sets passed 5-10 of 20 there. The earlier trail mode
+(`avoid_trail`) passed 2/40 on this code.
+
+## The change
+
+When the obstacle stop is about to brake on the follower's own arc, the robot takes the nearest clear arc instead,
+if there is one. It
+- is never faster than the follower asks, and bends at most 2/m;
+- does not turn away from a target 20 degrees or more to one side;
+- passes through the same obstacle stop, spin check and per-scan re-check as every other command;
+- does nothing without a target message or a fresh scan.
+
+`spin_clear_radius_m` 0.40, `obstacle_stop`, `obstacle_stop_m`, `max_decel`, `avoid_trail` off and the 0.90
+in-view rule are unchanged. `scripts/check.py` passes (327 tests, 8 of them new; one checks 3000 random scenes
+against the stop, the spin check and the speed limit).
+
+An earlier version swerved whenever somebody was near the path. In `walk_up_same` seeds 8 and 9 it then followed the
+stranger in the same clothes for 12 and 18 s. It now acts only when the stop would brake. `tune.py` counts runs
+like that ("wrong-person") since.
+
+Sensitivity (80 runs each, seeds 0-19, the same trigger before a last fix to slowed arcs): margin 0.02-0.04 m passed
+54-61, 0.06 m passed 48-49, round 13 passed 23. The look-ahead made little difference.
+
+## What it costs, and what is left
+
+- **The robot passes walking people closer.** Centre to centre, median of the closest approach: `crossing` 0.61-0.62 m
+  to 0.56 m, `shade_crossing` 0.62 m to 0.56-0.57 m; lowest 0.52 m. The body is 0.235 m to the side and a person is
+  0.2 m in the simulator, so 0.52 m leaves about 9 cm. This is inside the stop's own 0.30 m corridor rule, but it is
+  less than before.
+- **About one `blind_corner` run in five still fails.** Of 18 lost runs classified, 17 stopped on a T22 conflict guard,
+  14 of them because of a camera box on the other side of the image while the target was out of view. The T22
+  report describes the same latch. That is a deliberate stop, so it was left alone.
+- **Passing runs have little margin**: the median in-view share is 0.91 against the 0.90 rule.
+
+## T22 replay gate (E6)
+
+Not finished when this was written: the replay with `avoid_arc` on (6 cases x 420 timings) was still running, so there is no
+result yet. With the option off the controller behaves as in round 13.
+
+## Before this goes on the robot
+
+CI twin, review of the controller change, and a decision on the smaller distance to walking people. Motion is
+still blocked.
+
+## Files
+
+`corner_arc/grid_*.json` are the settings, `corner_arc/rows_*.json` one row per run. Re-run (the `arc` version must be
+listed in `code_versions.json` or `code_versions.local.json` with commit eac329d):
+
+```
+python runner/tune.py --scenarios all --seeds 0-4 --attempts 1-5 --grid validation/corner_arc/grid_final.json
+```

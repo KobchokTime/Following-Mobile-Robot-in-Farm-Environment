@@ -3,6 +3,13 @@
   "default": "r12",
   "versions": [
     {
+      "id": "r13",
+      "label": "T22 round 13 (4e17875)",
+      "commit": "4e17875",
+      "repo": ".",
+      "note": "Follows past 2.0 s only while the LiDAR track keeps closing, hard cap 3.5 s."
+    },
+    {
       "id": "r12",
       "label": "T22 round 12 (db0cc7b)",
       "commit": "db0cc7b",

@@ -4,7 +4,8 @@
     python runner/import_recorded.py                  # the runs listed in recorded_sources.json
     python runner/import_recorded.py --dir RUN_DIR --id my_run   # any folder with state.jsonl and score.json
 
-The original files are copied byte for byte and checked against MD5SUMS.txt. Two things are derived:
+The original files are copied byte for byte and checked against MD5SUMS.txt; if the source has none, one is written
+at import. Two things are derived:
 
 sensors.json  state.jsonl has no LiDAR points or camera boxes. The simulator draws all its noise from
               seeded streams, so stepping the same world code through the recorded poses gives them again.
@@ -121,6 +122,9 @@ def import_run(run_id: str, files: dict[str, bytes], code_id: str, origin: dict)
         if name in sums and hashlib.md5(blob).hexdigest() != sums[name]:
             raise SystemExit(f"{run_id}/{name} does not match MD5SUMS.txt")
         (out / name).write_bytes(blob)
+    if "MD5SUMS.txt" not in files:  # none came with the run: keep the sums of the files as they were copied
+        (out / "MD5SUMS.txt").write_text("".join(f"{hashlib.md5(b).hexdigest()} *{n}\n" for n, b in sorted(files.items())),
+                                         encoding="utf-8", newline="\n")
     rows = [json.loads(line) for line in files["state.jsonl"].decode().splitlines() if line.strip()]
     score = json.loads(files["score.json"])
     code, info = code_store.export(code_id)
@@ -151,11 +155,13 @@ def main() -> int:
     ap.add_argument("--id", help="name for --dir")
     ap.add_argument("--code", default=code_store.versions()["default"])
     ap.add_argument("--attempt", type=int)
+    ap.add_argument("--workflow-run", type=int, help="GitHub Actions run the folder came from")
     args = ap.parse_args()
     if args.dir:
         names = ["state.jsonl", "score.json", "MD5SUMS.txt", *(f"{n}.log" for n in LOGS)]
         files = {n: (args.dir / n).read_bytes() for n in names if (args.dir / n).exists()}
-        import_run(args.id or args.dir.name, files, args.code, {"folder": args.dir.name, "attempt": args.attempt})
+        import_run(args.id or args.dir.name, files, args.code, {"folder": args.dir.name, "attempt": args.attempt,
+                                                                   "workflow_run": args.workflow_run})
         return 0
     repo = STUDIO.parent
     for s in json.loads((STUDIO / "recorded_sources.json").read_text(encoding="utf-8"))["runs"]:

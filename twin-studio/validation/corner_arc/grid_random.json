@@ -1,0 +1,1963 @@
+{
+ "baseline": {},
+ "r000": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.46,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.94,
+    "speed_ff_gain": 1.07,
+    "tolerance": 0.05,
+    "bearing_gain": 2.12,
+    "bearing_deadband_deg": 4.5
+   }
+  }
+ },
+ "r001": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.07,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.18,
+    "speed_ff_gain": 0.65,
+    "tolerance": 0.06,
+    "bearing_gain": 0.86,
+    "bearing_deadband_deg": 3.4
+   }
+  }
+ },
+ "r002": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.41,
+    "avoid_hold_s": 1.06,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.06,
+    "speed_ff_gain": 0.83,
+    "tolerance": 0.07,
+    "bearing_gain": 2.14,
+    "bearing_deadband_deg": 1.5
+   }
+  }
+ },
+ "r003": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.02,
+    "avoid_hold_s": 1.43,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.68,
+    "speed_ff_gain": 1.33,
+    "tolerance": 0.09,
+    "bearing_gain": 1.3,
+    "bearing_deadband_deg": 5.0
+   }
+  }
+ },
+ "r004": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.18,
+    "avoid_hold_s": 1.35,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.87,
+    "speed_ff_gain": 1.13,
+    "tolerance": 0.1,
+    "bearing_gain": 2.61,
+    "bearing_deadband_deg": 1.9
+   }
+  }
+ },
+ "r005": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.46,
+    "avoid_hold_s": 1.28,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.71,
+    "speed_ff_gain": 1.22,
+    "tolerance": 0.1,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.42
+   }
+  }
+ },
+ "r006": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.55,
+    "avoid_hold_s": 0.22,
+    "avoid_min_speed_mps": 0.19,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.56,
+    "speed_ff_gain": 1.28,
+    "tolerance": 0.07,
+    "bearing_gain": 2.12,
+    "bearing_deadband_deg": 0.6
+   }
+  }
+ },
+ "r007": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.46,
+    "avoid_hold_s": 1.01,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.96,
+    "speed_ff_gain": 1.66,
+    "tolerance": 0.08,
+    "bearing_gain": 3.12,
+    "bearing_deadband_deg": 1.5
+   }
+  }
+ },
+ "r008": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.52,
+    "avoid_hold_s": 0.74,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.22,
+    "speed_ff_gain": 1.59,
+    "tolerance": 0.06,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.49
+   }
+  }
+ },
+ "r009": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.77,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.4,
+    "speed_ff_gain": 1.26,
+    "tolerance": 0.07,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.42
+   }
+  }
+ },
+ "r010": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.81,
+    "avoid_hold_s": 0.74,
+    "avoid_min_speed_mps": 0.07,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.27,
+    "speed_ff_gain": 1.33,
+    "tolerance": 0.05,
+    "bearing_gain": 1.05,
+    "bearing_deadband_deg": 3.0
+   }
+  }
+ },
+ "r011": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.22,
+    "avoid_min_speed_mps": 0.06,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.51,
+    "speed_ff_gain": 0.92,
+    "tolerance": 0.05,
+    "bearing_gain": 2.95,
+    "bearing_deadband_deg": 1.3
+   }
+  }
+ },
+ "r012": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.46,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.55,
+    "speed_ff_gain": 1.57,
+    "tolerance": 0.07,
+    "bearing_gain": 1.67,
+    "bearing_deadband_deg": 2.6
+   }
+  }
+ },
+ "r013": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.47,
+    "avoid_hold_s": 0.69,
+    "avoid_min_speed_mps": 0.1,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.51,
+    "speed_ff_gain": 1.6,
+    "tolerance": 0.12,
+    "bearing_gain": 3.41,
+    "bearing_deadband_deg": 2.4
+   }
+  }
+ },
+ "r014": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.34,
+    "avoid_hold_s": 0.31,
+    "avoid_min_speed_mps": 0.2,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.89,
+    "speed_ff_gain": 1.26,
+    "tolerance": 0.07,
+    "bearing_gain": 3.05,
+    "bearing_deadband_deg": 4.9
+   }
+  }
+ },
+ "r015": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.2,
+    "avoid_hold_s": 0.41,
+    "avoid_min_speed_mps": 0.18,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.35,
+    "speed_ff_gain": 1.71,
+    "tolerance": 0.09,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.19
+   }
+  }
+ },
+ "r016": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.33,
+    "avoid_min_speed_mps": 0.12,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.62,
+    "speed_ff_gain": 1.91,
+    "tolerance": 0.1,
+    "bearing_gain": 1.92,
+    "bearing_deadband_deg": 1.6
+   }
+  }
+ },
+ "r017": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.93,
+    "avoid_min_speed_mps": 0.1,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.92,
+    "speed_ff_gain": 1.74,
+    "tolerance": 0.11,
+    "bearing_gain": 2.91,
+    "bearing_deadband_deg": 3.3
+   }
+  }
+ },
+ "r018": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.57,
+    "avoid_hold_s": 0.24,
+    "avoid_min_speed_mps": 0.17,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.18,
+    "speed_ff_gain": 1.24,
+    "tolerance": 0.11,
+    "bearing_gain": 1.85,
+    "bearing_deadband_deg": 2.8
+   }
+  }
+ },
+ "r019": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.49,
+    "avoid_hold_s": 1.36,
+    "avoid_min_speed_mps": 0.06,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.72,
+    "speed_ff_gain": 1.72,
+    "tolerance": 0.08,
+    "bearing_gain": 1.16,
+    "bearing_deadband_deg": 2.4
+   }
+  }
+ },
+ "r020": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.01,
+    "avoid_hold_s": 1.41,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.07,
+    "speed_ff_gain": 1.65,
+    "tolerance": 0.08,
+    "bearing_gain": 0.98,
+    "bearing_deadband_deg": 0.7
+   }
+  }
+ },
+ "r021": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.48,
+    "avoid_min_speed_mps": 0.12,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.68,
+    "speed_ff_gain": 1.05,
+    "tolerance": 0.06,
+    "bearing_gain": 1.59,
+    "bearing_deadband_deg": 4.4
+   }
+  }
+ },
+ "r022": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.17,
+    "avoid_hold_s": 0.29,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.64,
+    "speed_ff_gain": 1.11,
+    "tolerance": 0.06,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.69
+   }
+  }
+ },
+ "r023": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.17,
+    "avoid_hold_s": 0.21,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.16,
+    "speed_ff_gain": 0.9,
+    "tolerance": 0.11,
+    "bearing_gain": 2.32,
+    "bearing_deadband_deg": 4.7
+   }
+  }
+ },
+ "r024": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.2,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.23,
+    "speed_ff_gain": 0.52,
+    "tolerance": 0.07,
+    "bearing_gain": 3.03,
+    "bearing_deadband_deg": 4.1
+   }
+  }
+ },
+ "r025": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.36,
+    "avoid_hold_s": 0.33,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.48,
+    "speed_ff_gain": 1.62,
+    "tolerance": 0.04,
+    "bearing_gain": 3.26,
+    "bearing_deadband_deg": 2.2
+   }
+  }
+ },
+ "r026": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.36,
+    "avoid_hold_s": 0.87,
+    "avoid_min_speed_mps": 0.2,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.2,
+    "speed_ff_gain": 1.48,
+    "tolerance": 0.03,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.66
+   }
+  }
+ },
+ "r027": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.09,
+    "avoid_hold_s": 0.73,
+    "avoid_min_speed_mps": 0.12,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.13,
+    "speed_ff_gain": 0.98,
+    "tolerance": 0.08,
+    "bearing_gain": 2.03,
+    "bearing_deadband_deg": 1.6
+   }
+  }
+ },
+ "r028": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.17,
+    "avoid_hold_s": 1.03,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.42,
+    "speed_ff_gain": 0.8,
+    "tolerance": 0.06,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.21
+   }
+  }
+ },
+ "r029": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.14,
+    "avoid_hold_s": 1.42,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.08,
+    "speed_ff_gain": 0.78,
+    "tolerance": 0.1,
+    "bearing_gain": 2.36,
+    "bearing_deadband_deg": 4.6
+   }
+  }
+ },
+ "r030": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.44,
+    "avoid_min_speed_mps": 0.06,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.8,
+    "speed_ff_gain": 0.9,
+    "tolerance": 0.11,
+    "bearing_gain": 2.77,
+    "bearing_deadband_deg": 0.6
+   }
+  }
+ },
+ "r031": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.44,
+    "avoid_hold_s": 0.79,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.2,
+    "speed_ff_gain": 1.67,
+    "tolerance": 0.06,
+    "bearing_gain": 2.18,
+    "bearing_deadband_deg": 3.5
+   }
+  }
+ },
+ "r032": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.25,
+    "avoid_min_speed_mps": 0.12,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.42,
+    "speed_ff_gain": 1.75,
+    "tolerance": 0.08,
+    "bearing_gain": 1.14,
+    "bearing_deadband_deg": 1.4
+   }
+  }
+ },
+ "r033": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.19,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.61,
+    "speed_ff_gain": 1.86,
+    "tolerance": 0.11,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.27
+   }
+  }
+ },
+ "r034": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.1,
+    "avoid_min_speed_mps": 0.19,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.56,
+    "speed_ff_gain": 1.52,
+    "tolerance": 0.07,
+    "bearing_gain": 1.96,
+    "bearing_deadband_deg": 1.6
+   }
+  }
+ },
+ "r035": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.28,
+    "avoid_hold_s": 0.12,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.52,
+    "speed_ff_gain": 0.54,
+    "tolerance": 0.09,
+    "bearing_gain": 1.93,
+    "bearing_deadband_deg": 3.1
+   }
+  }
+ },
+ "r036": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.93,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.8,
+    "speed_ff_gain": 1.1,
+    "tolerance": 0.09,
+    "bearing_gain": 1.43,
+    "bearing_deadband_deg": 0.5
+   }
+  }
+ },
+ "r037": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.48,
+    "avoid_hold_s": 1.4,
+    "avoid_min_speed_mps": 0.18,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.48,
+    "speed_ff_gain": 1.24,
+    "tolerance": 0.07,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.61
+   }
+  }
+ },
+ "r038": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.84,
+    "avoid_hold_s": 1.46,
+    "avoid_min_speed_mps": 0.1,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.53,
+    "speed_ff_gain": 1.47,
+    "tolerance": 0.06,
+    "bearing_gain": 2.18,
+    "bearing_deadband_deg": 4.1
+   }
+  }
+ },
+ "r039": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.47,
+    "avoid_hold_s": 1.29,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.4,
+    "speed_ff_gain": 1.2,
+    "tolerance": 0.04,
+    "bearing_gain": 1.13,
+    "bearing_deadband_deg": 3.2
+   }
+  }
+ },
+ "r040": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.32,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.44,
+    "speed_ff_gain": 1.67,
+    "tolerance": 0.07,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.62
+   }
+  }
+ },
+ "r041": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.86,
+    "avoid_min_speed_mps": 0.25,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.96,
+    "speed_ff_gain": 1.71,
+    "tolerance": 0.09,
+    "bearing_gain": 1.52,
+    "bearing_deadband_deg": 4.6
+   }
+  }
+ },
+ "r042": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.72,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.88,
+    "speed_ff_gain": 1.86,
+    "tolerance": 0.07,
+    "bearing_gain": 3.26,
+    "bearing_deadband_deg": 2.5
+   }
+  }
+ },
+ "r043": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.27,
+    "avoid_min_speed_mps": 0.17,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.82,
+    "speed_ff_gain": 1.49,
+    "tolerance": 0.05,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.64
+   }
+  }
+ },
+ "r044": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.44,
+    "avoid_hold_s": 0.91,
+    "avoid_min_speed_mps": 0.07,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.48,
+    "speed_ff_gain": 0.89,
+    "tolerance": 0.05,
+    "bearing_gain": 1.2,
+    "bearing_deadband_deg": 1.4
+   }
+  }
+ },
+ "r045": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.88,
+    "avoid_hold_s": 1.27,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.09,
+    "speed_ff_gain": 1.24,
+    "tolerance": 0.11,
+    "bearing_gain": 2.88,
+    "bearing_deadband_deg": 3.1
+   }
+  }
+ },
+ "r046": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.37,
+    "avoid_min_speed_mps": 0.06,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.49,
+    "speed_ff_gain": 1.32,
+    "tolerance": 0.12,
+    "bearing_gain": 2.85,
+    "bearing_deadband_deg": 4.9
+   }
+  }
+ },
+ "r047": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.11,
+    "avoid_hold_s": 0.9,
+    "avoid_min_speed_mps": 0.12,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.35,
+    "speed_ff_gain": 1.64,
+    "tolerance": 0.06,
+    "bearing_gain": 1.13,
+    "bearing_deadband_deg": 3.7
+   }
+  }
+ },
+ "r048": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.46,
+    "avoid_hold_s": 0.58,
+    "avoid_min_speed_mps": 0.2,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.98,
+    "speed_ff_gain": 1.47,
+    "tolerance": 0.06,
+    "bearing_gain": 1.35,
+    "bearing_deadband_deg": 0.5
+   }
+  }
+ },
+ "r049": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.48,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.82,
+    "speed_ff_gain": 1.62,
+    "tolerance": 0.12,
+    "bearing_gain": 1.62,
+    "bearing_deadband_deg": 1.3
+   }
+  }
+ },
+ "r050": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.6,
+    "avoid_min_speed_mps": 0.06,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.16,
+    "speed_ff_gain": 1.96,
+    "tolerance": 0.06,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.47
+   }
+  }
+ },
+ "r051": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.37,
+    "avoid_hold_s": 0.98,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.31,
+    "speed_ff_gain": 1.67,
+    "tolerance": 0.07,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.7
+   }
+  }
+ },
+ "r052": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.59,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.82,
+    "speed_ff_gain": 1.53,
+    "tolerance": 0.06,
+    "bearing_gain": 2.05,
+    "bearing_deadband_deg": 1.7
+   }
+  }
+ },
+ "r053": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.48,
+    "avoid_min_speed_mps": 0.08,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.85,
+    "speed_ff_gain": 1.03,
+    "tolerance": 0.09,
+    "bearing_gain": 0.85,
+    "bearing_deadband_deg": 2.8
+   }
+  }
+ },
+ "r054": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.04,
+    "avoid_hold_s": 0.99,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.42,
+    "speed_ff_gain": 0.81,
+    "tolerance": 0.11,
+    "bearing_gain": 1.53,
+    "bearing_deadband_deg": 0.8
+   }
+  }
+ },
+ "r055": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.99,
+    "avoid_hold_s": 0.82,
+    "avoid_min_speed_mps": 0.2,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.59,
+    "speed_ff_gain": 1.6,
+    "tolerance": 0.12,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.38
+   }
+  }
+ },
+ "r056": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.35,
+    "avoid_hold_s": 0.34,
+    "avoid_min_speed_mps": 0.21,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.66,
+    "speed_ff_gain": 0.83,
+    "tolerance": 0.12,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.7
+   }
+  }
+ },
+ "r057": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.28,
+    "avoid_hold_s": 0.54,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.57,
+    "speed_ff_gain": 0.78,
+    "tolerance": 0.09,
+    "bearing_gain": 1.25,
+    "bearing_deadband_deg": 4.9
+   }
+  }
+ },
+ "r058": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.95,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.33,
+    "speed_ff_gain": 1.67,
+    "tolerance": 0.11,
+    "bearing_gain": 1.99,
+    "bearing_deadband_deg": 1.9
+   }
+  }
+ },
+ "r059": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.11,
+    "avoid_min_speed_mps": 0.12,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.46,
+    "speed_ff_gain": 0.98,
+    "tolerance": 0.11,
+    "bearing_gain": 3.38,
+    "bearing_deadband_deg": 0.7
+   }
+  }
+ },
+ "r060": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.06,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.63,
+    "speed_ff_gain": 1.95,
+    "tolerance": 0.09,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.58
+   }
+  }
+ },
+ "r061": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.23,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.9,
+    "speed_ff_gain": 1.63,
+    "tolerance": 0.12,
+    "bearing_gain": 1.44,
+    "bearing_deadband_deg": 1.8
+   }
+  }
+ },
+ "r062": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.73,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.19,
+    "speed_ff_gain": 1.86,
+    "tolerance": 0.12,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.16
+   }
+  }
+ },
+ "r063": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.29,
+    "avoid_hold_s": 1.34,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.84,
+    "speed_ff_gain": 1.1,
+    "tolerance": 0.11,
+    "bearing_gain": 2.85,
+    "bearing_deadband_deg": 1.2
+   }
+  }
+ },
+ "r064": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.33,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.76,
+    "speed_ff_gain": 0.69,
+    "tolerance": 0.07,
+    "bearing_gain": 3.07,
+    "bearing_deadband_deg": 4.6
+   }
+  }
+ },
+ "r065": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.16,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.87,
+    "speed_ff_gain": 0.79,
+    "tolerance": 0.07,
+    "bearing_gain": 1.15,
+    "bearing_deadband_deg": 1.8
+   }
+  }
+ },
+ "r066": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.99,
+    "avoid_hold_s": 0.56,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.28,
+    "speed_ff_gain": 0.86,
+    "tolerance": 0.04,
+    "bearing_gain": 3.32,
+    "bearing_deadband_deg": 3.2
+   }
+  }
+ },
+ "r067": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.37,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.4,
+    "speed_ff_gain": 1.82,
+    "tolerance": 0.07,
+    "bearing_gain": 2.59,
+    "bearing_deadband_deg": 3.7
+   }
+  }
+ },
+ "r068": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.45,
+    "avoid_min_speed_mps": 0.25,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.12,
+    "speed_ff_gain": 0.81,
+    "tolerance": 0.07,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.18
+   }
+  }
+ },
+ "r069": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.37,
+    "avoid_hold_s": 0.8,
+    "avoid_min_speed_mps": 0.08,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.08,
+    "speed_ff_gain": 1.3,
+    "tolerance": 0.07,
+    "bearing_gain": 1.15,
+    "bearing_deadband_deg": 2.3
+   }
+  }
+ },
+ "r070": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.35,
+    "avoid_hold_s": 0.13,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.5,
+    "speed_ff_gain": 0.99,
+    "tolerance": 0.06,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.19
+   }
+  }
+ },
+ "r071": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.46,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.71,
+    "speed_ff_gain": 0.96,
+    "tolerance": 0.07,
+    "bearing_gain": 1.46,
+    "bearing_deadband_deg": 3.0
+   }
+  }
+ },
+ "r072": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.38,
+    "avoid_hold_s": 1.44,
+    "avoid_min_speed_mps": 0.17,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.26,
+    "speed_ff_gain": 1.72,
+    "tolerance": 0.08,
+    "bearing_gain": 2.31,
+    "bearing_deadband_deg": 4.3
+   }
+  }
+ },
+ "r073": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.36,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.49,
+    "speed_ff_gain": 0.8,
+    "tolerance": 0.07,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.21
+   }
+  }
+ },
+ "r074": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.16,
+    "avoid_min_speed_mps": 0.21,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.07,
+    "speed_ff_gain": 1.13,
+    "tolerance": 0.06,
+    "bearing_gain": 1.54,
+    "bearing_deadband_deg": 3.9
+   }
+  }
+ },
+ "r075": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.31,
+    "avoid_min_speed_mps": 0.23,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.57,
+    "speed_ff_gain": 1.36,
+    "tolerance": 0.07,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.46
+   }
+  }
+ },
+ "r076": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.39,
+    "avoid_hold_s": 1.24,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.6,
+    "speed_ff_gain": 0.7,
+    "tolerance": 0.08,
+    "bearing_gain": 2.35,
+    "bearing_deadband_deg": 5.0
+   }
+  }
+ },
+ "r077": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.05,
+    "avoid_hold_s": 0.61,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.74,
+    "speed_ff_gain": 0.96,
+    "tolerance": 0.08,
+    "bearing_gain": 1.72,
+    "bearing_deadband_deg": 2.8
+   }
+  }
+ },
+ "r078": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.89,
+    "avoid_min_speed_mps": 0.23,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.53,
+    "speed_ff_gain": 1.91,
+    "tolerance": 0.09,
+    "bearing_gain": 2.99,
+    "bearing_deadband_deg": 4.9
+   }
+  }
+ },
+ "r079": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.39,
+    "avoid_min_speed_mps": 0.07,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.05,
+    "speed_ff_gain": 0.62,
+    "tolerance": 0.04,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.57
+   }
+  }
+ },
+ "r080": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.77,
+    "avoid_hold_s": 0.13,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.42,
+    "speed_ff_gain": 0.93,
+    "tolerance": 0.11,
+    "bearing_gain": 2.41,
+    "bearing_deadband_deg": 4.4
+   }
+  }
+ },
+ "r081": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.64,
+    "avoid_hold_s": 0.86,
+    "avoid_min_speed_mps": 0.24,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.45,
+    "speed_ff_gain": 1.72,
+    "tolerance": 0.12,
+    "bearing_gain": 1.49,
+    "bearing_deadband_deg": 1.4
+   }
+  }
+ },
+ "r082": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.8,
+    "avoid_hold_s": 0.82,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.23,
+    "speed_ff_gain": 1.27,
+    "tolerance": 0.08,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.18
+   }
+  }
+ },
+ "r083": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.01,
+    "avoid_hold_s": 1.07,
+    "avoid_min_speed_mps": 0.18,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.24,
+    "speed_ff_gain": 0.95,
+    "tolerance": 0.11,
+    "bearing_gain": 2.82,
+    "bearing_deadband_deg": 4.9
+   }
+  }
+ },
+ "r084": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.97,
+    "avoid_hold_s": 0.84,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.82,
+    "speed_ff_gain": 1.44,
+    "tolerance": 0.06,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.24
+   }
+  }
+ },
+ "r085": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.45,
+    "avoid_min_speed_mps": 0.06,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.47,
+    "speed_ff_gain": 1.35,
+    "tolerance": 0.06,
+    "bearing_gain": 1.89,
+    "bearing_deadband_deg": 4.7
+   }
+  }
+ },
+ "r086": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.4,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.54,
+    "speed_ff_gain": 0.91,
+    "tolerance": 0.1,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.65
+   }
+  }
+ },
+ "r087": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.78,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.04,
+    "speed_ff_gain": 0.76,
+    "tolerance": 0.05,
+    "bearing_gain": 3.12,
+    "bearing_deadband_deg": 3.2
+   }
+  }
+ },
+ "r088": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.42,
+    "avoid_hold_s": 0.46,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.84,
+    "speed_ff_gain": 0.91,
+    "tolerance": 0.06,
+    "bearing_gain": 3.27,
+    "bearing_deadband_deg": 1.5
+   }
+  }
+ },
+ "r089": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.42,
+    "avoid_hold_s": 1.1,
+    "avoid_min_speed_mps": 0.08,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.41,
+    "speed_ff_gain": 0.72,
+    "tolerance": 0.1,
+    "bearing_gain": 1.08,
+    "bearing_deadband_deg": 1.2
+   }
+  }
+ },
+ "r090": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.27,
+    "avoid_min_speed_mps": 0.08,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.91,
+    "speed_ff_gain": 0.58,
+    "tolerance": 0.05,
+    "bearing_gain": 1.94,
+    "bearing_deadband_deg": 0.7
+   }
+  }
+ },
+ "r091": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.13,
+    "avoid_min_speed_mps": 0.19,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.48,
+    "speed_ff_gain": 1.99,
+    "tolerance": 0.09,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.46
+   }
+  }
+ },
+ "r092": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.05,
+    "avoid_min_speed_mps": 0.08,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.25,
+    "speed_ff_gain": 1.17,
+    "tolerance": 0.09,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.74
+   }
+  }
+ },
+ "r093": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.91,
+    "avoid_hold_s": 0.25,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.4,
+    "speed_ff_gain": 1.28,
+    "tolerance": 0.07,
+    "bearing_gain": 3.2,
+    "bearing_deadband_deg": 5.0
+   }
+  }
+ },
+ "r094": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.2,
+    "avoid_min_speed_mps": 0.18,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.21,
+    "speed_ff_gain": 1.64,
+    "tolerance": 0.1,
+    "bearing_gain": 1.74,
+    "bearing_deadband_deg": 4.5
+   }
+  }
+ },
+ "r095": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.4,
+    "avoid_hold_s": 0.52,
+    "avoid_min_speed_mps": 0.23,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.46,
+    "speed_ff_gain": 0.91,
+    "tolerance": 0.09,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.25
+   }
+  }
+ },
+ "r096": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.85,
+    "avoid_min_speed_mps": 0.18,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.89,
+    "speed_ff_gain": 0.91,
+    "tolerance": 0.07,
+    "bearing_gain": 1.63,
+    "bearing_deadband_deg": 2.7
+   }
+  }
+ },
+ "r097": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.55,
+    "avoid_hold_s": 0.44,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.48,
+    "speed_ff_gain": 1.37,
+    "tolerance": 0.07,
+    "bearing_gain": 1.2,
+    "bearing_deadband_deg": 2.8
+   }
+  }
+ },
+ "r098": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.54,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.24,
+    "speed_ff_gain": 1.83,
+    "tolerance": 0.09,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.21
+   }
+  }
+ },
+ "r099": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.89,
+    "avoid_min_speed_mps": 0.19,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.13,
+    "speed_ff_gain": 1.25,
+    "tolerance": 0.09,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.42
+   }
+  }
+ },
+ "r100": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.16,
+    "avoid_hold_s": 1.25,
+    "avoid_min_speed_mps": 0.1,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.45,
+    "speed_ff_gain": 1.52,
+    "tolerance": 0.12,
+    "bearing_gain": 1.72,
+    "bearing_deadband_deg": 3.2
+   }
+  }
+ },
+ "r101": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.56,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 2.8,
+    "speed_ff_gain": 0.71,
+    "tolerance": 0.08,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.2
+   }
+  }
+ },
+ "r102": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 1.5,
+    "avoid_hold_s": 0.54,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.72,
+    "speed_ff_gain": 0.62,
+    "tolerance": 0.11,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.76
+   }
+  }
+ },
+ "r103": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.05,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.78,
+    "speed_ff_gain": 1.94,
+    "tolerance": 0.04,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.54
+   }
+  }
+ },
+ "r104": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.61,
+    "avoid_hold_s": 0.89,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.6,
+    "speed_ff_gain": 0.83,
+    "tolerance": 0.06,
+    "bearing_gain": 1.16,
+    "bearing_deadband_deg": 3.2
+   }
+  }
+ },
+ "r105": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.36,
+    "avoid_min_speed_mps": 0.11,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.5,
+    "speed_ff_gain": 0.91,
+    "tolerance": 0.08,
+    "bearing_gain": 2.08,
+    "bearing_deadband_deg": 2.3
+   }
+  }
+ },
+ "r106": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 1.02,
+    "avoid_min_speed_mps": 0.16,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.11,
+    "speed_ff_gain": 1.71,
+    "tolerance": 0.08,
+    "bearing_gain": 2.37,
+    "bearing_deadband_deg": 3.3
+   }
+  }
+ },
+ "r107": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.2,
+    "avoid_min_speed_mps": 0.17,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.76,
+    "speed_ff_gain": 0.82,
+    "tolerance": 0.11,
+    "bearing_gain": 3.09,
+    "bearing_deadband_deg": 2.0
+   }
+  }
+ },
+ "r108": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.24,
+    "avoid_hold_s": 1.27,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 1.29,
+    "speed_ff_gain": 0.94,
+    "tolerance": 0.09,
+    "bearing_gain": 2.52,
+    "bearing_deadband_deg": 4.8
+   }
+  }
+ },
+ "r109": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.63,
+    "avoid_min_speed_mps": 0.17,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.92,
+    "speed_ff_gain": 1.67,
+    "tolerance": 0.08,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.33
+   }
+  }
+ },
+ "r110": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0.61,
+    "avoid_hold_s": 0.17,
+    "avoid_min_speed_mps": 0.15,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.29,
+    "speed_ff_gain": 1.55,
+    "tolerance": 0.1,
+    "bearing_gain": 3.05,
+    "bearing_deadband_deg": 3.1
+   }
+  }
+ },
+ "r111": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.76,
+    "avoid_hold_s": 0.87,
+    "avoid_min_speed_mps": 0.21,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.82,
+    "speed_ff_gain": 1.48,
+    "tolerance": 0.1,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.75
+   }
+  }
+ },
+ "r112": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.36,
+    "avoid_hold_s": 1.32,
+    "avoid_min_speed_mps": 0.08,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.83,
+    "speed_ff_gain": 0.97,
+    "tolerance": 0.11,
+    "front_band_radius": 1,
+    "wide_front_radius": 1,
+    "angular_gain": 0.31
+   }
+  }
+ },
+ "r113": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.96,
+    "avoid_min_speed_mps": 0.14,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.59,
+    "speed_ff_gain": 1.72,
+    "tolerance": 0.07,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.56
+   }
+  }
+ },
+ "r114": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.22,
+    "avoid_hold_s": 1.04,
+    "avoid_min_speed_mps": 0.23,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.09,
+    "speed_ff_gain": 1.44,
+    "tolerance": 0.11,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.78
+   }
+  }
+ },
+ "r115": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.64,
+    "avoid_min_speed_mps": 0.22,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 1.79,
+    "speed_ff_gain": 0.84,
+    "tolerance": 0.05,
+    "bearing_gain": 3.43,
+    "bearing_deadband_deg": 2.0
+   }
+  }
+ },
+ "r116": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.18,
+    "avoid_hold_s": 1.14,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.55,
+    "speed_ff_gain": 1.58,
+    "tolerance": 0.05,
+    "bearing_gain": 1.99,
+    "bearing_deadband_deg": 2.9
+   }
+  }
+ },
+ "r117": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0.73,
+    "avoid_hold_s": 1.28,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.1,
+    "linear_gain": 1.83,
+    "speed_ff_gain": 1.7,
+    "tolerance": 0.09,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.45
+   }
+  }
+ },
+ "r118": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "bearing",
+    "avoid_delay_s": 1.0,
+    "avoid_hold_s": 1.39,
+    "avoid_min_speed_mps": 0.09,
+    "avoid_back_mps": 0.15,
+    "linear_gain": 2.65,
+    "speed_ff_gain": 1.92,
+    "tolerance": 0.03,
+    "bearing_gain": 1.87,
+    "bearing_deadband_deg": 3.4
+   }
+  }
+ },
+ "r119": {
+  "params": {
+   "follow_stop": {
+    "steer_mode": "sector",
+    "avoid_delay_s": 0,
+    "avoid_hold_s": 0.85,
+    "avoid_min_speed_mps": 0.13,
+    "avoid_back_mps": 0.0,
+    "linear_gain": 2.09,
+    "speed_ff_gain": 0.87,
+    "tolerance": 0.07,
+    "front_band_radius": 0,
+    "wide_front_radius": 0,
+    "angular_gain": 0.58
+   }
+  }
+ }
+}

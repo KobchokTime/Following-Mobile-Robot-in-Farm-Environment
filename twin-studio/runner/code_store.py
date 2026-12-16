@@ -42,7 +42,14 @@ def _git(repo: Path, *args: str) -> bytes:
 
 
 def export(version_id: str) -> tuple[Path, dict]:
-    """The folder holding the version's files, and what they are: {id, label, commit, files: {path: md5}}."""
+    """The folder holding the version's files, and what they are: {id, label, commit, files: {path: md5}}.
+
+    "dir:<folder>" is a working copy being edited (runner/tune.py only; the app accepts listed versions only).
+    """
+    if version_id.startswith("dir:"):
+        folder = Path(version_id[4:]).resolve()
+        md5 = {name: hashlib.md5((folder / name).read_bytes()).hexdigest() for name in FILES}
+        return folder, {"id": version_id, "label": "working copy", "commit": None, "files": md5}
     v = find(version_id)
     known = sorted(p for p in CACHE.glob(f"{v['commit']}*") if (p / "CODE.json").exists())
     if known:

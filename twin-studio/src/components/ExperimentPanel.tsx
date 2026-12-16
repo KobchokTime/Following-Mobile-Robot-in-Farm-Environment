@@ -6,7 +6,7 @@ import { cx, Empty, Slot, Verdict } from './common';
 import { paramText } from './RunsPanel';
 
 // what earlier rounds of this project tuned; every other parameter is one search away
-const OFTEN = ['lidar_out_of_view_max_s', 'lidar_out_of_view_hard_max_s', 'lidar_track_max_s', 'lidar_conflict_sep_deg', 'target_distance', 'bearing_gain', 'steer_mode', 'obstacle_stop', 'obstacle_avoid'];
+const OFTEN = ['lidar_out_of_view_max_s', 'lidar_out_of_view_hard_max_s', 'lidar_track_max_s', 'lidar_conflict_sep_deg', 'target_distance', 'bearing_gain', 'steer_mode', 'obstacle_stop', 'obstacle_avoid', 'avoid_arc'];
 
 export interface Draft {
   code: string;
