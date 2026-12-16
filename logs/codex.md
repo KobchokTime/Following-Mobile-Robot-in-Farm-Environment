@@ -643,3 +643,11 @@ Earlier history: `history-2026-10-16.md`.
 - Change: the edge latch in `try_sync_from_yolo` now treats a box farther than the predicted range + `lidar_conflict_behind_m` as the memory check already did. It latches only if another rejected box within `lidar_conflict_confirm_s` and `lidar_conflict_sep_deg`, from another frame, confirms it. A nearer box latches at once as before, and so does a far box that cannot be remembered (last camera fix older than `lidar_track_max_s`). The confirmation rule moved into `_rejected_box_confirmed`, unchanged. A waiting box logs `[CONFLICT] far-box waiting` once per camera fix. No new parameter.
 - Tests: seven added, no existing test changed. `scripts/check.py` passes 326/326; 11/11 mutations killed.
 - Known limits: a real person whose box has a far range (the LiDAR looks past them) now stops the robot one camera frame later than before. A false detection that repeats at the same place within 0.5 s, such as a post or a scarecrow, still latches.
+
+### 2026-12-17 - robot - A far box may wait only while the target is being followed (T22 round 14b)
+
+- Written by Claude, like round 14, so the independent audit has to cover both.
+- Why: 10e49a0 missed the CI twin bar in two of three attempts (104, 105, 107 of 110, 0 contacts). In attempt a, `side_step` seed 2, the far box came 0.5 s after the last published fix. Round 13 would have latched. Round 14 waited, the LiDAR came back on a person-sized bush 0.9 m behind the target, and the robot turned left past the target (0.5 s away from it, up to 40 deg).
+- Change: a far box waits only if the target was followed within `LIDAR_CHAIN_MAX_GAP_S` (0.3 s), by an accepted camera fix or a published LiDAR-only fix. Otherwise it latches at once, as in round 13. The waiting line now ends with `followed=..s ago`. No new parameter.
+- Tests: two added; the far-box fixture now publishes a LiDAR fix before the box, because that is the case round 14 is for.
+- Known limit: the LiDAR can still come back on a bush after a gap when there is no far box at all. That is older than round 14 and is not changed here.

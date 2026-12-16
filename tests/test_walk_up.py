@@ -1047,8 +1047,11 @@ class WalkUpTest(unittest.TestCase):
         self.assertEqual(node.rejected_camera_boxes[-1][2], math.inf)
         self.assertIsNotNone(node._rejected_box_conflicts(1.4, math.radians(31), lidar_range=0.95))
 
-    def _far_box_node(self, fix_time=1.3):
-        """The LiDAR follows the target at +55 deg, 1.1 m, out of view. Returns (node, box(t, deg, range), track(t))."""
+    def _far_box_node(self, fix_time=1.2):
+        """The LiDAR follows the target at +55 deg, 1.1 m, out of view. Returns (node, box, track).
+
+        box(t, deg, range) handles one camera box; unless follow is False the LiDAR published 0.1 s before it.
+        """
         _, node = make_node(lidar_assist=False, lidar_last_fix_guard=False)
         node.gate.accept(0.0, 0.0, 0.95)
         node.gate.accept(1.2, 0.0, 0.95)
@@ -1063,7 +1066,9 @@ class WalkUpTest(unittest.TestCase):
             node.scan_time = t
             node.now_sec = lambda t=t: t
 
-        def box(t, deg, rng):
+        def box(t, deg, rng, follow=True):
+            if follow:
+                track(t - 0.1)
             place(t)
             # rng None: the LiDAR has no return at the box
             node.scan_points = target + ([(math.radians(deg + 0.5 * k), rng) for k in range(-6, 7)] if rng else [])
@@ -1094,6 +1099,25 @@ class WalkUpTest(unittest.TestCase):
         self.assertEqual(sum('[CONFLICT] far-box waiting' in line for line in node.logs), 1)
         out = track(1.85)
         self.assertEqual([p[0] for p in out], [0.0])  # the left image edge: towards the target
+
+    def test_a_far_box_latches_at_once_when_the_target_is_no_longer_followed(self):
+        # side_step s2, CI twin on 10e49a0: 0.5 s after the last published fix a far box waited, then the LiDAR
+        # came back on a bush 0.9 m behind the target and the robot turned past the target
+        for gap, latched in ((0.28, False), (0.32, True), (0.5, True)):
+            with self.subTest(gap):
+                node, box, track = self._far_box_node()
+                self.assertEqual(len(track(2.0 - gap)), 1)
+                box(2.0, -20.2, 9.25, follow=False)
+                self.assertEqual(node.camera_lidar_conflict, latched)
+                self.assertEqual(len(track(2.05)), 0 if latched else 1)
+
+    def test_a_recent_camera_fix_counts_as_followed(self):
+        for fix_time, latched in ((1.6, False), (1.4, True)):
+            with self.subTest(fix_time):
+                node, box, _ = self._far_box_node(fix_time=fix_time)
+                box(1.8, -21.7, 7.13, follow=False)
+                self.assertEqual(node.lidar_chain, [])
+                self.assertEqual(node.camera_lidar_conflict, latched)
 
     def test_a_second_far_box_latches_until_an_accepted_camera_fix(self):
         node, box, track = self._far_box_node()

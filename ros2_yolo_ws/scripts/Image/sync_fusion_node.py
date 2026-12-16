@@ -935,6 +935,10 @@ class SyncFusionNode(Node):
                                 if self.scan_time - item[0] <= 1.0]
         self.publish_synced(cx, cy, rng, sector, 0.0)
 
+    def _since_followed(self, t):
+        """Seconds since the target was last followed: a camera fix or a published LiDAR-only fix."""
+        return t - max([self.last_camera_fix] + [entry[0] for entry in self.lidar_chain[-1:]])
+
     def _rejected_box_confirmed(self, t_box, box_bearing):
         """Whether another frame's rejected box, close in time and bearing, backs up a box whose range is unusable."""
         return any(other_t != t_box and abs(other_t - t_box) <= self.lidar_conflict_confirm
@@ -1086,12 +1090,17 @@ class SyncFusionNode(Node):
                     # comes again in the next frames, or a single false detection (blind_corner s2 on 4e17875:
                     # 7.1 m, the robot stopped on the real target). So it needs the second box the memory check
                     # asks for. A box that could not be remembered can never be confirmed: latch at once.
+                    # It may wait only while the target is being followed. After a gap the prediction has run on
+                    # alone, and the LiDAR can come back on something else (side_step s2 on 10e49a0: a bush 0.9 m
+                    # behind the target, and the robot turned past the target): latch at once, as before.
                     if dist <= pr + self.lidar_conflict_behind or not remembered \
+                            or self._since_followed(ty) > LIDAR_CHAIN_MAX_GAP_S \
                             or self._rejected_box_confirmed(ty, bearing):
                         self._set_camera_lidar_conflict(True, 'edge', bearing, dist, pb)
                     elif not self.camera_lidar_conflict and self.last_camera_fix not in self.far_box_logged:
                         self.get_logger().info(f'[CONFLICT] far-box waiting box_bearing={math.degrees(bearing):.1f}deg '
-                                               f'box_range={dist:.2f}m predicted_range={pr:.2f}m')
+                                               f'box_range={dist:.2f}m predicted_range={pr:.2f}m '
+                                               f'followed={self._since_followed(ty):.2f}s ago')
                         self.far_box_logged.add(self.last_camera_fix)
             # another person, not the one being followed: remember them only if they are in the way
             # Only someone in the corridor and clearly nearer than the target is in the way
