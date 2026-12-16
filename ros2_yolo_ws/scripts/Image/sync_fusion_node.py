@@ -601,6 +601,7 @@ class SyncFusionNode(Node):
         self.out_of_view_extended_logged = set()
         self.lidar_chain = []  # (scan_time, bearing, range) of published LiDAR-only fixes
         self.edge_exit_logged = set()
+        self.far_box_logged = set()
         # Once an in-image box contradicts a LiDAR-only edge prediction, do not let LiDAR
         # keep commanding toward that edge. Resume only after the camera gate accepts a fix.
         self.camera_lidar_conflict = False
@@ -934,6 +935,12 @@ class SyncFusionNode(Node):
                                 if self.scan_time - item[0] <= 1.0]
         self.publish_synced(cx, cy, rng, sector, 0.0)
 
+    def _rejected_box_confirmed(self, t_box, box_bearing):
+        """Whether another frame's rejected box, close in time and bearing, backs up a box whose range is unusable."""
+        return any(other_t != t_box and abs(other_t - t_box) <= self.lidar_conflict_confirm
+                   and abs(other_b - box_bearing) <= self.lidar_conflict_sep
+                   for other_t, other_b, _ in self.rejected_camera_boxes)
+
     def _rejected_box_conflicts(self, now, lidar_bearing, exclude_time=None, lidar_range=None,
                                 exclude_bearing=None):
         """Whether a recent rejected in-image box contradicts this LiDAR bearing."""
@@ -953,12 +960,8 @@ class SyncFusionNode(Node):
         for t_box, box_bearing, box_range in entries:
             if abs(box_bearing) >= half_fov or abs(box_bearing - lidar_bearing) <= self.lidar_conflict_sep:
                 continue
-            if not math.isfinite(box_range):
-                confirmed = any(other_t != t_box and abs(other_t - t_box) <= self.lidar_conflict_confirm
-                                and abs(other_b - box_bearing) <= self.lidar_conflict_sep
-                                for other_t, other_b, _ in self.rejected_camera_boxes)
-                if not confirmed:
-                    continue
+            if not math.isfinite(box_range) and not self._rejected_box_confirmed(t_box, box_bearing):
+                continue
             usable.append((t_box, box_bearing, box_range))
         if not usable:
             return None
@@ -1068,16 +1071,28 @@ class SyncFusionNode(Node):
                 self.occl_logged = occluded
         if self.use_gate and not self.gate.accept(ty, bearing, dist, chroma, hist):
             # only against a live track: after an unlock gate.t is None and _predict would raise (T22 round 3)
+            remembered = False
             if self.gate.locked and self.gate.t is not None and self.last_camera_fix is not None \
                     and ty - self.last_camera_fix <= self.lidar_max and math.isfinite(dist):
                 pb, pr = self.gate._predict(ty)
                 remembered_range = dist if dist <= pr + self.lidar_conflict_behind else math.inf
                 self.rejected_camera_boxes.append((ty, bearing, remembered_range))
+                remembered = True
             if self.gate.locked and self.gate.t is not None:
-                pb, _ = self.gate._predict(ty)
+                pb, pr = self.gate._predict(ty)
                 if camera_lidar_conflict(bearing, pb, self.edge_rad,
                                          math.radians(self.camera_hfov_deg / 2.0)):
-                    self._set_camera_lidar_conflict(True, 'edge', bearing, dist, pb)
+                    # A box far behind the track is either the target with the LiDAR looking past them, which
+                    # comes again in the next frames, or a single false detection (blind_corner s2 on 4e17875:
+                    # 7.1 m, the robot stopped on the real target). So it needs the second box the memory check
+                    # asks for. A box that could not be remembered can never be confirmed: latch at once.
+                    if dist <= pr + self.lidar_conflict_behind or not remembered \
+                            or self._rejected_box_confirmed(ty, bearing):
+                        self._set_camera_lidar_conflict(True, 'edge', bearing, dist, pb)
+                    elif not self.camera_lidar_conflict and self.last_camera_fix not in self.far_box_logged:
+                        self.get_logger().info(f'[CONFLICT] far-box waiting box_bearing={math.degrees(bearing):.1f}deg '
+                                               f'box_range={dist:.2f}m predicted_range={pr:.2f}m')
+                        self.far_box_logged.add(self.last_camera_fix)
             # another person, not the one being followed: remember them only if they are in the way
             # Only someone in the corridor and clearly nearer than the target is in the way
             if self.last_target is not None and in_path(bearing, dist, self.path_half_width) \

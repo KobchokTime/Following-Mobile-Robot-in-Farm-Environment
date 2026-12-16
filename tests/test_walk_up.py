@@ -1047,6 +1047,111 @@ class WalkUpTest(unittest.TestCase):
         self.assertEqual(node.rejected_camera_boxes[-1][2], math.inf)
         self.assertIsNotNone(node._rejected_box_conflicts(1.4, math.radians(31), lidar_range=0.95))
 
+    def _far_box_node(self, fix_time=1.3):
+        """The LiDAR follows the target at +55 deg, 1.1 m, out of view. Returns (node, box(t, deg, range), track(t))."""
+        _, node = make_node(lidar_assist=False, lidar_last_fix_guard=False)
+        node.gate.accept(0.0, 0.0, 0.95)
+        node.gate.accept(1.2, 0.0, 0.95)
+        node.last_target = (320, 240, 4, 0.95)
+        node.last_camera_fix, node.last_camera_bearing = fix_time, math.radians(33.0)
+        f = (self.W / 2.0) / math.tan(math.radians(self.HFOV) / 2.0)
+        target = [(math.radians(55.0 + k), 1.1) for k in range(-6, 7)]
+
+        def place(t):
+            node.gate.bearing, node.gate.range, node.gate.t = math.radians(55.0), 1.1, t
+            node.gate.bearing_rate = node.gate.range_rate = 0.0
+            node.scan_time = t
+            node.now_sec = lambda t=t: t
+
+        def box(t, deg, rng):
+            place(t)
+            # rng None: the LiDAR has no return at the box
+            node.scan_points = target + ([(math.radians(deg + 0.5 * k), rng) for k in range(-6, 7)] if rng else [])
+            node.scan_points.sort()
+            node.buf_lidar.clear()
+            node.buf_lidar.append((t, [1.1]))
+            before = (node.gate.bearing, node.gate.range, node.gate.t), len(node.published)
+            node.try_sync_from_yolo(t, int(round(self.W / 2.0 - f * math.tan(math.radians(deg)))), 240, 4)
+            self.assertEqual(((node.gate.bearing, node.gate.range, node.gate.t), len(node.published)), before)
+            self.assertEqual(node.last_camera_fix, fix_time)  # rejected: it must not become a fix
+
+        def track(t):
+            place(t)
+            node.scan_points = list(target)
+            before = len(node.published)
+            node.track_with_lidar()
+            return node.published[before:]
+
+        return node, box, track
+
+    def test_one_far_box_does_not_stop_the_lidar_follow(self):
+        # blind_corner s2, CI twin on 4e17875: a false detection at -21.7 deg, 7.13 m latched the stop while the
+        # robot was turning to the real target
+        node, box, track = self._far_box_node()
+        box(1.8, -21.7, 7.13)
+        self.assertFalse(node.camera_lidar_conflict)
+        self.assertEqual(node.rejected_camera_boxes[-1][2], math.inf)  # still remembered, as unranged
+        self.assertEqual(sum('[CONFLICT] far-box waiting' in line for line in node.logs), 1)
+        out = track(1.85)
+        self.assertEqual([p[0] for p in out], [0.0])  # the left image edge: towards the target
+
+    def test_a_second_far_box_latches_until_an_accepted_camera_fix(self):
+        node, box, track = self._far_box_node()
+        box(1.8, -21.7, 7.13)
+        box(1.9, -23.0, 7.2)
+        self.assertTrue(node.camera_lidar_conflict)
+        self.assertEqual(sum('[CONFLICT] on reason=edge' in line for line in node.logs), 1)
+        self.assertEqual(track(1.95), [])
+        # only an accepted camera fix releases it
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(10.0), 1.1, 2.0
+        node.scan_points = [(math.radians(10.0 + k), 1.1) for k in range(-6, 7)]
+        node.scan_time = 2.0
+        node.buf_lidar.clear()
+        node.buf_lidar.append((2.0, [1.1]))
+        f = (self.W / 2.0) / math.tan(math.radians(self.HFOV) / 2.0)
+        node.try_sync_from_yolo(2.0, int(round(self.W / 2.0 - f * math.tan(math.radians(10.0)))), 240, 4)
+        self.assertEqual(node.last_camera_fix, 2.0)
+        self.assertFalse(node.camera_lidar_conflict)
+
+    def test_a_far_box_is_not_confirmed_by_an_old_a_distant_or_a_same_frame_box(self):
+        for name, first, second in (('0.6 s earlier', (1.6, -21.7), (2.2, -21.7)),
+                                    ('25 deg away', (1.8, -30.0), (1.9, -5.0)),
+                                    ('same frame', (1.8, -21.7), (1.8, -23.0))):
+            with self.subTest(name):
+                node, box, track = self._far_box_node()
+                box(*first, 7.13)
+                box(*second, 7.13)
+                self.assertEqual(len(node.rejected_camera_boxes), 2)
+                self.assertFalse(node.camera_lidar_conflict)
+                self.assertEqual(len(track(second[0] + 0.05)), 1)
+
+    def test_the_far_limit_is_the_predicted_range_plus_the_behind_margin(self):
+        for rng, latched in ((2.55, True), (2.65, False)):  # 1.1 + 1.5 m
+            with self.subTest(rng):
+                node, box, _ = self._far_box_node()
+                box(1.8, -21.7, rng)
+                self.assertEqual(node.camera_lidar_conflict, latched)
+
+    def test_a_box_without_a_lidar_return_confirms_a_far_box(self):
+        node, box, _ = self._far_box_node()
+        box(1.8, -21.7, None)
+        self.assertFalse(node.camera_lidar_conflict)
+        box(1.9, -21.7, 7.13)
+        self.assertTrue(node.camera_lidar_conflict)
+
+    def test_a_far_box_that_cannot_be_remembered_latches_at_once(self):
+        node, box, _ = self._far_box_node(fix_time=1.3)
+        box(1.3 + node.lidar_max + 0.2, -21.7, 7.13)
+        self.assertEqual(node.rejected_camera_boxes, [])
+        self.assertTrue(node.camera_lidar_conflict)
+
+    def test_the_far_box_line_is_logged_once_per_camera_fix(self):
+        node, box, _ = self._far_box_node()
+        for t in (1.6, 2.2, 2.8):  # each alone in its 0.5 s window
+            box(t, -21.7, 7.13)
+        self.assertFalse(node.camera_lidar_conflict)
+        self.assertEqual(sum('[CONFLICT] far-box waiting' in line for line in node.logs), 1)
+
     def test_assist_conflicting_newest_box_does_not_move_gate_or_latch(self):
         _, node = make_node(lidar_assist=True)
         node.gate.accept(0.0, math.radians(3), 1.0)
