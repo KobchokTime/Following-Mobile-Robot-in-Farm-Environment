@@ -9,7 +9,8 @@ without it only the baseline (--code, no overrides) runs. Runs are written to a 
 --keep is given; --out keeps one row per run. A setting is compared with the first one run by run: the same
 scenario, seed and attempt give every setting the same people, noise and message timing.
 "lost": the target ended more than 2 m away. "wrong-person": somebody else was published as the target for 1 s
-or longer without a break.
+or longer without a break. The simulator matches a published target to a person by image column only, so this misses
+a LiDAR track on something else in the same direction. "turned-away": the robot was told to turn away from the target.
 """
 
 from __future__ import annotations
@@ -56,6 +57,25 @@ def wrong_person_s(state: Path) -> float:
     return round(worst, 2)
 
 
+def turned_away_s(state: Path) -> float:
+    """Total time the command turned away from the target's true bearing (T22 round 14, wrongway.py: at least 0.2 rad/s,
+    target at least 10 degrees off centre, for 0.3 s or longer without a break)."""
+    total, spell = 0, 0
+    for line in [*state.read_text(encoding="utf-8").splitlines(), None]:
+        away = False
+        if line:
+            r = json.loads(line)
+            w = r["cmd"]["angular_z"]
+            b = next(p["bearing_deg"] for p in r["people"].values() if p["is_target"])
+            away = abs(b) >= 10 and abs(w) >= 0.2 and b * w < 0
+        if away:
+            spell += 1
+        else:
+            total += spell if spell >= 3 else 0  # 10 states a second
+            spell = 0
+    return round(total / 10, 1)
+
+
 def one(job, root: Path) -> dict:
     name, setting, scenario, seed, attempt = job
     out = root / f"{name}_{scenario}_s{seed}_a{attempt}"
@@ -69,7 +89,7 @@ def one(job, root: Path) -> dict:
         raise RuntimeError(f"{name} {scenario} s{seed} a{attempt}: {done.stderr[-800:]}")
     r = json.loads(done.stdout.splitlines()[-1])["result"]
     return {"setting": name, "scenario": scenario, "seed": seed, "attempt": attempt, "passed": r["passed"],
-            "wrong_person_s": wrong_person_s(out / "state.jsonl"),
+            "wrong_person_s": wrong_person_s(out / "state.jsonl"), "turned_away_s": turned_away_s(out / "state.jsonl"),
             **{k: r[k] for k in KEEP if k in r}}
 
 
@@ -83,7 +103,7 @@ def summary(rows: list[dict], names: list[str]) -> list[str]:
     by = {n: {(r["scenario"], r["seed"], r["attempt"]): r for r in rows if r["setting"] == n} for n in names}
     base = by[names[0]]
     width = max(map(len, names))
-    out = [f"{'setting':{width}}  passed      95% CI       lost  contacts  wrong-person  gained/broken"]
+    out = [f"{'setting':{width}}  passed      95% CI       lost  contacts  wrong-person  turned-away  gained/broken"]
     for n in names:
         rs = by[n]
         k = sum(r["passed"] for r in rs.values())
@@ -91,7 +111,8 @@ def summary(rows: list[dict], names: list[str]) -> list[str]:
         gained = sum(r["passed"] and not base[key]["passed"] for key, r in rs.items())
         broken = sum(not r["passed"] and base[key]["passed"] for key, r in rs.items())
         out.append(f"{n:{width}}  {k:4d}/{len(rs):<4d}  {lo:4.0%}-{hi:4.0%}  {sum(r['final_gap_m'] > 2 for r in rs.values()):5d}"
-                   f"  {sum(r['contact'] for r in rs.values()):8d}  {sum(r['wrong_person_s'] >= 1.0 for r in rs.values()):12d}  +{gained}/-{broken}")
+                   f"  {sum(r['contact'] for r in rs.values()):8d}  {sum(r['wrong_person_s'] >= 1.0 for r in rs.values()):12d}"
+                   f"  {sum(r['turned_away_s'] > 0 for r in rs.values()):11d}  +{gained}/-{broken}")
     return out
 
 

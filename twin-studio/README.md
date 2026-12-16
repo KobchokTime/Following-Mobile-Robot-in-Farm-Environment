@@ -70,13 +70,13 @@ python twin-studio/runner/local_twin.py run --code r12 --scenario blind_corner -
 
 ### จูนหลายค่าพร้อมกัน
 
-[`runner/tune.py`](runner/tune.py) รันหลายชุดค่า หลาย seed แบบขนาน แล้วนับผ่าน ทำเป้าหลุด ชน และตามผิดคน เทียบกันทีละรัน
+[`runner/tune.py`](runner/tune.py) รันหลายชุดค่า หลาย seed แบบขนาน แล้วนับผ่าน ทำเป้าหลุด ชน ตามผิดคน และหมุนหนีเป้า เทียบกันทีละรัน
 
 ```powershell
 python twin-studio/runner/tune.py --scenarios blind_corner --seeds 0-9 --attempts 1-2 --grid twin-studio/validation/corner_arc/grid_one_at_a_time.json --out rows.json
 ```
 
-**เลือกชุดค่าที่ดีที่สุดแล้วต้องลองกับ seed ใหม่เสมอ** ชุดที่ชนะจาก 120 ชุดเคยได้ 13/20 แต่เหลือ 6/20 บน seed ใหม่ ผลการจูน `blind_corner` อยู่ใน [`validation/corner_arc.md`](validation/corner_arc.md) และผล T22 รอบ 14 เทียบรอบ 13 อยู่ใน [`validation/round14.md`](validation/round14.md)
+**เลือกชุดค่าที่ดีที่สุดแล้วต้องลองกับ seed ใหม่เสมอ** ชุดที่ชนะจาก 120 ชุดเคยได้ 13/20 แต่เหลือ 6/20 บน seed ใหม่ ผลการจูน `blind_corner` อยู่ใน [`validation/corner_arc.md`](validation/corner_arc.md) และผล T22 รอบ 14 เทียบรอบ 13 อยู่ใน [`validation/round14.md`](validation/round14.md) (รอบ 14 **พักไว้** เพราะ CI ได้ 104, 105, 107 จาก 110)
 
 ### เพิ่มโค้ดหุ่นรุ่นอื่น
 

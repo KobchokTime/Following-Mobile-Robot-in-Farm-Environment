@@ -41,5 +41,5 @@ test('tune.py compares settings run by run and writes one row per run', async ()
   const gap = (setting, seed) => rows.find((r) => r.setting === setting && r.seed === seed).final_gap_m;
   assert.equal(gap('base', 2), gap('same', 2));
   assert.ok(gap('far', 2) > gap('base', 2) + 0.3);
-  assert.ok(rows.every((r) => r.wrong_person_s === 0));
+  assert.ok(rows.every((r) => r.wrong_person_s === 0 && r.turned_away_s === 0));
 });

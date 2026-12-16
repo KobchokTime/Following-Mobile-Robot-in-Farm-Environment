@@ -18,9 +18,9 @@ Project bar: at least 106 of 110 runs passed (22 scenarios x seeds 0-4, without 
 | `blind_corner`, seeds 200-239, 2 attempts | 19/80 (24 %) | 63/80 (79 %, 95 % CI 69-86 %) |
 | The 22 scenarios, seeds 200-209, 2 attempts | 425/440 | 434/440 |
 | Contacts | 0 | 0 |
-| Runs that followed somebody else for 1 s or longer | 0 | 0 |
+| Runs that followed somebody else for 1 s or longer (by image column only) | 0 | 0 |
 
-No other scenario lost a run in these sets. `fast_side_step_left` fails every time with both versions.
+No other scenario lost a run in these sets, but `side_step` did on more seeds (below). `fast_side_step_left` fails every time with both versions.
 Round 13 on the CI twin scored 108/110 in one attempt (T22 report, run 49866847972), so it can meet the bar
 without this change; the local runner puts it at 104-107. The change has not been run on CI.
 
@@ -67,6 +67,14 @@ Sensitivity (80 runs each, seeds 0-19, the same trigger before a last fix to slo
 - **About one `blind_corner` run in five still fails.** Of 18 lost runs classified, 17 stopped on a T22 conflict guard,
   14 of them because of a camera box on the other side of the image while the target was out of view. The T22
   report describes the same latch. That is a deliberate stop, so it was left alone.
+- **The robot turns away from the target for a moment in `pass_by`**, in 19 of 25 runs (round 13: 5), for 0.3-0.4 s. Each
+  time it was on an arc around the passer-by, who was 0.7 m away on the left, with the target 10-23 degrees to the left. The
+  20 degree limit works on the published bearing, which lags the true one. The target never left the view (26 degrees at
+  most, edge 35), and all runs passed. In `blind_corner` the turns away that round 13 had in 3 runs are gone.
+- **`side_step` may get slightly worse.** Seeds 5-244, 3 attempts: 24 of 720 runs lost on round 13, 32 with `avoid_arc` (6 runs
+  better, 14 worse; sign test p = 0.12, so not certain). In the two worse runs that were traced, the false far camera box of
+  T22 latched the stop while the robot was on a slightly different path, and the camera did not see the target again. On
+  round 14 fusion, which handles that box, it is 4 against 6 lost. See `round14.md`.
 - **Passing runs have little margin**: the median in-view share is 0.91 against the 0.90 rule.
 
 ## T22 replay gate (E6)
