@@ -1526,3 +1526,28 @@ diff between them moves the local path of round 13 out of `code_versions.json`; 
 `runner/rosless.py`, which made the runs above, are unchanged.
 
 Motion is still blocked: no independent audit of rounds 12 and 13, and one CI attempt on this code.
+
+## Round 14 (10e49a0, local commit, NOT pushed to PR #21): HOLD
+
+Change: a camera box farther than the predicted range + 1.5 m needs a second rejected box (0.5 s, 20 deg) before the `edge` latch. Written and reviewed by Claude, because Codex had hit its usage limit before it changed a file.
+
+| Check | Result |
+| --- | --- |
+| `scripts/check.py` | 326/326, 11/11 mutations killed |
+| E6 nodrop | 0/420 wrong; the other five cases were still running when this was written |
+| Local twin, 575 runs | 530 pass (round 13: 528), 0 contacts; 566 runs identical to round 13 |
+| CI twin, 3 attempts | 104, 105, 107 of 110, 0 contacts; **two of three are below the 106 bar** |
+
+**What it fixes (local twin).** A far box waited in 14 runs. In 5 the robot was following the target when round 13 latched and lost it for good; on round 14 all 5 end 0.53-0.54 m from the target, 2 of them pass. In 4 the target had been lost 0.8-3.1 s earlier, so round 14 cannot help.
+
+**What it makes worse (CI attempt a, `side_step` s2).** The far box (-20.2 deg, 9.25 m) came when the target was about 46 deg left at 1.1 m. Round 13 code latches and stops there. Round 14 went on with a LiDAR track at 1.98-1.47 m while the target was at 1.06-0.86 m, so it was following something else. It drove at up to 0.84 m/s commanded and turned left past the target: 0.5 s turning away from it, up to 40 deg. Then `memory-track` latched and the target was lost. The log does not say what the cluster was. `synced: target` in `state.jsonl` is matched by image column only and is not proof of identity here.
+
+**Not caused by round 14.** `side_step` s3 in the same attempt had no far box: `memory-track` latched on a box at 24.6 deg, 0.73 m. The remaining baseline failures are all `blind_corner`.
+
+**Turning away from the target (`round14/wrongway.py`, new metric).** Local: 11/575 runs, 4.9 s, the same on rounds 13 and 14. CI: round 12 3 and 2 of 115 runs, round 13 2, round 14 6, 7 and 0. The CI attempts vary too much to compare on one attempt each.
+
+**Older defect found.** The give-way path republishes `last_target` with no age limit. A box in the corridor long after the loss makes the robot turn towards a column up to 15.9 s old. Round 13: 6 local runs, round 14: 9 (the latch had hidden 3), all `blind_corner`; up to 57 deg on the spot, and 0.42 m driven in one run.
+
+**Correction to the E6 latch counts above.** The 354 of 798 latches with `box_range=inf` are not all boxes without a LiDAR return. The node also stores `inf` for a box beyond the predicted range + 1.5 m, so the two kinds are mixed. Finite memory-track ranges are capped by that rule, so only the 18 `edge` latches (0.87-2.52 m) say anything about far boxes.
+
+**Next:** finish the five E6 cases; find what the LiDAR followed in `side_step` s2 and require the track to agree in range before a far box may wait; limit the age of the give-way target; then an independent audit of rounds 12-14. Motion: BLOCKED.

@@ -1,0 +1,32 @@
+[INFO] [1797072968.201494425] [sync_fusion_node]: [GATE] ambiguity_radius_m=1 ambiguity_window_s=1 bearing_sigma_deg=5 crowd_from_scan=1 crowd_radius_m=0.5 hist_weight=0.25 lateral_sigma_m=0.15 lidar_assist=1 lidar_assist_dist_m=0.35 lidar_assist_speed_mps=1.5 lidar_conflict_behind_m=1.5 lidar_conflict_confirm_s=0.5 lidar_conflict_sep_deg=20 lidar_last_fix_guard=1 occluded_gap_m=0.4 range_sigma_m=0.15 reacquire_after_s=1 reacquire_bearing_deg=35 reacquire_colour_max=1 reacquire_dist_m=0.8 reacquire_dist_max_m=3 reacquire_speed_mps=1.5
+[INFO] [1797072968.201494425] [sync_fusion_node]: SyncFusion started ✅ | yolo=/target_centroid_sector lidar=/lidar_sector_dists max_dt=0.100s buffer=2.0s
+[INFO] [1797072970.982216611] [sync_fusion_node]: [CROWD] on t=1797072970.98 reason=gate
+[INFO] [1797072971.881987478] [sync_fusion_node]: [SYNC] cx=324.0, cy=9.0, dist=0.53m, sector=4, dt=98.3ms
+[INFO] [1797072971.982460213] [sync_fusion_node]: [CROWD] off t=1797072971.98
+[INFO] [1797072973.182417283] [sync_fusion_node]: [SYNC] cx=324.0, cy=-12.0, dist=0.47m, sector=4, dt=99.1ms
+[INFO] [1797072974.282324837] [sync_fusion_node]: [SYNC] cx=323.0, cy=38.0, dist=0.66m, sector=4, dt=99.3ms
+[INFO] [1797072975.382516413] [sync_fusion_node]: [SYNC] cx=323.0, cy=48.0, dist=0.72m, sector=4, dt=99.1ms
+[INFO] [1797072976.482396005] [sync_fusion_node]: [SYNC] cx=323.0, cy=45.0, dist=0.69m, sector=4, dt=98.6ms
+[INFO] [1797072977.582276694] [sync_fusion_node]: [SYNC] cx=333.0, cy=45.0, dist=0.64m, sector=4, dt=99.0ms
+[INFO] [1797072978.882627221] [sync_fusion_node]: [SYNC] cx=325.0, cy=42.0, dist=0.67m, sector=4, dt=99.3ms
+[INFO] [1797072979.382753734] [sync_fusion_node]: [CROWD] on t=1797072979.38 reason=scan
+[INFO] [1797072979.982244479] [sync_fusion_node]: [SYNC] cx=321.0, cy=45.0, dist=0.68m, sector=4, dt=98.8ms
+[INFO] [1797072981.382085468] [sync_fusion_node]: [SYNC] cx=299.0, cy=40.0, dist=0.62m, sector=4, dt=98.9ms
+[INFO] [1797072983.001638538] [sync_fusion_node]: [CONFLICT] edge-exit allowed cluster=53.5deg fix=32.8deg
+[INFO] [1797072983.382333200] [sync_fusion_node]: [CONFLICT] far-box waiting box_bearing=-5.7deg box_range=6.47m predicted_range=0.69m
+[INFO] [1797072984.501550609] [sync_fusion_node]: [LIDAR] extended follow bearing=56.0deg age=2.02s
+[INFO] [1797072985.482288514] [sync_fusion_node]: [CROWD] off t=1797072985.48
+[INFO] [1797072985.482288514] [sync_fusion_node]: [SYNC] cx=22.0, cy=40.0, dist=0.85m, sector=0, dt=98.8ms
+[INFO] [1797072986.582771397] [sync_fusion_node]: [SYNC] cx=353.0, cy=44.0, dist=0.68m, sector=4, dt=99.4ms
+[INFO] [1797072987.982388696] [sync_fusion_node]: [SYNC] cx=392.0, cy=43.0, dist=0.70m, sector=5, dt=98.4ms
+[INFO] [1797072989.182632017] [sync_fusion_node]: [SYNC] cx=390.0, cy=5.0, dist=0.51m, sector=5, dt=98.8ms
+[INFO] [1797072990.282484562] [sync_fusion_node]: [SYNC] cx=392.0, cy=-11.0, dist=0.49m, sector=5, dt=99.3ms
+[INFO] [1797072991.482531883] [sync_fusion_node]: [SYNC] cx=398.0, cy=-12.0, dist=0.48m, sector=5, dt=98.8ms
+[INFO] [1797072992.482386352] [sync_fusion_node]: [SYNC] cx=394.0, cy=-12.0, dist=0.49m, sector=5, dt=98.7ms
+[INFO] [1797072993.582271009] [sync_fusion_node]: [SYNC] cx=394.0, cy=-12.0, dist=0.49m, sector=5, dt=98.7ms
+[INFO] [1797072994.882543631] [sync_fusion_node]: [SYNC] cx=394.0, cy=-12.0, dist=0.48m, sector=5, dt=99.2ms
+[INFO] [1797072995.982082576] [sync_fusion_node]: [SYNC] cx=395.0, cy=-12.0, dist=0.49m, sector=5, dt=98.9ms
+[INFO] [1797072997.082429490] [sync_fusion_node]: [SYNC] cx=395.0, cy=-12.0, dist=0.48m, sector=5, dt=99.1ms
+[INFO] [1797072998.282064549] [sync_fusion_node]: [SYNC] cx=397.0, cy=-12.0, dist=0.49m, sector=5, dt=97.8ms
+[INFO] [1797072999.282219338] [sync_fusion_node]: [SYNC] cx=390.0, cy=-12.0, dist=0.48m, sector=5, dt=98.7ms
+[INFO] [1797073000.381929887] [sync_fusion_node]: [SYNC] cx=373.0, cy=-10.0, dist=0.46m, sector=5, dt=98.2ms

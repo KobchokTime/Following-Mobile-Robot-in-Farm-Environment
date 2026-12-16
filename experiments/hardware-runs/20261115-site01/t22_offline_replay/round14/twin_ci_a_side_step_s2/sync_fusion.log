@@ -1,0 +1,23 @@
+[INFO] [1797447864.052507139] [sync_fusion_node]: [GATE] ambiguity_radius_m=1 ambiguity_window_s=1 bearing_sigma_deg=5 crowd_from_scan=1 crowd_radius_m=0.5 hist_weight=0.25 lateral_sigma_m=0.15 lidar_assist=1 lidar_assist_dist_m=0.35 lidar_assist_speed_mps=1.5 lidar_conflict_behind_m=1.5 lidar_conflict_confirm_s=0.5 lidar_conflict_sep_deg=20 lidar_last_fix_guard=1 occluded_gap_m=0.4 range_sigma_m=0.15 reacquire_after_s=1 reacquire_bearing_deg=35 reacquire_colour_max=1 reacquire_dist_m=0.8 reacquire_dist_max_m=3 reacquire_speed_mps=1.5
+[INFO] [1797447864.058567941] [sync_fusion_node]: SyncFusion started ✅ | yolo=/target_centroid_sector lidar=/lidar_sector_dists max_dt=0.100s buffer=2.0s
+[INFO] [1797447866.297987016] [sync_fusion_node]: [CROWD] on t=1797447866.30 reason=gate
+[INFO] [1797447867.097633050] [sync_fusion_node]: [CROWD] off t=1797447867.10
+[INFO] [1797447867.098692059] [sync_fusion_node]: [SYNC] cx=312.0, cy=19.0, dist=0.57m, sector=4, dt=98.6ms
+[INFO] [1797447868.298496619] [sync_fusion_node]: [SYNC] cx=310.0, cy=-12.0, dist=0.48m, sector=4, dt=99.1ms
+[INFO] [1797447869.297164712] [sync_fusion_node]: [SYNC] cx=315.0, cy=24.0, dist=0.60m, sector=4, dt=98.6ms
+[INFO] [1797447870.598941415] [sync_fusion_node]: [SYNC] cx=317.0, cy=47.0, dist=0.70m, sector=4, dt=99.6ms
+[INFO] [1797447871.798402563] [sync_fusion_node]: [SYNC] cx=312.0, cy=46.0, dist=0.70m, sector=4, dt=98.4ms
+[INFO] [1797447872.997341253] [sync_fusion_node]: [CONFLICT] far-box waiting box_bearing=-20.2deg box_range=9.25m predicted_range=1.50m
+[INFO] [1797447874.259358997] [sync_fusion_node]: [CONFLICT] on reason=memory-track box_bearing=30.2deg box_range=0.74m lidar_bearing=6.5deg age=0.862s d=0.615m newest=1
+Traceback (most recent call last):
+  File "/repo/ros2_yolo_ws/scripts/Image/sync_fusion_node.py", line 1147, in <module>
+    main()
+  File "/repo/ros2_yolo_ws/scripts/Image/sync_fusion_node.py", line 1143, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

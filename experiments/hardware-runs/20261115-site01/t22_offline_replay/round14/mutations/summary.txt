@@ -1,0 +1,74 @@
+CONTROL_unmutated
+   ->
+   OK
+BASE_4e17875
+   ->
+   FAILED (failures=6)
+   test_a_far_box_is_not_confirmed_by_an_old_a_distant_or_a_same_frame_box
+   test_one_far_box_does_not_stop_the_lidar_follow
+   test_the_far_box_line_is_logged_once_per_camera_fix
+   test_the_far_limit_is_the_predicted_range_plus_the_behind_margin
+F1_far_box_ignored_outright
+   ->
+   FAILED (failures=2)
+   test_a_box_without_a_lidar_return_confirms_a_far_box
+   test_a_second_far_box_latches_until_an_accepted_camera_fix
+F2_unremembered_far_box_waits
+   ->
+   FAILED (failures=1)
+   test_a_far_box_that_cannot_be_remembered_latches_at_once
+F3_near_box_must_be_confirmed_too
+   ->
+   FAILED (failures=3)
+   test_camera_lidar_conflict_stops_edge_track_publication
+   test_center_camera_conflict_latches_lidar_track_until_accepted_camera_fix
+   test_the_far_limit_is_the_predicted_range_plus_the_behind_margin
+F4_no_behind_margin
+   ->
+   FAILED (failures=1)
+   test_the_far_limit_is_the_predicted_range_plus_the_behind_margin
+F5_margin_doubled
+   ->
+   FAILED (failures=1)
+   test_the_far_limit_is_the_predicted_range_plus_the_behind_margin
+F6_same_frame_confirms
+   ->
+   FAILED (failures=1)
+   test_a_far_box_is_not_confirmed_by_an_old_a_distant_or_a_same_frame_box
+F7_no_time_window
+   ->
+   FAILED (failures=2)
+   test_a_far_box_is_not_confirmed_by_an_old_a_distant_or_a_same_frame_box
+   test_the_far_box_line_is_logged_once_per_camera_fix
+F8_no_bearing_window
+   ->
+   FAILED (failures=3)
+   test_a_far_box_is_not_confirmed_by_an_old_a_distant_or_a_same_frame_box
+   test_nonfinite_lidar_range_returns_older_ranged_contradiction
+   test_unconfirmed_newest_box_does_not_demote_older_usable_conflict
+F9_only_ranged_boxes_confirm
+   ->
+   FAILED (failures=4)
+   test_a_box_without_a_lidar_return_confirms_a_far_box
+   test_a_second_far_box_latches_until_an_accepted_camera_fix
+   test_background_ranged_box_is_remembered_unranged_and_requires_confirmation
+   test_rejected_opposite_box_without_lidar_range_blocks_edge_track
+F10_logged_every_time
+   ->
+   FAILED (failures=1)
+   test_the_far_box_line_is_logged_once_per_camera_fix
+F11_far_box_not_remembered
+   ->
+   FAILED (failures=11, errors=2)
+   test_a_far_box_is_not_confirmed_by_an_old_a_distant_or_a_same_frame_box
+   test_a_second_far_box_latches_until_an_accepted_camera_fix
+   test_assist_updates_gate_then_track_latches_distant_remembered_box
+   test_background_ranged_box_is_remembered_unranged_and_requires_confirmation
+   test_box_just_inside_behind_limit_blocks
+   test_farther_opposite_box_range_mismatch_blocks_edge_track
+   test_nearer_opposite_box_range_mismatch_blocks_edge_track
+   test_one_far_box_does_not_stop_the_lidar_follow
+   test_rejected_opposite_box_farther_than_behind_limit_does_not_block_edge_track
+   test_remembered_box_uses_angular_separation_for_edge_track
+   test_remembered_opposite_boxes_block_edge_track_and_clear_on_camera_fix
+SURVIVED []
