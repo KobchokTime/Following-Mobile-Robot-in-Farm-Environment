@@ -72,6 +72,45 @@ def make_node(**overrides):
 class WalkUpTest(unittest.TestCase):
     W, HFOV = 640, 70.0
 
+    def _out_of_view_steps(self, bearing_for_age, hard_max=3.5, assist=False, **overrides):
+        _, node = make_node(lidar_assist=assist, lidar_last_fix_guard=False,
+                            lidar_out_of_view_hard_max_s=hard_max, **overrides)
+        node.gate.accept(0.0, math.radians(3.0), 0.95)
+        node.gate.accept(1.2, math.radians(3.0), 0.95)
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(3.0), 0.95, 1.2
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        node.last_target = (320, 240, 4, 0.95)
+        f = (self.W / 2.0) / math.tan(math.radians(self.HFOV) / 2.0)
+        # An accepted image fix establishes the reference; later evidence is built only by track_with_lidar.
+        b = math.radians(3.0)
+        node.scan_points = scan(person(1.15 * math.cos(b), 1.15 * math.sin(b)))
+        node.scan_time = 1.3
+        node.buf_lidar.append((1.3, [0.95]))
+        node.try_sync_from_yolo(1.3, int(round(self.W / 2.0 - f * math.tan(b))), 240, 4)
+        self.assertEqual(node.last_camera_fix, 1.3)
+        node.published.clear()
+
+        def step(age):
+            bearing_deg = bearing_for_age(age)
+            bearing = math.radians(bearing_deg)
+            t = node.last_camera_fix + age
+            # Keep the predictor near the real return so each tick tests the out-of-view gate.
+            node.gate.bearing, node.gate.range, node.gate.t = bearing, 0.95, t
+            node.gate.bearing_rate = node.gate.range_rate = 0.0
+            node.scan_points = [(math.radians(bearing_deg + k), 0.85) for k in range(-6, 7)]
+            node.scan_time = t
+            node.now_sec = lambda t=t: t
+            before = len(node.published)
+            node.on_track_timer()
+            return len(node.published) > before
+
+        return node, step
+
+    def _step_out_of_view_ticks(self, step, through, skipped=()):
+        # returns the ages that published
+        ages = [k / 10.0 for k in range(1, int(round(through * 10)) + 1) if k / 10.0 not in skipped]
+        return [age for age in ages if step(age)]
+
     def test_remembered_opposite_boxes_block_edge_track_and_clear_on_camera_fix(self):
         _, node = make_node()
         node.gate.accept(0.0, 0.0, 0.95)
@@ -520,6 +559,10 @@ class WalkUpTest(unittest.TestCase):
             ('lidar_assist_ref_max_s', math.inf),
             ('lidar_out_of_view_max_s', 0.0),
             ('lidar_out_of_view_max_s', math.nan),
+            ('lidar_out_of_view_hard_max_s', math.nan),
+            ('lidar_out_of_view_hard_max_s', 1.9),
+            ('lidar_out_of_view_closing_deg', 0.0),
+            ('lidar_out_of_view_closing_deg', math.inf),
             ('lidar_max_bearing_deg', 35.0),
             ('lidar_max_bearing_deg', 181.0),
             ('lidar_max_bearing_deg', math.inf),
@@ -528,6 +571,115 @@ class WalkUpTest(unittest.TestCase):
             with self.subTest(name=name, value=value):
                 with self.assertRaisesRegex(ValueError, name):
                     make_node(**{name: value})
+
+    def test_closing_out_of_view_chain_is_followed_to_hard_cap(self):
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 15.0 * max(0.0, age - 1.5))
+        ages = self._step_out_of_view_ticks(step, 3.0)
+        # every tick, the first one past 2.0 s included
+        self.assertEqual([a for a in ages if a >= 2.0], [k / 10.0 for k in range(20, 31)])
+        self.assertEqual(sum(line.startswith('[LIDAR] extended follow') for line in node.logs), 1)
+        self.assertFalse(any(line.startswith('[LIDAR] out-of-view stop') for line in node.logs))
+        self.assertEqual(node.lidar_chain[-1][0], node.scan_time)
+
+    def test_out_of_view_extension_has_hard_cap(self):
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 6.2 * age)
+        ages = self._step_out_of_view_ticks(step, 4.0)  # 45.2 deg at 4.0 s: still out of view
+        self.assertIn(3.4, ages)
+        self.assertLessEqual(max(ages), 3.5)
+        self.assertTrue(any('reason=age detail=cap' in line for line in node.logs))
+
+    def test_out_of_view_constant_bearing_stops_as_not_closing(self):
+        node, step = self._out_of_view_steps(lambda age: 60.0)
+        self.assertEqual(max(self._step_out_of_view_ticks(step, 4.0)), 2.0)
+        self.assertTrue(any('reason=age detail=not-closing' in line for line in node.logs))
+
+    def test_out_of_view_opening_bearing_stops_as_not_closing(self):
+        node, step = self._out_of_view_steps(lambda age: 55.0 + age)
+        self.assertEqual(max(self._step_out_of_view_ticks(step, 4.0)), 2.0)
+        self.assertTrue(any('reason=age detail=not-closing' in line for line in node.logs))
+
+    def test_out_of_view_chain_gap_cannot_restart_without_camera_fix(self):
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 15.0 * max(0.0, age - 1.5))
+        ages = self._step_out_of_view_ticks(step, 3.5, skipped=(2.0, 2.1, 2.2, 2.3))
+        self.assertEqual(max(ages), 1.9)
+        self.assertFalse(any(line.startswith('[LIDAR] extended follow') for line in node.logs))
+        self.assertTrue(any('detail=gap' in line for line in node.logs))
+        # Refused ticks publish no evidence; a broken chain cannot rebuild the 0.5 s closing window.
+
+    def test_chain_restarts_after_a_gap_before_the_soft_limit(self):
+        # 1.3 -> 1.8 s is not continuous: the closing history must start at 1.8 s, so 2.1 s has none
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 15.0 * max(0.0, age - 1.0))
+        ages = self._step_out_of_view_ticks(step, 3.0, skipped=(1.4, 1.5, 1.6, 1.7))
+        self.assertIn(1.8, ages)
+        self.assertEqual(max(ages), 2.0)
+        self.assertTrue(any('detail=not-closing' in line for line in node.logs))
+
+    def test_out_of_view_other_side_is_refused(self):
+        node, step = self._out_of_view_steps(
+            lambda age: 70.0 - 15.0 * max(0.0, age - 1.0) if age < 2.25 else -40.0)
+        ages = self._step_out_of_view_ticks(step, 2.5)
+        self.assertEqual(max(ages), 2.2)
+        self.assertTrue(any('detail=side' in line for line in node.logs))
+
+    def test_extension_holds_for_the_assist_and_both_stop_at_the_cap(self):
+        # walks out of the image 10 deg a tick, so the assist itself follows every scan, then closes slowly
+        node, step = self._out_of_view_steps(
+            lambda age: min(70.0, 3.0 + 100.0 * age) if age < 1.5 else 70.0 - 6.5 * (age - 1.5), assist=True)
+        ages = self._step_out_of_view_ticks(step, 2.9)
+        self.assertEqual([a for a in ages if a >= 2.0], [k / 10.0 for k in range(20, 30)])
+        self.assertEqual(node.assist_last[0], node.scan_time)
+        self.assertFalse(any(line.startswith('[LIDAR] out-of-view stop') for line in node.logs))
+        for k in range(30, 41):
+            step(k / 10.0)
+        self.assertLessEqual(node.assist_last[0] - node.last_camera_fix, 3.5 + 1e-6)
+        self.assertLessEqual(node.lidar_chain[-1][0] - node.last_camera_fix, 3.5 + 1e-6)
+
+    def test_out_of_view_jump_refusal_does_not_move_gate(self):
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 15.0 * age)
+        self._step_out_of_view_ticks(step, 2.0)
+        node.scan_points = [(math.radians(40.0 + k), 1.8) for k in range(-6, 7)]
+        node.gate.bearing, node.gate.range, node.gate.t = math.radians(40.0), 1.8, node.scan_time
+        candidate_time = node.last_camera_fix + 2.1
+        node.scan_time = candidate_time
+        node.now_sec = lambda: candidate_time
+        node.gate.t = candidate_time
+        before = (node.gate.bearing, node.gate.range, node.gate.t)
+        chain, published = list(node.lidar_chain), len(node.published)
+        node.track_with_lidar()
+        self.assertEqual((node.gate.bearing, node.gate.range, node.gate.t), before)
+        self.assertEqual((node.lidar_chain, len(node.published)), (chain, published))
+        self.assertTrue(any('detail=jump' in line for line in node.logs))
+
+    def test_reused_scan_does_not_append_chain_entry(self):
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 15.0 * age)
+        self.assertTrue(step(0.4))
+        count = len(node.lidar_chain)
+        # Calling the track path again without advancing scan_time cannot add evidence.
+        node.now_sec = lambda: node.scan_time
+        node.track_with_lidar()
+        self.assertEqual(len(node.lidar_chain), count)
+
+    def test_accepted_camera_fix_clears_lidar_chain(self):
+        node, step = self._out_of_view_steps(lambda age: 70.0 - 15.0 * age)
+        step(0.4)
+        self.assertTrue(node.lidar_chain)
+        b = math.radians(3.0)
+        node.scan_points = scan(person(1.15 * math.cos(b), 1.15 * math.sin(b)))
+        node.scan_time = 1.8
+        node.buf_lidar.append((1.8, [0.95]))
+        f = (self.W / 2.0) / math.tan(math.radians(self.HFOV) / 2.0)
+        node.gate.bearing, node.gate.range, node.gate.t = b, 0.95, 1.8
+        node.gate.bearing_rate = node.gate.range_rate = 0.0
+        node.try_sync_from_yolo(1.8, int(round(self.W / 2.0 - f * math.tan(b))), 240, 4)
+        self.assertEqual(node.last_camera_fix, 1.8)
+        self.assertFalse(node.lidar_chain)
+
+    def test_equal_out_of_view_limits_disable_extension(self):
+        node, step = self._out_of_view_steps(
+            lambda age: 70.0 - 15.0 * max(0.0, age - 1.5), hard_max=2.0)
+        self.assertEqual(max(self._step_out_of_view_ticks(step, 3.0)), 2.0)
+        self.assertFalse(any(line.startswith('[LIDAR] extended follow') for line in node.logs))
+        self.assertTrue(any(line.startswith('[LIDAR] out-of-view stop') for line in node.logs))
 
     def test_out_of_view_age_and_bearing_limits_log_once_and_leave_gate_unchanged(self):
         for bearing_deg, age, reason, should_publish in ((-50, 1.5, 'age', True),

@@ -13,6 +13,10 @@ from collections import deque
 import math
 
 
+LIDAR_CHAIN_MAX_GAP_S = 0.3
+LIDAR_CLOSING_WINDOW_S = 0.5
+
+
 def camera_bearing_rad(cx, image_width, hfov_deg):
     """Bearing of image column cx in the robot frame (left positive), pinhole model."""
     f = (image_width / 2.0) / math.tan(math.radians(hfov_deg) / 2.0)
@@ -459,6 +463,8 @@ class SyncFusionNode(Node):
         self.declare_parameter('lidar_covered_motion_deadband_deg', 2.0)
         self.declare_parameter('lidar_assist_ref_max_s', 0.5)
         self.declare_parameter('lidar_out_of_view_max_s', 2.0)
+        self.declare_parameter('lidar_out_of_view_hard_max_s', 3.5)
+        self.declare_parameter('lidar_out_of_view_closing_deg', 3.0)
         self.declare_parameter('lidar_max_bearing_deg', 90.0)
         self.declare_parameter('lidar_conflict_behind_m', 1.5)
         self.declare_parameter('lidar_conflict_confirm_s', 0.5)
@@ -524,6 +530,9 @@ class SyncFusionNode(Node):
             self.get_parameter('lidar_covered_motion_deadband_deg').value))
         self.lidar_assist_ref_max = float(self.get_parameter('lidar_assist_ref_max_s').value)
         self.lidar_out_of_view_max = float(self.get_parameter('lidar_out_of_view_max_s').value)
+        self.lidar_out_of_view_hard_max = float(self.get_parameter('lidar_out_of_view_hard_max_s').value)
+        self.lidar_out_of_view_closing = math.radians(
+            float(self.get_parameter('lidar_out_of_view_closing_deg').value))
         self.lidar_max_bearing = math.radians(float(self.get_parameter('lidar_max_bearing_deg').value))
         self.lidar_conflict_behind = float(self.get_parameter('lidar_conflict_behind_m').value)
         self.lidar_conflict_confirm = float(self.get_parameter('lidar_conflict_confirm_s').value)
@@ -538,6 +547,11 @@ class SyncFusionNode(Node):
                             ('lidar_out_of_view_max_s', self.lidar_out_of_view_max)):
             if not math.isfinite(value) or value <= 0.0:
                 raise ValueError(f'{name} must be finite and > 0')
+        if not math.isfinite(self.lidar_out_of_view_hard_max) \
+                or self.lidar_out_of_view_hard_max < self.lidar_out_of_view_max:
+            raise ValueError('lidar_out_of_view_hard_max_s must be finite and >= lidar_out_of_view_max_s')
+        if not math.isfinite(self.lidar_out_of_view_closing) or self.lidar_out_of_view_closing <= 0.0:
+            raise ValueError('lidar_out_of_view_closing_deg must be finite and > 0')
         if not math.isfinite(self.lidar_max_bearing) or self.lidar_max_bearing <= math.radians(self.camera_hfov_deg / 2.0) \
                 or self.lidar_max_bearing > math.pi:
             raise ValueError('lidar_max_bearing_deg must be > camera_hfov_deg / 2 and <= 180')
@@ -584,6 +598,8 @@ class SyncFusionNode(Node):
         self.covered_motion_logged = set()
         self.covered_speed_logged = set()
         self.out_of_view_logged = set()
+        self.out_of_view_extended_logged = set()
+        self.lidar_chain = []  # (scan_time, bearing, range) of published LiDAR-only fixes
         self.edge_exit_logged = set()
         # Once an in-image box contradicts a LiDAR-only edge prediction, do not let LiDAR
         # keep commanding toward that edge. Resume only after the camera gate accepts a fix.
@@ -700,7 +716,7 @@ class SyncFusionNode(Node):
         if found is None:
             return None
         bearing, rng = found
-        if self._out_of_view_stop(bearing, now):
+        if self._out_of_view_stop(bearing, now, rng):
             return None
         px, py = pr * math.cos(pb), pr * math.sin(pb)
         if math.hypot(rng * math.cos(bearing) - px, rng * math.sin(bearing) - py) > self.assist_dist:
@@ -728,18 +744,49 @@ class SyncFusionNode(Node):
         self.assist_last = (now, bearing, rng)
         return found
 
-    def _out_of_view_stop(self, bearing, now):
+    def _out_of_view_stop(self, bearing, now, rng):
         if abs(bearing) <= math.radians(self.camera_hfov_deg / 2.0):
             return False
         age = now - self.last_camera_fix
-        reason = 'bearing' if abs(bearing) > self.lidar_max_bearing else (
-            'age' if age > self.lidar_out_of_view_max else None)
+        reason, detail = None, None
+        if abs(bearing) > self.lidar_max_bearing:
+            reason = 'bearing'
+        elif age > self.lidar_out_of_view_hard_max:
+            reason, detail = 'age', 'cap'
+        elif age > self.lidar_out_of_view_max:
+            reason = 'age'
+            # Refusal returns before track_with_lidar appends; once this gap breaks the chain, it
+            # cannot gather a 0.5 s closing history without publishing, so it stays stopped to camera fix.
+            if not self.lidar_chain or self.scan_time - self.lidar_chain[-1][0] > LIDAR_CHAIN_MAX_GAP_S:
+                detail = 'gap'
+            elif bearing * self.lidar_chain[-1][1] <= 0.0:
+                detail = 'side'
+            else:
+                dt = max(0.0, self.scan_time - self.lidar_chain[-1][0])
+                moved = math.hypot(rng * math.cos(bearing) - self.lidar_chain[-1][2] * math.cos(self.lidar_chain[-1][1]),
+                                   rng * math.sin(bearing) - self.lidar_chain[-1][2] * math.sin(self.lidar_chain[-1][1]))
+                if moved > self.assist_speed * dt + 0.08:
+                    detail = 'jump'
+                else:
+                    history = next((entry for entry in reversed(self.lidar_chain)
+                                    if self.scan_time - entry[0] >= LIDAR_CLOSING_WINDOW_S), None)
+                    if history is None or abs(bearing) > abs(history[1]) - self.lidar_out_of_view_closing:
+                        detail = 'not-closing'
+                    else:
+                        # "closing" is in the robot's frame: the robot's own turn closes anything that stands
+                        # still too, so this says the camera will soon see it, not whose cluster it is
+                        if self.last_camera_fix not in self.out_of_view_extended_logged:
+                            self.get_logger().info(f'[LIDAR] extended follow bearing={math.degrees(bearing):.1f}deg '
+                                                   f'age={age:.2f}s')
+                            self.out_of_view_extended_logged.add(self.last_camera_fix)
+                        return False
         if reason is None:
             return False
         key = (self.last_camera_fix, reason)
         if key not in self.out_of_view_logged:
             self.get_logger().info(f'[LIDAR] out-of-view stop bearing={math.degrees(bearing):.1f}deg '
-                                   f'age={age:.2f}s reason={reason}')
+                                   f'age={age:.2f}s reason={reason}' +
+                                   (f' detail={detail}' if reason == 'age' and detail else ''))
             self.out_of_view_logged.add(key)
         return True
 
@@ -826,7 +873,7 @@ class SyncFusionNode(Node):
             self._set_camera_lidar_conflict(True, 'memory-track', box_b, box_r, bearing,
                                             age=age, distance=d, newest=newest)
             return
-        if self._out_of_view_stop(bearing, now):
+        if self._out_of_view_stop(bearing, now, rng):
             return
         # after the memory check, so a contradicted track still latches memory-track; this only refuses
         # a jump away from the latest fix that no remembered box contradicts (P4: four missed frames)
@@ -878,6 +925,13 @@ class SyncFusionNode(Node):
             cx = 0 if bearing > 0 else self.image_width - 1
             sector = 0 if bearing > 0 else 8
         _, cy, _, _ = self.last_target
+        if self.scan_time is not None and (not self.lidar_chain or self.scan_time > self.lidar_chain[-1][0]):
+            entry = (self.scan_time, bearing, rng)
+            if self.lidar_chain and self.scan_time - self.lidar_chain[-1][0] > LIDAR_CHAIN_MAX_GAP_S:
+                self.lidar_chain = []
+            self.lidar_chain.append(entry)
+            self.lidar_chain = [item for item in self.lidar_chain
+                                if self.scan_time - item[0] <= 1.0]
         self.publish_synced(cx, cy, rng, sector, 0.0)
 
     def _rejected_box_conflicts(self, now, lidar_bearing, exclude_time=None, lidar_range=None,
@@ -1048,6 +1102,7 @@ class SyncFusionNode(Node):
         old_fix, old_bearing = self.last_camera_fix, self.last_camera_bearing
         self.prev_camera_bearing = old_bearing if old_fix is not None and ty - old_fix <= 1.0 else None
         self.last_camera_fix = ty
+        self.lidar_chain.clear()
         self.last_camera_bearing = bearing
         self.rejected_camera_boxes.clear()
         self._set_camera_lidar_conflict(False)
