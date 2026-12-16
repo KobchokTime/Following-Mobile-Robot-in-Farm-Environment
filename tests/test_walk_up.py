@@ -1106,15 +1106,18 @@ class WalkUpTest(unittest.TestCase):
         for gap, latched in ((0.28, False), (0.32, True), (0.5, True)):
             with self.subTest(gap):
                 node, box, track = self._far_box_node()
-                self.assertEqual(len(track(2.0 - gap)), 1)
+                self.assertEqual(len(track(2.0 - gap - 0.15)), 1)
+                self.assertEqual(len(track(2.0 - gap)), 1)  # the newest of them counts
                 box(2.0, -20.2, 9.25, follow=False)
                 self.assertEqual(node.camera_lidar_conflict, latched)
                 self.assertEqual(len(track(2.05)), 0 if latched else 1)
 
     def test_a_recent_camera_fix_counts_as_followed(self):
-        for fix_time, latched in ((1.6, False), (1.4, True)):
-            with self.subTest(fix_time):
-                node, box, _ = self._far_box_node(fix_time=fix_time)
+        # side_step s103 on 5dbcf61: camera frames come every 0.1 s and the LiDAR takes over 0.3 s after the last fix,
+        # so a far box 0.30 s after it came before the LiDAR's first turn, and a limit of 0.3 s stopped the robot
+        for age, latched in ((0.2, False), (0.301, False), (0.39, False), (0.41, True), (0.5, True)):
+            with self.subTest(age):
+                node, box, _ = self._far_box_node(fix_time=1.8 - age)
                 box(1.8, -21.7, 7.13, follow=False)
                 self.assertEqual(node.lidar_chain, [])
                 self.assertEqual(node.camera_lidar_conflict, latched)

@@ -15,6 +15,7 @@ import math
 
 LIDAR_CHAIN_MAX_GAP_S = 0.3
 LIDAR_CLOSING_WINDOW_S = 0.5
+LIDAR_TRACK_PERIOD_S = 0.1  # the timer that follows with the LiDAR
 
 
 def camera_bearing_rad(cx, image_width, hfov_deg):
@@ -638,7 +639,7 @@ class SyncFusionNode(Node):
 
         # ---------- timers ----------
         self.gc_timer = self.create_timer(0.5, self.gc_buffers)
-        self.track_timer = self.create_timer(0.1, self.on_track_timer)
+        self.track_timer = self.create_timer(LIDAR_TRACK_PERIOD_S, self.on_track_timer)
         self.sync_count = 0
 
         self.get_logger().info(
@@ -935,9 +936,12 @@ class SyncFusionNode(Node):
                                 if self.scan_time - item[0] <= 1.0]
         self.publish_synced(cx, cy, rng, sector, 0.0)
 
-    def _since_followed(self, t):
-        """Seconds since the target was last followed: a camera fix or a published LiDAR-only fix."""
-        return t - max([self.last_camera_fix] + [entry[0] for entry in self.lidar_chain[-1:]])
+    def _being_followed(self, t):
+        """Whether the target is being followed: a recent published LiDAR-only fix, or a camera fix so recent that
+        the LiDAR has not had its first turn yet (lidar_track_after_s, then up to one timer period)."""
+        if self.lidar_chain and t - self.lidar_chain[-1][0] <= LIDAR_CHAIN_MAX_GAP_S:
+            return True
+        return t - self.last_camera_fix <= self.lidar_after + LIDAR_TRACK_PERIOD_S
 
     def _rejected_box_confirmed(self, t_box, box_bearing):
         """Whether another frame's rejected box, close in time and bearing, backs up a box whose range is unusable."""
@@ -1094,13 +1098,13 @@ class SyncFusionNode(Node):
                     # alone, and the LiDAR can come back on something else (side_step s2 on 10e49a0: a bush 0.9 m
                     # behind the target, and the robot turned past the target): latch at once, as before.
                     if dist <= pr + self.lidar_conflict_behind or not remembered \
-                            or self._since_followed(ty) > LIDAR_CHAIN_MAX_GAP_S \
+                            or not self._being_followed(ty) \
                             or self._rejected_box_confirmed(ty, bearing):
                         self._set_camera_lidar_conflict(True, 'edge', bearing, dist, pb)
                     elif not self.camera_lidar_conflict and self.last_camera_fix not in self.far_box_logged:
                         self.get_logger().info(f'[CONFLICT] far-box waiting box_bearing={math.degrees(bearing):.1f}deg '
                                                f'box_range={dist:.2f}m predicted_range={pr:.2f}m '
-                                               f'followed={self._since_followed(ty):.2f}s ago')
+                                               f'camera_fix={ty - self.last_camera_fix:.2f}s ago')
                         self.far_box_logged.add(self.last_camera_fix)
             # another person, not the one being followed: remember them only if they are in the way
             # Only someone in the corridor and clearly nearer than the target is in the way

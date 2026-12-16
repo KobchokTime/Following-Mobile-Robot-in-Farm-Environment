@@ -651,3 +651,10 @@ Earlier history: `history-2026-10-16.md`.
 - Change: a far box waits only if the target was followed within `LIDAR_CHAIN_MAX_GAP_S` (0.3 s), by an accepted camera fix or a published LiDAR-only fix. Otherwise it latches at once, as in round 13. The waiting line now ends with `followed=..s ago`. No new parameter.
 - Tests: two added and one extended; the far-box fixture now publishes a LiDAR fix before the box, because that is the case round 14 is for.
 - Known limit: the LiDAR can still come back on a bush after a gap when there is no far box at all. That is older than round 14 and is not changed here.
+
+### 2026-12-17 - robot - The follow condition covers the hand-over from the camera to the LiDAR (T22 round 14c)
+
+- Written by Claude, like rounds 14 and 14b.
+- Why: on 5dbcf61 a far box latched in three local `side_step` runs (seeds 100, 103, 138), two of them 0.300 s after the last camera fix, and those two lost the target. The LiDAR takes over `lidar_track_after_s` (0.3 s) after the fix on a 0.1 s timer, so it had not had its first turn. Camera frames come every 0.1 s, so a box at exactly 0.3 s is common. In the third run (seed 100) a second far box confirmed the first, as intended.
+- Change: `_being_followed` replaces `_since_followed`. A published LiDAR-only fix counts for `LIDAR_CHAIN_MAX_GAP_S` (0.3 s); a camera fix counts for `lidar_track_after_s` + one timer period (0.4 s by default). The timer period is now the constant `LIDAR_TRACK_PERIOD_S`. The waiting line ends with `camera_fix=..s ago`.
+- The CI run that caused round 14b had its far box 0.5 s after the last published fix, so it still latches at once.
