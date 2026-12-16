@@ -1479,3 +1479,50 @@ it. The other 11 were not traced.
 The bag reader had to be replaced for these runs; see `round13/bag_reader/README.md`.
 
 Motion is still blocked.
+
+### Round 13 twin on CI (4e17875): 108/110, 0 contacts, meets the bar
+
+Run 49866847972, branch `claude/twin-full/t22-4e17875`, commit 4ac09e3 (4e17875 + c199129). Rows and summary:
+`twin_full_rows_4e17875.json`, `twin_full_summary_4e17875.md`. 4e17875 is now pushed to PR #21 (draft).
+
+| | Round 12, attempt 1 | Round 12, attempt 2 | Round 13 |
+| --- | --- | --- | --- |
+| Baseline set | 105/110 | 106/110 | 108/110 |
+| blind_corner | 1/5 | 1/5 | 3/5 |
+| Contacts | 0 | 0 | 0 |
+
+- **This is the highest total so far, from one attempt.** blind_corner varies from 0 to 2 of 5 between attempts of
+  identical round-12 code in the local runner, so 3/5 alone does not prove an improvement.
+- **The extension fired in three runs, blind_corner s0, s3 and s4, and all three passed.** It started at 50, 44 and 46
+  deg. The target's true bearing was passing through those values at that time, and the bystander was at 99-103 deg.
+  No out-of-view stop was logged in any run. s0 passed on the view bar with no margin (0.900 against 0.9).
+- `covered-motion` and `covered-speed` again fired in 0 runs.
+
+**The two blind_corner failures are stops on the real target, by older guards.**
+
+- s2: the robot was turning towards the target (true 56-51 deg, 1.1 m) when the conflict latch fired on a camera box at
+  -21.7 deg and 7.13 m. The target was outside the image and the bystander is never detected, so the box was one of
+  the simulator's false detections. The robot stopped and lost the target (gap 2.5 m).
+- s1: the round-10 last-fix guard refused the cluster at 47 deg (fix 25.9 deg, 0.57 s old) when the target was at about
+  46 deg. The robot stood still. The latch then fired on a false box at 6.59 m.
+
+**How common the far-box latch is.** A latch line with a finite box range of 3 m or more:
+
+| Data | Runs with such a latch |
+| --- | --- |
+| CI round 12, attempts 1 and 2 | 0/115 and 1/115 |
+| CI round 13 | 2/115 |
+| Local round 13 | 13/575, of which 9 ended more than 2 m from the target |
+| E6 round 13, all six cases | 0 of 798 latches |
+
+In E6 every finite box range at a latch is 0.80-2.85 m, but 354 of the 798 latches have range `inf`, a box with no
+LiDAR return. So a latch that ignores a box with a finite range far beyond the track would leave E6 as it is, while
+one that ignores `inf` would not. That is a candidate for a next round, not a result. In the 9 local runs it was not
+checked whether the latch came before or after the loss. The false detection rate in the twin (3 % of frames) is the
+simulator's assumption, not a field measurement.
+
+Correction: the Twin Studio commit called 3105b2b above was amended before its push and is 333be6e (PR #23). The
+diff between them moves the local path of round 13 out of `code_versions.json`; `runner/local_twin.py` and
+`runner/rosless.py`, which made the runs above, are unchanged.
+
+Motion is still blocked: no independent audit of rounds 12 and 13, and one CI attempt on this code.
