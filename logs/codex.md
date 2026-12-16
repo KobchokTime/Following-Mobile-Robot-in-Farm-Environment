@@ -649,5 +649,5 @@ Earlier history: `history-2026-10-16.md`.
 - Written by Claude, like round 14, so the independent audit has to cover both.
 - Why: 10e49a0 missed the CI twin bar in two of three attempts (104, 105, 107 of 110, 0 contacts). In attempt a, `side_step` seed 2, the far box came 0.5 s after the last published fix. Round 13 would have latched. Round 14 waited, the LiDAR came back on a person-sized bush 0.9 m behind the target, and the robot turned left past the target (0.5 s away from it, up to 40 deg).
 - Change: a far box waits only if the target was followed within `LIDAR_CHAIN_MAX_GAP_S` (0.3 s), by an accepted camera fix or a published LiDAR-only fix. Otherwise it latches at once, as in round 13. The waiting line now ends with `followed=..s ago`. No new parameter.
-- Tests: two added; the far-box fixture now publishes a LiDAR fix before the box, because that is the case round 14 is for.
+- Tests: two added and one extended; the far-box fixture now publishes a LiDAR fix before the box, because that is the case round 14 is for.
 - Known limit: the LiDAR can still come back on a bush after a gap when there is no far box at all. That is older than round 14 and is not changed here.

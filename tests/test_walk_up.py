@@ -1164,10 +1164,16 @@ class WalkUpTest(unittest.TestCase):
         self.assertTrue(node.camera_lidar_conflict)
 
     def test_a_far_box_that_cannot_be_remembered_latches_at_once(self):
-        node, box, _ = self._far_box_node(fix_time=1.3)
-        box(1.3 + node.lidar_max + 0.2, -21.7, 7.13)
-        self.assertEqual(node.rejected_camera_boxes, [])
-        self.assertTrue(node.camera_lidar_conflict)
+        # also just after lidar_track_max_s, when the last LiDAR fix is still fresh
+        for followed in (None, 0.1):
+            with self.subTest(followed=followed):
+                node, box, _ = self._far_box_node(fix_time=1.3)
+                t = 1.3 + node.lidar_max + 0.05
+                if followed is not None:
+                    node.lidar_chain = [(t - followed, math.radians(55.0), 1.1)]
+                box(t, -21.7, 7.13, follow=False)
+                self.assertEqual(node.rejected_camera_boxes, [])
+                self.assertTrue(node.camera_lidar_conflict)
 
     def test_the_far_box_line_is_logged_once_per_camera_fix(self):
         node, box, _ = self._far_box_node()
