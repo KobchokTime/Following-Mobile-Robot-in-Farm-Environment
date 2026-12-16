@@ -1,6 +1,7 @@
 """Obstacle stop in follow_stop_node: anything in the LiDAR corridor, other than the target, stops the robot."""
 
 import math
+import random
 import unittest
 
 from test_follow_stop_early_turn import _Float32MultiArray, _LaserScan, _load_follow_stop
@@ -353,6 +354,79 @@ class AvoidTest(unittest.TestCase):
         node.cb_scan(scan(person(0.07, 0.54) + person(tgt[0] + 0.2, tgt[1])))
         node.obstacle_avoid = False
         self.assertEqual(node.obstacle_command(0.05, 0.2, tgt, math.radians(11)), (0.05, 0.0))  # straight past
+
+
+class ArcTest(unittest.TestCase):
+    """avoid_arc: the nearest clear arc past someone at the edge of the follower's own path (blind_corner)."""
+
+    TARGET = (0.7, 0.0)
+    # blind_corner at t = 10.5 s: the robot on the target's path, the bystander half a metre ahead
+    # and 0.49 m to the left, so that the corridor just brushes them
+    BYSTANDER = person(0.5, 0.49)
+
+    def node(self, pts, **params):
+        node = M.FollowStopNode()
+        node.avoid_arc = True
+        for k, v in params.items():
+            setattr(node, k, v)
+        node.cb_scan(scan(pts + person(0.9, 0.0)))
+        return node
+
+    def test_it_is_off_by_default(self):
+        self.assertFalse(M.FollowStopNode().avoid_arc)
+        node = self.node(self.BYSTANDER, avoid_arc=False)
+        self.assertEqual(node.obstacle_command(0.4, 0.0, self.TARGET, 0.0), (0.0, 0.0))  # held beside the bystander
+
+    def test_the_robot_passes_the_bystander_at_the_corner_instead_of_stopping(self):
+        v, w = self.node(self.BYSTANDER).obstacle_command(0.4, 0.0, self.TARGET, 0.0)
+        self.assertEqual(v, 0.4)
+        self.assertLess(w, 0.0)   # right, away from them
+        self.assertGreater(w, -0.8)
+
+    def test_a_clear_path_is_left_to_the_follower(self):
+        self.assertIsNone(self.node([]).arc_command(0.4, 0.1, self.TARGET, 0.0))
+
+    def test_a_stranger_walking_along_beside_the_target_is_not_swerved_for(self):
+        # walk_up_same s8: 1.0 m away and 35 deg to the right, in no one's way; a swerve swapped the two
+        node = self.node(person(0.86, -0.57))
+        self.assertIsNone(node.arc_command(0.28, -0.1, (0.6, -0.14), math.radians(-13)))
+
+    def test_it_never_turns_away_from_a_target_off_to_one_side(self):
+        tgt = (0.7 * math.cos(0.4), 0.7 * math.sin(0.4))
+        out = self.node(self.BYSTANDER).arc_command(0.4, 0.3, tgt, 0.4)
+        self.assertTrue(out is None or out[1] >= 0.0)
+
+    def test_someone_right_across_the_path_still_stops_the_robot(self):
+        wall = [(0.45, y / 50.0) for y in range(-60, 61)]
+        self.assertEqual(self.node(wall).obstacle_command(0.4, 0.0, (1.5, 0.0), 0.0)[0], 0.0)
+
+    def test_a_stale_scan_or_no_request_drives_nothing(self):
+        node = self.node(self.BYSTANDER)
+        node.scan_time -= 1.0
+        self.assertEqual(node.obstacle_command(0.4, 0.0, self.TARGET, 0.0)[0], 0.0)
+        self.assertIsNone(self.node(self.BYSTANDER).arc_command(0.0, 0.5, self.TARGET, 0.0))
+
+    def test_every_arc_keeps_to_the_stop_and_the_follower_s_speed(self):
+        rng = random.Random(13)
+        arcs = 0
+        for _ in range(3000):
+            pts = [q for _ in range(rng.randint(1, 3))
+                   for q in person(rng.uniform(0.35, 1.4), rng.uniform(-0.9, 0.9), r=rng.choice([0.06, 0.2]))]
+            b, d = rng.uniform(-0.61, 0.61), rng.uniform(0.5, 2.0)
+            tgt, ask, turn = (d * math.cos(b), d * math.sin(b)), rng.uniform(0.0, 1.4), rng.uniform(-0.8, 0.8)
+            node = self.node(pts, v_wheels=rng.uniform(0.0, ask))
+            out = node.arc_command(ask, turn, tgt, b)
+            if out is None:
+                continue
+            arcs += 1
+            v, w = out
+            self.assertTrue(0.0 < v <= ask)
+            self.assertLessEqual(abs(w), 0.8)
+            self.assertAlmostEqual(node.obstacle_limited(v, tgt, w), v)            # the stop lets exactly this arc go
+            self.assertEqual(node.stopped_turn(v, w, tgt), (v, w))           # and so does the spin check
+            if abs(b) >= 0.35:
+                self.assertGreaterEqual(w * b, 0.0)
+        self.assertGreater(arcs, 100)
 
 
 class TrailTest(unittest.TestCase):

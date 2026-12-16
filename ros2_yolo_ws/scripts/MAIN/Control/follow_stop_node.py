@@ -157,6 +157,23 @@ def aim_offset(points, half_width, target_xy, exclude_r, prefer=0.0, step_m=0.1,
     return None
 
 
+def nearest_clear_turn(clear, speed, wanted, limit, lowest, highest, margins, max_curvature=2.0, step=0.05):
+    """The turn rate nearest to wanted, within lowest..highest, that clear(turn, margin) accepts, or None.
+
+    The widest margin any turn can keep wins over the nearest turn: a lane that only just fits is blocked again
+    by the next scan's noise. The turn stays within max_curvature (1/m), the arcs the corridor check follows.
+    """
+    limit = min(limit, max_curvature * speed)
+    n = max(1, math.ceil(2.0 * limit / step))
+    turns = sorted([max(-limit, min(limit, wanted))] + [limit * (2.0 * i / n - 1.0) for i in range(n + 1)],
+                   key=lambda w: abs(w - wanted))
+    for margin in margins:
+        for w in turns:
+            if lowest <= w <= highest and clear(w, margin):
+                return w
+    return None
+
+
 def trail_aim(crumbs, pose, points, half_width, exclude=None, exclude_r=0.0, min_dist=0.35,
               shifts=(0.0, -0.1, 0.1, -0.2, 0.2, -0.3, 0.3)):
     """The newest breadcrumb of the target's path the robot can reach in a clear straight line, in the robot
@@ -252,6 +269,12 @@ class FollowStopNode(Node):
         # room for a way round; at most avoid_back_s each time the path is blocked
         self.declare_parameter('avoid_back_mps', 0.1)
         self.declare_parameter('avoid_back_s', 3.0)
+        # arc: when someone else stands at the edge of the follower's own path, take the nearest clear arc past them
+        # at no more than the follower's speed, instead of stopping beside them and turning towards the target until
+        # they hide it (blind_corner). Every arc still goes through the obstacle stop and the spin check.
+        self.declare_parameter('avoid_arc', False)
+        self.declare_parameter('arc_margin_m', 0.04)         # wanted beyond obstacle_half_width_m (scan noise)
+        self.declare_parameter('arc_look_m', 0.2)            # look this far past the target's own range
         self.declare_parameter('scan_topic', '/scan')
         self.declare_parameter('lidar_angle_offset_deg', 180.0)  # as sync_fusion_node / lidar_sectorizer_node
         self.declare_parameter('lidar_angle_sign', 1.0)  # physical mount may reverse left/right
@@ -319,6 +342,10 @@ class FollowStopNode(Node):
         self.trail_hold        = float(self.get_parameter('trail_hold_s').value)
         self.avoid_back_mps    = float(self.get_parameter('avoid_back_mps').value)
         self.avoid_back_s      = float(self.get_parameter('avoid_back_s').value)
+        self.avoid_arc         = bool(self.get_parameter('avoid_arc').value)
+        self.arc_margin        = float(self.get_parameter('arc_margin_m').value)
+        self.arc_look          = float(self.get_parameter('arc_look_m').value)
+        self.arcing            = False  # last [ARC] state written to the log
         self.backing           = False  # last [BACK] state written to the log
         self.back_since        = None   # when backing off began in this blocked spell
         self.trail_since_msg   = False  # the trail is driving on its own, without target messages
@@ -517,6 +544,42 @@ class FollowStopNode(Node):
             w = 0.0
         return self.stopped_turn(0.0, w, target_xy)
 
+    def arc_command(self, linear_x, angular_z, target_xy, target_bearing):
+        """(linear, angular) of the nearest clear arc when the follower's own arc is not clear, or None.
+
+        Never faster than linear_x, and never turning away from a target already 20 deg or more to one side.
+        None (the follower's own arc is clear, no arc is, or the robot is not asked to drive) leaves the command
+        to the rest of obstacle_command.
+        """
+        if linear_x <= 0.05:
+            return None  # a creep is checked as a near spin, not as an arc
+        look = math.hypot(*target_xy) + self.arc_look  # whoever is beyond the target is not in the way yet
+        half = 0.5 * self.arc_margin
+
+        def clearance(w, margin):
+            return corridor_clearance(self.scan_xy, self.obstacle_half_w + margin, 1.0, target_xy,
+                                      self.obstacle_excl, w / linear_x)
+
+        def clear(w, margin):
+            return clearance(w, margin) >= look
+
+        # only someone the stop is about to brake for: swerving for a stranger who merely walks along beside the
+        # target swapped the two in the image (walk_up_same s8 and s9 followed the stranger)
+        if abs(angular_z) <= 2.0 * linear_x and obstacle_speed_cap(
+                clearance(angular_z, half), self.obstacle_stop_m, self.max_decel, self.latency_s,
+                abs(self.v_wheels)) >= linear_x:
+            return None
+        away = abs(target_bearing) >= 0.35
+        w = nearest_clear_turn(clear, linear_x, angular_z, self.angular_limit,
+                               0.0 if away and target_bearing > 0.0 else -math.inf,
+                               0.0 if away and target_bearing < 0.0 else math.inf, (2.0 * half, half, 0.0))
+        if w is None:
+            return None
+        v = self.obstacle_limited(linear_x, target_xy, w)
+        if v <= 0.05:
+            return None
+        return self.stopped_turn(v, w * (v / linear_x), target_xy)  # slower on the same arc, not on a tighter one
+
     def obstacle_command(self, linear_x, angular_z, target_xy, target_bearing, at_edge=False):
         """(linear, angular) after the obstacle stop. With obstacle_avoid, when something other than the target
         lies on the straight path to the target, aim beside the target by the smallest clear shift (aim_offset)
@@ -524,6 +587,13 @@ class FollowStopNode(Node):
         bearing is not known."""
         now = self.get_clock().now().nanoseconds / 1e9
         fresh = self.scan_time is not None and 0.0 <= now - self.scan_time <= self.scan_max_age
+        if self.avoid_arc and self.obstacle_stop and self.obstacle_avoid and fresh:
+            arc = self.arc_command(linear_x, angular_z, target_xy, target_bearing)
+            if (arc is not None) != self.arcing:
+                self.arcing = arc is not None
+                self.get_logger().info(f"[ARC] on v={arc[0]:.2f} w={arc[1]:+.2f}" if self.arcing else "[ARC] off")
+            if arc is not None:
+                return arc
         offset = 0.0
         found = 0.0
         if self.obstacle_stop and self.obstacle_avoid and fresh and at_edge and (linear_x > 0.0 or angular_z != 0.0):
