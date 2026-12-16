@@ -1,0 +1,11 @@
+--- a/sync_fusion_node.py
++++ b/sync_fusion_node.py
+@@ -984,7 +984,7 @@
+         self.last_target = (cx, cy, sector_id, dist)  # the target's own range, before any give-way
+         self.recent_ranges = [(t0, r0) for t0, r0 in self.recent_ranges if ty - t0 <= 1.0] + [(ty, dist)]
+         old_fix, old_bearing = self.last_camera_fix, self.last_camera_bearing
+-        self.prev_camera_bearing = old_bearing if old_fix is not None and ty - old_fix <= 1.0 else None
++        self.prev_camera_bearing = None
+         self.last_camera_fix = ty
+         self.last_camera_bearing = bearing
+         self.rejected_camera_boxes.clear()

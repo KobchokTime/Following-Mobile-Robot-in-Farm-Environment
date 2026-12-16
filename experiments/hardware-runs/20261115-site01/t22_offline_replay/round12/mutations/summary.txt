@@ -1,0 +1,50 @@
+BASE_1cf69aa
+   ['Ran 82 tests in 1.775s', 'FAILED (failures=20, errors=1)']
+   test_assist_reference_age_cap_and_out_of_view_bearing_stop
+   test_covered_motion_1_2_second_gap_has_unknown_motion
+   test_covered_motion_deadband_marks_small_motion_unknown_and_boundary_known
+   test_covered_motion_guard_allows_cluster_with_camera_motion
+   test_covered_motion_guard_refuses_cluster_against_camera_motion
+   test_covered_motion_guard_without_previous_fix_keeps_only_nearby_cluster
+   test_covered_speed_bound_refuses_far_cluster_and_allows_inside_bound
+   test_new_lidar_parameter_validation
+   test_out_of_view_age_and_bearing_limits_log_once_and_leave_gate_unchanged
+   test_refused_cluster_nearer_the_prediction_no_longer_hides_a_valid_one
+   test_stationary_covered_camera_keeps_separation_band_only
+M1_prev_never_set
+   ['Ran 82 tests in 2.010s', 'FAILED (failures=6, errors=1)']
+   test_a_nearer_person_at_the_edge_is_not_taken_as_the_target
+   test_a_target_that_walks_behind_someone_and_out_of_view_is_followed_with_the_lidar
+   test_covered_motion_deadband_marks_small_motion_unknown_and_boundary_known
+   test_covered_motion_guard_allows_cluster_with_camera_motion
+   test_covered_motion_guard_refuses_cluster_against_camera_motion
+   test_covered_speed_bound_refuses_far_cluster_and_allows_inside_bound
+   test_refused_cluster_nearer_the_prediction_no_longer_hides_a_valid_one
+M2_no_1s_window
+   ['Ran 82 tests in 1.859s', 'FAILED (failures=2)']
+   test_covered_motion_1_2_second_gap_has_unknown_motion
+   test_covered_motion_guard_without_previous_fix_keeps_only_nearby_cluster
+MD_no_deadband
+   ['Ran 82 tests in 2.000s', 'FAILED (failures=1)']
+   test_covered_motion_deadband_marks_small_motion_unknown_and_boundary_known
+MF_no_covered_filter
+   ['Ran 82 tests in 2.040s', 'FAILED (failures=6)']
+   test_covered_motion_1_2_second_gap_has_unknown_motion
+   test_covered_motion_deadband_marks_small_motion_unknown_and_boundary_known
+   test_covered_motion_guard_refuses_cluster_against_camera_motion
+   test_covered_motion_guard_without_previous_fix_keeps_only_nearby_cluster
+   test_refused_cluster_nearer_the_prediction_no_longer_hides_a_valid_one
+   test_stationary_covered_camera_keeps_separation_band_only
+MS_no_covered_speed
+   ['Ran 82 tests in 1.814s', 'FAILED (failures=1)']
+   test_covered_speed_bound_refuses_far_cluster_and_allows_inside_bound
+MO_no_out_of_view
+   ['Ran 82 tests in 1.986s', 'FAILED (failures=3)']
+   test_assist_reference_age_cap_and_out_of_view_bearing_stop
+   test_out_of_view_age_and_bearing_limits_log_once_and_leave_gate_unchanged
+MOT_out_of_view_assist_only
+   ['Ran 82 tests in 2.152s', 'FAILED (failures=2)']
+   test_out_of_view_age_and_bearing_limits_log_once_and_leave_gate_unchanged
+MA_no_ref_cap
+   ['Ran 82 tests in 2.018s', 'FAILED (failures=1)']
+   test_assist_reference_age_cap_and_out_of_view_bearing_stop

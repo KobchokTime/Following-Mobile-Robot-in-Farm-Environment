@@ -1,0 +1,5 @@
+box 1.0 s later, at the target's LiDAR bearing 48 deg (outside FOV: no box possible): latch=True locked=True last_fix=1.0
+box at +20 deg 0.9 m, 1.2 s later (gate still locked, far from prediction): latch=False locked=True last_fix=2.2
+box at 0 deg 0.8 m, 1.5 s later (near the prediction): latch=False locked=True last_fix=2.5
+box at 0 deg 1.3 m, 7 s later (gate unlocked, outside the lock window): latch=True locked=False last_fix=1.0
+box at 0 deg 0.8 m, 7 s later (gate unlocked, inside the lock window): latch=False locked=True last_fix=8.0

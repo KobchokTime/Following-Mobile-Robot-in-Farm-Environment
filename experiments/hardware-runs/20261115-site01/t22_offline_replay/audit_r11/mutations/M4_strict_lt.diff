@@ -1,0 +1,11 @@
+--- a/sync_fusion_node.py
++++ b/sync_fusion_node.py
+@@ -777,7 +777,7 @@
+                     and abs(bearing - self.last_camera_bearing) > self.lidar_conflict_sep:
+                 # With only one recent camera fix, covered-mode motion cannot be inferred and stays unguarded.
+                 against_motion = ((self.last_camera_bearing - self.prev_camera_bearing) *
+-                                  (bearing - self.last_camera_bearing) <= 0)
++                                  (bearing - self.last_camera_bearing) < 0)
+                 if against_motion:
+                     side = 1 if bearing > self.last_camera_bearing else -1
+                     log_key = (self.last_camera_fix, side)

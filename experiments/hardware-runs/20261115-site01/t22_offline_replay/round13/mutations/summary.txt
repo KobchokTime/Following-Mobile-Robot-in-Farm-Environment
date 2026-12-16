@@ -1,0 +1,90 @@
+CONTROL_unmutated
+   ->
+   OK
+BASE_db0cc7b
+   ->
+   FAILED (failures=12, errors=3)
+   test_accepted_camera_fix_clears_lidar_chain
+   test_chain_restarts_after_a_gap_before_the_soft_limit
+   test_closing_out_of_view_chain_is_followed_to_hard_cap
+   test_extension_holds_for_the_assist_and_both_stop_at_the_cap
+   test_new_lidar_parameter_validation
+   test_out_of_view_chain_gap_cannot_restart_without_camera_fix
+   test_out_of_view_constant_bearing_stops_as_not_closing
+   test_out_of_view_extension_has_hard_cap
+   test_out_of_view_jump_refusal_does_not_move_gate
+   test_out_of_view_opening_bearing_stops_as_not_closing
+   test_out_of_view_other_side_is_refused
+   test_reused_scan_does_not_append_chain_entry
+C1_first_tick_refused (Codex bug)
+   ->
+   FAILED (failures=4)
+   test_closing_out_of_view_chain_is_followed_to_hard_cap
+   test_extension_holds_for_the_assist_and_both_stop_at_the_cap
+   test_out_of_view_extension_has_hard_cap
+   test_out_of_view_other_side_is_refused
+X1_no_hard_cap
+   ->
+   FAILED (failures=3)
+   test_equal_out_of_view_limits_disable_extension
+   test_extension_holds_for_the_assist_and_both_stop_at_the_cap
+   test_out_of_view_extension_has_hard_cap
+X2_no_gap_check
+   ->
+   FAILED (failures=2)
+   test_chain_restarts_after_a_gap_before_the_soft_limit
+   test_out_of_view_chain_gap_cannot_restart_without_camera_fix
+X3_no_side_check
+   ->
+   FAILED (failures=1)
+   test_out_of_view_other_side_is_refused
+X4_no_jump_check
+   ->
+   FAILED (failures=1)
+   test_out_of_view_jump_refusal_does_not_move_gate
+X5_no_closing_check
+   ->
+   FAILED (failures=3)
+   test_chain_restarts_after_a_gap_before_the_soft_limit
+   test_out_of_view_constant_bearing_stops_as_not_closing
+   test_out_of_view_opening_bearing_stops_as_not_closing
+X6_closing_without_history
+   ->
+   FAILED (failures=1)
+   test_chain_restarts_after_a_gap_before_the_soft_limit
+X7_closing_threshold_zero
+   ->
+   FAILED (failures=1)
+   test_out_of_view_constant_bearing_stops_as_not_closing
+X8_no_restart_after_gap
+   ->
+   FAILED (failures=1)
+   test_chain_restarts_after_a_gap_before_the_soft_limit
+X9_camera_fix_keeps_chain
+   ->
+   FAILED (failures=1)
+   test_accepted_camera_fix_clears_lidar_chain
+X10_reused_scan_appended
+   ->
+   FAILED (failures=1)
+   test_reused_scan_does_not_append_chain_entry
+X11_assist_not_stopped
+   ->
+   FAILED (failures=2)
+   test_assist_reference_age_cap_and_out_of_view_bearing_stop
+   test_extension_holds_for_the_assist_and_both_stop_at_the_cap
+X12_track_not_stopped
+   ->
+   FAILED (failures=12)
+   test_chain_restarts_after_a_gap_before_the_soft_limit
+   test_closing_out_of_view_chain_is_followed_to_hard_cap
+   test_equal_out_of_view_limits_disable_extension
+   test_extension_holds_for_the_assist_and_both_stop_at_the_cap
+   test_out_of_view_age_and_bearing_limits_log_once_and_leave_gate_unchanged
+   test_out_of_view_chain_gap_cannot_restart_without_camera_fix
+   test_out_of_view_constant_bearing_stops_as_not_closing
+   test_out_of_view_extension_has_hard_cap
+   test_out_of_view_jump_refusal_does_not_move_gate
+   test_out_of_view_opening_bearing_stops_as_not_closing
+   test_out_of_view_other_side_is_refused
+SURVIVED []

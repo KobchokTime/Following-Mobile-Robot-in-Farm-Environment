@@ -1,0 +1,50 @@
+drop1 {'runs': 1, 'pubs_after_first_big_step': 44, 'assisted_pubs_after': 39, 'assisted_beyond_90deg': 31, 'assisted_beyond_FOV': 39, 'max_age_s_x100': 493}
+drop3 {'runs': 19, 'pubs_after_first_big_step': 746, 'assisted_pubs_after': 724, 'assisted_beyond_90deg': 515, 'assisted_beyond_FOV': 710, 'max_age_s_x100': 499}
+drop4 {'runs': 7, 'pubs_after_first_big_step': 262, 'assisted_pubs_after': 260, 'assisted_beyond_90deg': 215, 'assisted_beyond_FOV': 260, 'max_age_s_x100': 497}
+inject {'runs': 57, 'pubs_after_first_big_step': 1416, 'assisted_pubs_after': 1388, 'assisted_beyond_90deg': 1170, 'assisted_beyond_FOV': 1374, 'max_age_s_x100': 499}
+nodrop {'runs': 42, 'pubs_after_first_big_step': 1207, 'assisted_pubs_after': 839, 'assisted_beyond_90deg': 693, 'assisted_beyond_FOV': 839, 'max_age_s_x100': 498}
+example drop1_d5_p25 (t, assisted, assisted bearing deg, published cx, s since camera fix):
+    (588.25, True, -58.8, 639, 0.64)
+    (588.35, True, -62.9, 639, 0.74)
+    (588.45, True, -67.6, 639, 0.84)
+    (588.55, True, -71.9, 639, 0.94)
+    (588.65, True, -76.0, 639, 1.04)
+    (588.75, True, -79.8, 639, 1.14)
+    (588.85, True, -85.0, 639, 1.24)
+    (588.95, True, -89.2, 639, 1.34)
+example drop3_d0_p25 (t, assisted, assisted bearing deg, published cx, s since camera fix):
+    (590.85, True, -142.0, 639, 3.61)
+    (590.95, True, -143.7, 639, 3.71)
+    (591.05, True, -145.7, 639, 3.81)
+    (591.15, True, -147.5, 639, 3.91)
+    (591.25, True, -149.4, 639, 4.01)
+    (591.35, True, -150.4, 639, 4.11)
+    (591.45, True, -151.2, 639, 4.21)
+    (591.55, True, -152.3, 639, 4.31)
+example drop4_d0_p25 (t, assisted, assisted bearing deg, published cx, s since camera fix):
+    (588.35, True, -62.9, 639, 1.28)
+    (588.45, True, -67.6, 639, 1.38)
+    (588.55, True, -71.9, 639, 1.48)
+    (588.65, True, -76.0, 639, 1.58)
+    (588.75, True, -79.8, 639, 1.68)
+    (588.85, True, -85.0, 639, 1.78)
+    (588.95, True, -89.2, 639, 1.88)
+    (589.05, True, -93.0, 639, 1.98)
+example inject_d100_p0 (t, assisted, assisted bearing deg, published cx, s since camera fix):
+    (589.72, True, -88.3, 639, 1.87)
+    (589.82, True, -92.0, 639, 1.97)
+    (589.92, True, -95.3, 639, 2.07)
+    (590.02, True, -98.6, 639, 2.17)
+    (590.12, False, None, 639, 2.27)
+    (590.42, True, -111.2, 639, 2.57)
+    (590.52, True, -111.8, 639, 2.67)
+    (590.62, True, -112.7, 639, 2.77)
+example nodrop_d100_p0 (t, assisted, assisted bearing deg, published cx, s since camera fix):
+    (588.42, True, -67.6, 639, 0.56)
+    (588.52, True, -71.9, 639, 0.66)
+    (588.62, True, -76.0, 639, 0.76)
+    (588.72, True, -79.8, 639, 0.86)
+    (588.82, True, -85.0, 639, 0.96)
+    (588.92, True, -89.2, 639, 1.06)
+    (589.02, True, -93.0, 639, 1.16)
+    (589.12, True, -97.1, 639, 1.26)

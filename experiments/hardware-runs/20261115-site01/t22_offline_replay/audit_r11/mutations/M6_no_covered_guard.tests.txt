@@ -1,0 +1,3 @@
+FAIL: test_covered_motion_guard_refuses_cluster_against_camera_motion (test_walk_up.WalkUpTest.test_covered_motion_guard_refuses_cluster_against_camera_motion)
+Ran 299 tests in 4.196s
+FAILED (failures=1)

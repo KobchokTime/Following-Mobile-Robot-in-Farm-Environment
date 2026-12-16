@@ -1,0 +1,4 @@
+FAIL: test_a_nearer_person_at_the_edge_is_not_taken_as_the_target (test_walk_up.LidarAssistTest.test_a_nearer_person_at_the_edge_is_not_taken_as_the_target)
+FAIL: test_a_target_that_walks_behind_someone_and_out_of_view_is_followed_with_the_lidar (test_walk_up.LidarAssistTest.test_a_target_that_walks_behind_someone_and_out_of_view_is_followed_with_the_lidar)
+Ran 299 tests in 5.341s
+FAILED (failures=2)

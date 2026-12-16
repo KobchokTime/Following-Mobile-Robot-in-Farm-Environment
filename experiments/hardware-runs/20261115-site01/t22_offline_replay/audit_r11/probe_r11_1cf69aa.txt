@@ -1,0 +1,50 @@
+== Q1 covered-motion guard edges (1cf69aa) ==
+a. prev=+9.3 (motion -6.3), cluster +36.7 (against): covered=True published_deg=None covered-motion logs=1 gate_t=1.7 latch=False
+b. prev=None (single recent fix), cluster +36.7: covered=True published_deg=35.0 covered-motion logs=0 gate_t=1.9 latch=False
+c. prev=-3.3 (motion +6.3), cluster +36.7 (same spurious cluster, camera moved the other way): covered=True published_deg=35.0 covered-motion logs=0 gate_t=1.9 latch=False
+d. stationary camera prev=+3.0, cluster +36.7: covered=True published_deg=None covered-motion logs=1 gate_t=1.7 latch=False
+e. stationary camera prev=+3.0, cluster -25 (legit exit, either side): covered=True published_deg=None covered-motion logs=1 gate_t=1.7 latch=False
+f. jitter prev=+3.1 (motion -0.1 deg), cluster +30: covered=True published_deg=None covered-motion logs=1 gate_t=1.7 latch=False
+g. jitter prev=+2.9 (motion +0.1 deg), cluster +30: covered=True published_deg=30.0 covered-motion logs=0 gate_t=1.9 latch=False
+h. cluster exactly +23.0 (20.0 from last), against: covered=True published_deg=23.0 covered-motion logs=0 gate_t=1.9 latch=False
+i. cluster +23.5 (20.5 from last), against: covered=True published_deg=None covered-motion logs=1 gate_t=1.7 latch=False
+-- Q1 starvation: refused cluster nearer the prediction than a valid with-motion cluster, 47 ticks (4.7 s)
+   ticks=47 publishes=0 covered-motion log lines=1 gate_t=1.7 (the -21 deg cluster alone would publish: -21.0 )
+-- Q1 creep on the against side: +18 then +23 then +28 then +33 (each tick, gate follows accepted ones)
+   cluster +18: published=True pub_deg=17.9 pb=12.0
+   cluster +23: published=True pub_deg=23.0 pb=19.2
+   cluster +28: published=False pub_deg=None pb=22.6
+   cluster +33: published=False pub_deg=None pb=26.0
+-- Q1 with-motion side is unguarded in covered mode: prev=-3.3 (motion +6.3), clusters walk +30, +60 (40 deg window)
+   cluster +30: published=True logs=[]
+   cluster +45: published=True logs=[]
+   cluster +60: published=True logs=[]
+
+== Q4 prev_camera_bearing bookkeeping through try_sync_from_yolo ==
+gap 0.5: fix1 accepted=1.53 prev after 2nd fix=3.01 last=4.01 fix2 accepted=True
+gap 1.0: fix1 accepted=1.53 prev after 2nd fix=None last=4.01 fix2 accepted=True
+gap 1.000000001: fix1 accepted=1.53 prev after 2nd fix=None last=4.01 fix2 accepted=True
+gap 1.2: fix1 accepted=1.53 prev after 2nd fix=None last=4.01 fix2 accepted=True
+float check: (1.53 + 1.0) - 1.53 <= 1.0 -> False ; 2.53 - 1.53 <= 1.0 -> True
+
+== Q2 assist residual (1cf69aa): auditor r10 probe U2, person unseen at -22 deg ==
+U2 predicted deg 26.0
+U2 assist -> (28.5, 1.0)
+U2 published bearing deg 28.5 (target actually at -22: a LEFT turn command for a RIGHT target)
+U2 further publishes over 3.9 s with no camera box: 39; latch=False
+U2 target box at -22 arrives: latch= True ['[CONFLICT] on reason=edge box_bearing=-22.0deg box_range=1.00m lidar_bearing=28.5deg']
+
+-- Q2 bound: max single-scan assist step from the last fix (speed check 1.5 m/s*dt+0.08, same range), deg
+   dt=0.1s r=0.7:18.9 r=1.0:13.2 r=1.5:8.8 r=2.0:6.6 r=3.0:4.4
+   dt=0.2s r=0.7:31.5 r=1.0:21.9 r=1.5:14.6 r=2.0:10.9 r=3.0:7.3
+   dt=0.3s r=0.7:44.5 r=1.0:30.7 r=1.5:20.4 r=2.0:15.2 r=3.0:10.1
+   dt=0.5s r=0.7:72.7 r=1.0:49.0 r=1.5:32.1 r=2.0:24.0 r=3.0:15.9
+   dt=1.0s r=0.7:180.0 r=1.0:104.4 r=1.5:63.6 r=2.0:46.5 r=3.0:30.5
+   window about the prediction atan2(0.35,pr): pr=0.7:26.6 pr=1.0:19.3 pr=1.5:13.1 pr=2.0:9.9 pr=3.0:6.7
+
+== Q3 edge_exit source on equal timestamps ==
+equal times, camera +30 / assist +30, cluster +55: published True ['[CONFLICT] edge-exit allowed cluster=55.0deg fix=30.0deg']
+equal times, camera +30 / assist +3, cluster +55: published True (camera wins the tie)
+
+== Q7 log flood: covered-motion and last-fix lines per fix over a 5 s outage, cluster flipping sides ==
+   covered-motion lines 1 COVER lines 1 publishes 17 set sizes 1 1 0 0

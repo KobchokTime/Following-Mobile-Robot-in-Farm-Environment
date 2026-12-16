@@ -1,0 +1,9 @@
+r10b_drop4 420 runs, 1 wrong, 118 with [CONFLICT] on, synced 72806
+  wrong 5 30 [587.85, 587.95, 588.05]
+r10b_drop3_inject460 420 runs, 0 wrong, 0 with [CONFLICT] on, synced 77939
+r10b_nodrop 420 runs, 0 wrong, 132 with [CONFLICT] on, synced 79122
+r10b_drop1 420 runs, 0 wrong, 132 with [CONFLICT] on, synced 78671
+r10b_drop2 420 runs, 0 wrong, 132 with [CONFLICT] on, synced 78114
+r10b_drop3 420 runs, 0 wrong, 129 with [CONFLICT] on, synced 76684
+
+[exited with code 0]

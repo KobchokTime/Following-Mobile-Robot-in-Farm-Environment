@@ -1,0 +1,29 @@
+--- /c/Users/Time/AppData/Local/Temp/claude/53ec1b726144c09b/4e2abf63-0ae0-4bcd-8cc5-7bd4e1f68040/scratchpad/code_fa63212/ros2_yolo_ws/scripts/Image/sync_fusion_node.py	2026-12-07 06:07:12.000000000 +0700
++++ /c/Users/Time/AppData/Local/Temp/claude/53ec1b726144c09b/4e2abf63-0ae0-4bcd-8cc5-7bd4e1f68040/scratchpad/audit_r10/code_mut2/ros2_yolo_ws/scripts/Image/sync_fusion_node.py	2026-12-07 07:03:06.054713600 +0700
+@@ -559,6 +559,7 @@
+              'lidar_last_fix_guard': float(self.lidar_last_fix_guard)}.items())))
+         self.last_camera_fix = None  # time of the last camera detection accepted as the target
+         self.last_camera_bearing = 0.0
++        self.prev_camera_bearing = None
+         self.last_fix_guard_logged = None
+         # Once an in-image box contradicts a LiDAR-only edge prediction, do not let LiDAR
+         # keep commanding toward that edge. Resume only after the camera gate accepts a fix.
+@@ -753,6 +754,10 @@
+             return
+         # after the memory check, so a contradicted track still latches memory-track; this only refuses
+         # a jump away from the latest fix that no remembered box contradicts (P4: four missed frames)
++        if assisted is None and self.covered_fix == self.last_camera_fix and self.lidar_last_fix_guard and abs(bearing - self.last_camera_bearing) > self.lidar_conflict_sep and self.prev_camera_bearing is not None:
++            motion = self.last_camera_bearing - self.prev_camera_bearing
++            if motion * (bearing - self.last_camera_bearing) <= 0.0:
++                return  # AUDIT MUTATION: covered exit against the camera's own last motion
+         if assisted is None and self.covered_fix != self.last_camera_fix and self.lidar_last_fix_guard:
+             fix = (self.last_camera_fix, self.last_camera_bearing, 'camera')
+             if self.assist_last is not None and self.assist_last[0] > fix[0]:
+@@ -947,6 +952,7 @@
+             return  # while latched nothing is published from any path: the controller stops
+         self.last_target = (cx, cy, sector_id, dist)  # the target's own range, before any give-way
+         self.recent_ranges = [(t0, r0) for t0, r0 in self.recent_ranges if ty - t0 <= 1.0] + [(ty, dist)]
++        self.prev_camera_bearing = self.last_camera_bearing if self.last_camera_fix is not None and ty - self.last_camera_fix <= 1.0 else None
+         self.last_camera_fix = ty
+         self.last_camera_bearing = bearing
+         self.rejected_camera_boxes.clear()

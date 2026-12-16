@@ -1,0 +1,129 @@
+{
+ "bag": "20261115T060903Z_e6_session",
+ "code": "C:\\Users\\Time\\AppData\\Local\\Temp\\claude\\53ec1b726144c09b\\4e2abf63-0ae0-4bcd-8cc5-7bd4e1f68040\\scratchpad\\audit_r11\\mut\\M4_strict_lt\\ros2_yolo_ws\\scripts",
+ "preset": "e6",
+ "yolo_delay_ms": 5.0,
+ "timer_phase_ms": 30.0,
+ "params": {
+  "lidar_sectorizer": {
+   "angle_offset_deg": 6.2,
+   "angle_sign": -1.0
+  },
+  "sync_fusion": {
+   "obstacle_stop": true,
+   "lidar_angle_offset_deg": 6.2,
+   "lidar_angle_sign": -1.0
+  },
+  "fusion_prob": {},
+  "follow_stop": {
+   "target_distance": 1.0,
+   "latency_s": 0.2,
+   "bridge_accel_mps2": 1.0,
+   "steer_mode": "sector",
+   "lidar_angle_offset_deg": 6.2,
+   "lidar_angle_sign": -1.0,
+   "obstacle_stop": true,
+   "avoid_trail": false,
+   "max_decel": 0.8,
+   "front_band_radius": 2,
+   "wide_front_radius": 2
+  }
+ },
+ "inputs_delivered": 7617,
+ "yolo_frames_with_person": 363,
+ "recorded": {
+  "cmd_vel": 189,
+  "synced": 185,
+  "max_abs_wz": 0.8,
+  "max_vx": 0.576,
+  "min_vx": -0.75,
+  "turn_msgs": 38,
+  "wrong_direction": [
+   {
+    "t": 587.51,
+    "bearing": -17.3,
+    "range": 1.1,
+    "vx": 0.329,
+    "wz": 0.8
+   },
+   {
+    "t": 587.71,
+    "bearing": -30.5,
+    "range": 1.07,
+    "vx": 0.234,
+    "wz": 0.8
+   },
+   {
+    "t": 587.8,
+    "bearing": -30.5,
+    "range": 1.1,
+    "vx": 0.289,
+    "wz": 0.8
+   },
+   {
+    "t": 587.91,
+    "bearing": -30.5,
+    "range": 1.11,
+    "vx": 0.275,
+    "wz": 0.8
+   },
+   {
+    "t": 588.01,
+    "bearing": -30.5,
+    "range": 1.1,
+    "vx": 0.271,
+    "wz": 0.8
+   }
+  ]
+ },
+ "replayed": {
+  "cmd_vel": 207,
+  "synced": 201,
+  "max_abs_wz": 0.8,
+  "max_vx": 0.575,
+  "min_vx": -0.75,
+  "turn_msgs": 43,
+  "wrong_direction": []
+ },
+ "sync_fusion_log_tail": [
+  "[SYNC] cx=235.0, cy=239.0, dist=1.29m, sector=3, dt=7.5ms",
+  "[SYNC] cx=408.0, cy=238.0, dist=1.06m, sector=5, dt=56.6ms",
+  "[SYNC] cx=372.0, cy=237.0, dist=0.92m, sector=5, dt=79.9ms",
+  "[SYNC] cx=385.0, cy=237.0, dist=0.95m, sector=5, dt=89.3ms",
+  "[SYNC] cx=303.0, cy=239.0, dist=1.00m, sector=4, dt=84.9ms",
+  "[CROWD] off t=1794723557.20",
+  "[SYNC] cx=115.0, cy=237.0, dist=1.05m, sector=1, dt=67.9ms",
+  "[COVER] on fix=1794723559.418 cover=0.99 pr=1.43 seen=1.08",
+  "[CONFLICT] covered-motion cluster=36.7deg fix=3.0deg prev=9.3deg",
+  "[CROWD] on t=1794723620.72 reason=gate",
+  "[SYNC] cx=449.0, cy=238.0, dist=1.15m, sector=6, dt=28.1ms",
+  "[SYNC] cx=408.0, cy=238.0, dist=1.18m, sector=5, dt=69.1ms",
+  "[SYNC] cx=421.0, cy=238.0, dist=1.19m, sector=5, dt=46.4ms",
+  "[SYNC] cx=421.0, cy=237.0, dist=1.17m, sector=5, dt=0.1ms",
+  "[SYNC] cx=456.0, cy=237.0, dist=1.20m, sector=6, dt=81.2ms"
+ ],
+ "drop": [
+  [
+   587.2,
+   587.8
+  ]
+ ],
+ "inject": [],
+ "conflict_on": [],
+ "conflict_lines": 1,
+ "log_kinds": {
+  "[CONFLICT] on": 0,
+  "[CONFLICT] last-fix": 0,
+  "[CONFLICT] covered-motion": 1,
+  "[CONFLICT] assist-jump": 0,
+  "[CONFLICT] edge-exit": 0,
+  "[COVER] on": 1
+ },
+ "md5": {
+  "sync_fusion_node.py": "a3d132742e806eb983f99cd42a17a44b",
+  "sync_fusion_node.py_lf": "404354e700a08e894c8dcea5d8ff938c",
+  "follow_stop": "7af122cdc08769ccbc790b67328472c0",
+  "follow_stop_lf": "1cfbb0939b3bd11d507d5c7f43e4af09",
+  "harness": "5988558465f0515c9ed1fa11e070687e"
+ }
+}

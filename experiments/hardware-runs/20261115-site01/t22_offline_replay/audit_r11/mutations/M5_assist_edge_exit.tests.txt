@@ -1,0 +1,4 @@
+FAIL: test_assist_fix_does_not_qualify_for_edge_exit (test_walk_up.WalkUpTest.test_assist_fix_does_not_qualify_for_edge_exit) (assist_fix=True)
+FAIL: test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard (test_walk_up.WalkUpTest.test_assist_takes_a_fast_side_step_but_its_fix_never_waives_the_edge_guard)
+Ran 299 tests in 4.663s
+FAILED (failures=2)

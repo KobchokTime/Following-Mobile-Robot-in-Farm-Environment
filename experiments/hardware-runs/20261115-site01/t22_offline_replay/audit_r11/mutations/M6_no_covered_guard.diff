@@ -1,0 +1,11 @@
+--- a/sync_fusion_node.py
++++ b/sync_fusion_node.py
+@@ -778,7 +778,7 @@
+                 # With only one recent camera fix, covered-mode motion cannot be inferred and stays unguarded.
+                 against_motion = ((self.last_camera_bearing - self.prev_camera_bearing) *
+                                   (bearing - self.last_camera_bearing) <= 0)
+-                if against_motion:
++                if False and against_motion:
+                     side = 1 if bearing > self.last_camera_bearing else -1
+                     log_key = (self.last_camera_fix, side)
+                     if log_key not in self.covered_motion_logged:
