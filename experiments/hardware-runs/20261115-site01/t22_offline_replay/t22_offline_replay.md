@@ -1380,3 +1380,47 @@ So, as the r11 audit said, the twin hardly exercises covered mode.
   Options are a longer limit, or resetting the age while the LiDAR track stays continuous and in range.
 
 Motion is still blocked.
+
+### Round 12 twin, attempt 2 (same commit): 106/110, 0 contacts, meets the bar
+
+Run 48965764105 attempt 2, the same commit as attempt 1 (58c7f01 = db0cc7b + c199129). Rows and summary are in
+`twin_full_rows_db0cc7b_attempt2.json` and `twin_full_summary_db0cc7b_attempt2.md`. The run itself succeeded.
+The local `gh run watch` wrapper exited with code 4 and no output, so the result was collected later.
+
+111 of 115 runs published a different number of messages. Three runs changed result:
+
+| Run | Attempt 1 (view) | Attempt 2 (view) |
+| --- | --- | --- |
+| pass_by s1 | FAIL (0.864) | pass (1.0) |
+| blind_corner s2 | FAIL (0.317) | pass (0.908) |
+| blind_corner s4 | pass (0.926) | FAIL (0.465) |
+
+- **pass_by s1 did not recur**, which supports run-to-run variation as its cause.
+- **The out-of-view stop in blind_corner s1 did recur.**
+
+  | Attempt | Stop line | Stopped while the target was out of the image | View | Gap |
+  | --- | --- | --- | --- | --- |
+  | 1 | 59.0 deg, age 2.08 s | 2.1 s | 0.841 | 0.519 m |
+  | 2 | 60.5 deg, age 2.07 s | 2.1 s | 0.834 | 0.512 m |
+
+  The logs and ground truth of both are in `round12/twin_blind_corner_s1_attempt1/` and `_attempt2/`.
+- **Correction to the attempt-1 section.** It notes that s1 also failed on both 1cf69aa attempts. Those were a
+  different failure: the target was lost (view 0.465 and 0.446, gap 2.9 m). On db0cc7b the robot follows the
+  exit, stops for about 2 s, then reacquires. Earlier blind_corner passes have view 0.90-0.926, so without the
+  stop s1 would probably have passed. That is an inference, not a measurement.
+- **blind_corner s2 also hit the stop** (45.0 deg, age 2.01 s) and still passed.
+- **The common blind_corner failure is unchanged**: the robot stands still for 14-18 s while the target is out
+  of the image (attempt 1: s0, s2, s3; attempt 2: s0, s3, s4). No out-of-view stop is logged in the attempt-2
+  ones.
+- **side_step s3** latched `[CONFLICT] on reason=edge` and cleared it 0.5 s later on a camera fix. It passed.
+- `covered-motion` and `covered-speed` fire in 0 runs again, so the twin still does not test them.
+
+| Version | Attempt 1 | Attempt 2 |
+| --- | --- | --- |
+| 1cf69aa | 105/110 | 106/110 |
+| db0cc7b | 105/110 | 106/110 |
+
+The totals show no regression from round 12, within the twin's noise. The 2.0 s limit has a repeatable cost in
+blind_corner s1. The r11 audit asks for at least 3 attempts before motion, and this is the second.
+
+Motion is still blocked.
