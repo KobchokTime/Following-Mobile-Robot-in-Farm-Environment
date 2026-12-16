@@ -1424,3 +1424,56 @@ The totals show no regression from round 12, within the twin's noise. The 2.0 s 
 blind_corner s1. The r11 audit asks for at least 3 attempts before motion, and this is the second.
 
 Motion is still blocked.
+
+## Round 13 (4e17875): follow past 2.0 s out of view only on a closing LiDAR chain, hard cap 3.5 s
+
+The commit is local on `codex/robot/t22-edge-track`, not pushed. Node LF md5 cc1dadd63b21de28de85863d4d487c1f. The
+brief is in `round13/codex_brief_round13.md`.
+
+**Change.** Up to 2.0 s after the last camera fix nothing changes. From 2.0 to 3.5 s the node keeps following
+outside the image only if the LiDAR track is continuous (no scan gap over 0.3 s), stays on the same side, moves no
+faster than the walking bound, and its bearing has closed on the image by at least 3 deg over 0.5 s. After 3.5 s it
+always stops. New parameters: `lidar_out_of_view_hard_max_s` 3.5 and `lidar_out_of_view_closing_deg` 3.0.
+
+**Review.** Codex's version had one defect: the first tick that qualified was refused and logged a false stop.
+Fixed. `scripts/check.py` passes 319/319. All 13 mutations are killed, that defect among them
+(`round13/mutations/summary.txt`).
+
+**E6: 0/420 wrong turns in all six cases, and every one of the 2520 rows equals round 12.** The extension did not
+fire in any E6 run. E6 therefore shows that nothing else changed. It says nothing about whether the extension is safe.
+
+**Local twin, all 23 scenarios, seeds 0-4, 5 attempts (575 runs), paired with round 12.** This is the ROS-free
+runner of Twin Studio (3105b2b, branch `claude/dreamy-keller-13b8be`, not pushed), not the CI twin. Use it for
+screening only. The same attempt number gives both versions the same message timing. The round-12 control runs
+repeat exactly (25/25).
+
+| | Round 12 | Round 13 |
+| --- | --- | --- |
+| Passed | 528/575 | 528/575 |
+| Contacts | 0 | 0 |
+| blind_corner passed | 5/25 | 5/25 |
+
+- 568 of 575 runs give the same final gap and view share. The other 7 are the runs where the extension fired, all
+  in blind_corner. No run changed between pass and fail.
+- It brought two failing runs close to the 0.9 view bar: s0 attempt 4 from 0.819 to 0.893, and s4 attempt 1 from
+  0.871 to 0.893.
+
+**The main blind_corner failure is a different one.** In 17 of 25 runs the robot loses the target for good (gap over
+2 m), the same 17 in both versions. 13 of them never log an out-of-view stop; the other 4 stop with `detail=gap`. Two of the 13
+were traced tick by tick (s0 attempt 1, s1 attempt 5). In both the target was still inside the image, at about 9-20
+deg, when the camera boxes and the synced target stopped, with the undetected bystander standing at the corner. The
+robot stood still and the target walked away. Standing still is the safe outcome, but no out-of-view limit can fix
+it. The other 11 were not traced.
+
+**Limits.**
+
+- Closing is measured in the robot's frame, so the robot's own turn also closes a stationary person or post. The
+  condition shows that the camera will soon see the cluster, not that the cluster is the target. The cap and the
+  continuity with the earlier track are what bound the risk.
+- The extension has been exercised only by unit tests and by 7 simulated runs, none with a second person near the
+  track while it was active.
+- Not yet run: the CI twin on 4e17875, and an independent audit of rounds 12 and 13.
+
+The bag reader had to be replaced for these runs; see `round13/bag_reader/README.md`.
+
+Motion is still blocked.

@@ -1,0 +1,172 @@
+{
+  "source": "local",
+  "engine": "local-lockstep-1",
+  "scenario": "blind_corner",
+  "seed": 0,
+  "attempt": 1,
+  "bridge_mode": "mps",
+  "realism": true,
+  "params": {},
+  "code": {
+    "id": "r13",
+    "label": "T22 round 13 (4e17875)",
+    "commit": "4e17875e49b923bf8389f61b6a2d5beeb5cf7daa",
+    "files": {
+      "sim/__init__.py": "d41d8cd98f00b204e9800998ecf8427e",
+      "sim/twin/__init__.py": "7cb0cdee5296a3172d6f0922bf05f39e",
+      "sim/twin/scenarios.py": "6e0e5fefe9c3e5f15170e3ca7f8a054a",
+      "sim/twin/score.py": "94ed1cd9e333643794b70a4de66041e7",
+      "sim/twin/world.py": "b1e7b7187046cdf2d13e0bc78118ec0b",
+      "sim/twin/world_node.py": "021650e816fbe6220081abf9ec21d622",
+      "ros2_yolo_ws/scripts/Lidar/lidar_sectorizer_node.py": "604a2c2344b72a2a3f05cb19345f53e9",
+      "ros2_yolo_ws/scripts/Image/sync_fusion_node.py": "cc1dadd63b21de28de85863d4d487c1f",
+      "ros2_yolo_ws/scripts/Image/fusion_prob_node.py": "fd7d80170ee204a5e61181b02643dc81",
+      "ros2_yolo_ws/scripts/MAIN/Control/follow_stop_node.py": "1cfbb0939b3bd11d507d5c7f43e4af09"
+    }
+  },
+  "started": "2026-12-17T00:56:00+0700",
+  "scene": {
+    "people": [
+      {
+        "name": "target",
+        "is_target": true,
+        "clothing_cbcr": [
+          110.0,
+          165.0
+        ],
+        "waypoints": [
+          [
+            0,
+            1.0,
+            0.0
+          ],
+          [
+            3,
+            1.0,
+            0.0
+          ],
+          [
+            10.5,
+            4.0,
+            0.0
+          ],
+          [
+            18,
+            4.0,
+            3.0
+          ]
+        ],
+        "hidden": []
+      },
+      {
+        "name": "bystander",
+        "is_target": false,
+        "clothing_cbcr": [
+          160.0,
+          110.0
+        ],
+        "waypoints": [
+          [
+            0,
+            3.55,
+            0.55
+          ],
+          [
+            30,
+            3.55,
+            0.55
+          ]
+        ],
+        "hidden": [
+          [
+            0.0,
+            30.0
+          ]
+        ]
+      }
+    ],
+    "clutter": [
+      [
+        2.0,
+        -1.2,
+        0.06
+      ],
+      [
+        4.0,
+        -1.2,
+        0.06
+      ],
+      [
+        6.0,
+        -1.2,
+        0.06
+      ],
+      [
+        8.0,
+        -1.2,
+        0.06
+      ],
+      [
+        10.0,
+        -1.2,
+        0.06
+      ],
+      [
+        3.0,
+        1.4,
+        0.06
+      ],
+      [
+        7.0,
+        1.4,
+        0.06
+      ],
+      [
+        11.0,
+        1.4,
+        0.06
+      ],
+      [
+        5.0,
+        -1.6,
+        0.25
+      ],
+      [
+        9.0,
+        1.9,
+        0.25
+      ],
+      [
+        2.5,
+        2.2,
+        0.3
+      ]
+    ],
+    "shade": [],
+    "blackouts": [],
+    "camera": {
+      "hfov_deg": 70.0,
+      "width": 640,
+      "height": 480,
+      "height_m": 0.5,
+      "detect_range_m": [
+        0.3,
+        8.0
+      ]
+    },
+    "lidar": {
+      "rays": 720,
+      "range_max_m": 12.0
+    },
+    "robot": {
+      "wheel_radius_m": 0.085,
+      "track_width_m": 0.4
+    },
+    "person_radius_m": 0.2,
+    "person_height_m": 1.7,
+    "duration_s": 30.0
+  },
+  "passed": false,
+  "log_offset_s": 1797072970.5545,
+  "compute_s": 2.52
+}
