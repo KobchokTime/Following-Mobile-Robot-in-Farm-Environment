@@ -119,4 +119,6 @@ npm --prefix twin-studio test
 
 ตรวจ MD5 ของไฟล์ที่บันทึก, ค่าที่คำนวณเทียบกับ `score.json`, การปฏิเสธคำขอที่ผิดหรือมาจากเว็บอื่น, รันซ้ำต้องได้ผลเดิม, ตารางหลายรันวางหุ่นกับคนที่เดียวกับฉาก 3 มิติ (ต่างไม่เกิน 5 มม.), แปลงในทุ่งไม่ซ้อนกันและขนาดเท่ากัน, และรันที่ยังไม่เสร็จไม่ถูกนับเป็นผ่านหรือไม่ผ่าน
 
+GitHub Actions รันชุดเดียวกัน พร้อม type check และ build ทุกครั้งที่ PR แก้ไฟล์ใน `twin-studio/` ดู [`.github/workflows/twin-studio.yml`](../.github/workflows/twin-studio.yml) workflow นี้ไม่ได้เรียกหุ่นหรือ twin บน ROS 2
+
 ใช้ Vite กับ Node server ธรรมดา ไม่ใช้ vinext แบบ `dashboard/` เพราะต้องเรียก Python บนเครื่อง ซึ่ง runtime ของ Cloudflare Worker ทำไม่ได้

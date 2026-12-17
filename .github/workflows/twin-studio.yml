@@ -1,0 +1,51 @@
+# Twin Studio's own checks: type check, build and `npm test` (recorded file MD5s, scores, the
+# local simulator, tune.py, the server's request checks, grid and field layout).
+# Simulation only: nothing here reaches a robot.
+
+name: twin-studio
+
+on:
+  pull_request:
+    paths:
+      - "twin-studio/**"
+      - ".github/workflows/twin-studio.yml"
+  push:
+    branches: [main]
+    paths:
+      - "twin-studio/**"
+      - ".github/workflows/twin-studio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: twin-studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: twin-studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Local runs read the robot nodes from commits on other branches (code_versions.json).
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22" # package.json asks for 22.18 or later
+          cache: npm
+          cache-dependency-path: twin-studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.5.1
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
