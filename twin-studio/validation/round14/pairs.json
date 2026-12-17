@@ -1,0 +1,784 @@
+[
+ {
+  "sc": "blind_corner",
+  "s": 1,
+  "a": 2,
+  "code": "r13",
+  "passed": false,
+  "share": 0.35424354243542433,
+  "gap": 2.905491120232806,
+  "contacts": false,
+  "events": [
+   {
+    "t": 13.2,
+    "text": "[CONFLICT] on reason=edge box_bearing=-13.5deg box_range=5.19m lidar_bearing=44.3deg",
+    "target_bearing": 43.7,
+    "target_range": 1.46,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 1,
+  "a": 2,
+  "code": "r14",
+  "passed": false,
+  "share": 0.35424354243542433,
+  "gap": 2.905277430350194,
+  "contacts": false,
+  "events": [
+   {
+    "t": 13.2,
+    "text": "[CONFLICT] far-box waiting box_bearing=-13.5deg box_range=5.19m predicted_range=1.07m",
+    "target_bearing": 43.7,
+    "target_range": 1.46,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 13.86,
+    "text": "[CONFLICT] last-fix cluster=55.0deg fix=21.6deg age=1.860s source=camera",
+    "target_bearing": 50.8,
+    "target_range": 1.66,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.06,
+    "text": "[LIDAR] out-of-view stop bearing=55.5deg age=2.06s reason=age detail=gap",
+    "target_bearing": 52.5,
+    "target_range": 1.72,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 1,
+  "a": 4,
+  "code": "r13",
+  "passed": false,
+  "share": 0.3247232472324723,
+  "gap": 2.800568794432841,
+  "contacts": false,
+  "events": [
+   {
+    "t": 12.8,
+    "text": "[CONFLICT] on reason=edge box_bearing=-5.7deg box_range=6.47m lidar_bearing=66.6deg",
+    "target_bearing": 67.7,
+    "target_range": 0.98,
+    "cmd": [
+     0.3801150664991672,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 1,
+  "a": 4,
+  "code": "r14",
+  "passed": false,
+  "share": 0.8929889298892989,
+  "gap": 0.5348830461969318,
+  "contacts": false,
+  "events": [
+   {
+    "t": 12.8,
+    "text": "[CONFLICT] far-box waiting box_bearing=-5.7deg box_range=6.47m predicted_range=0.69m",
+    "target_bearing": 67.7,
+    "target_range": 0.98,
+    "cmd": [
+     0.3801150664991672,
+     0.0
+    ]
+   },
+   {
+    "t": 13.92,
+    "text": "[LIDAR] extended follow bearing=56.0deg age=2.02s",
+    "target_bearing": 55.7,
+    "target_range": 1.15,
+    "cmd": [
+     0.642971588247891,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 2,
+  "a": 1,
+  "code": "r13",
+  "passed": false,
+  "share": 0.34317343173431736,
+  "gap": 2.855921706906092,
+  "contacts": false,
+  "events": [
+   {
+    "t": 14.42,
+    "text": "[LIDAR] out-of-view stop bearing=65.0deg age=2.41s reason=age detail=gap",
+    "target_bearing": 59.7,
+    "target_range": 1.74,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 15.2,
+    "text": "[CONFLICT] on reason=edge box_bearing=-11.0deg box_range=4.99m lidar_bearing=59.2deg",
+    "target_bearing": 64.5,
+    "target_range": 2.02,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 2,
+  "a": 1,
+  "code": "r14",
+  "passed": false,
+  "share": 0.34317343173431736,
+  "gap": 2.8579444532066343,
+  "contacts": false,
+  "events": [
+   {
+    "t": 14.42,
+    "text": "[LIDAR] out-of-view stop bearing=65.0deg age=2.41s reason=age detail=gap",
+    "target_bearing": 59.7,
+    "target_range": 1.74,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 15.2,
+    "text": "[CONFLICT] far-box waiting box_bearing=-11.0deg box_range=4.99m predicted_range=0.80m",
+    "target_bearing": 64.5,
+    "target_range": 2.02,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 2,
+  "a": 2,
+  "code": "r13",
+  "passed": false,
+  "share": 0.33579335793357934,
+  "gap": 2.881279048265398,
+  "contacts": false,
+  "events": [
+   {
+    "t": 15.3,
+    "text": "[CONFLICT] on reason=edge box_bearing=-8.1deg box_range=6.91m lidar_bearing=58.2deg",
+    "target_bearing": 66.5,
+    "target_range": 2.06,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 2,
+  "a": 2,
+  "code": "r14",
+  "passed": false,
+  "share": 0.33579335793357934,
+  "gap": 2.8812460201091907,
+  "contacts": false,
+  "events": [
+   {
+    "t": 15.3,
+    "text": "[CONFLICT] far-box waiting box_bearing=-8.1deg box_range=6.91m predicted_range=0.89m",
+    "target_bearing": 66.5,
+    "target_range": 2.06,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 2,
+  "a": 5,
+  "code": "r13",
+  "passed": false,
+  "share": 0.45018450184501846,
+  "gap": 2.8503342672492797,
+  "contacts": false,
+  "events": [
+   {
+    "t": 13.0,
+    "text": "[CONFLICT] on reason=edge box_bearing=-12.1deg box_range=5.89m lidar_bearing=28.6deg",
+    "target_bearing": 17.4,
+    "target_range": 1.27,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 2,
+  "a": 5,
+  "code": "r14",
+  "passed": false,
+  "share": 0.45018450184501846,
+  "gap": 2.8503342672492797,
+  "contacts": false,
+  "events": [
+   {
+    "t": 13.0,
+    "text": "[CONFLICT] far-box waiting box_bearing=-12.1deg box_range=5.89m predicted_range=0.30m",
+    "target_bearing": 17.4,
+    "target_range": 1.27,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 4,
+  "a": 3,
+  "code": "r13",
+  "passed": false,
+  "share": 0.3210332103321033,
+  "gap": 2.7580274284102893,
+  "contacts": false,
+  "events": [
+   {
+    "t": 12.8,
+    "text": "[CONFLICT] on reason=edge box_bearing=-19.3deg box_range=4.44m lidar_bearing=63.0deg",
+    "target_bearing": 67.5,
+    "target_range": 1.0,
+    "cmd": [
+     0.4534884326978494,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 4,
+  "a": 3,
+  "code": "r14",
+  "passed": false,
+  "share": 0.8929889298892989,
+  "gap": 0.5365929307404216,
+  "contacts": false,
+  "events": [
+   {
+    "t": 12.8,
+    "text": "[CONFLICT] far-box waiting box_bearing=-19.3deg box_range=4.44m predicted_range=0.73m",
+    "target_bearing": 67.5,
+    "target_range": 1.0,
+    "cmd": [
+     0.4534884326978494,
+     0.8
+    ]
+   },
+   {
+    "t": 13.87,
+    "text": "[LIDAR] extended follow bearing=55.5deg age=2.06s",
+    "target_bearing": 52.7,
+    "target_range": 1.15,
+    "cmd": [
+     0.6595055916761405,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 4,
+  "a": 4,
+  "code": "r13",
+  "passed": false,
+  "share": 0.3505535055350554,
+  "gap": 2.918613237996279,
+  "contacts": false,
+  "events": [
+   {
+    "t": 12.1,
+    "text": "[CONFLICT] on reason=edge box_bearing=-32.5deg box_range=3.01m lidar_bearing=28.0deg",
+    "target_bearing": 30.0,
+    "target_range": 1.05,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 12.2,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 31.8,
+    "target_range": 1.07,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 15.16,
+    "text": "[LIDAR] out-of-view stop bearing=61.5deg age=2.96s reason=age detail=gap",
+    "target_bearing": 57.9,
+    "target_range": 2.07,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 16.36,
+    "text": "[CONFLICT] on reason=memory-track box_bearing=27.2deg box_range=0.53m lidar_bearing=57.5deg age=0.257s d=1.172m newest=1",
+    "target_bearing": 52.2,
+    "target_range": 2.51,
+    "cmd": [
+     0.0,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "blind_corner",
+  "s": 4,
+  "a": 4,
+  "code": "r14",
+  "passed": false,
+  "share": 0.3505535055350554,
+  "gap": 2.918613237996279,
+  "contacts": false,
+  "events": [
+   {
+    "t": 12.1,
+    "text": "[CONFLICT] far-box waiting box_bearing=-32.5deg box_range=3.01m predicted_range=0.76m",
+    "target_bearing": 30.0,
+    "target_range": 1.05,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 15.16,
+    "text": "[LIDAR] out-of-view stop bearing=61.5deg age=2.96s reason=age detail=gap",
+    "target_bearing": 57.9,
+    "target_range": 2.07,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 16.36,
+    "text": "[CONFLICT] on reason=memory-track box_bearing=27.2deg box_range=0.53m lidar_bearing=57.5deg age=0.257s d=1.172m newest=1",
+    "target_bearing": 52.2,
+    "target_range": 2.51,
+    "cmd": [
+     0.0,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "fast_side_step_left",
+  "s": 1,
+  "a": 2,
+  "code": "r13",
+  "passed": false,
+  "share": 0.5894039735099338,
+  "gap": 4.213386330003018,
+  "contacts": false,
+  "events": [
+   {
+    "t": 6.6,
+    "text": "[CONFLICT] on reason=edge box_bearing=-18.8deg box_range=9.58m lidar_bearing=30.2deg",
+    "target_bearing": 27.5,
+    "target_range": 1.23,
+    "cmd": [
+     0.749558149551851,
+     0.8
+    ]
+   },
+   {
+    "t": 6.8,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 23.0,
+    "target_range": 1.29,
+    "cmd": [
+     0.7422098066704407,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "fast_side_step_left",
+  "s": 1,
+  "a": 2,
+  "code": "r14",
+  "passed": false,
+  "share": 0.5894039735099338,
+  "gap": 4.213386330003018,
+  "contacts": false,
+  "events": [
+   {
+    "t": 6.6,
+    "text": "[CONFLICT] far-box waiting box_bearing=-18.8deg box_range=9.58m predicted_range=1.00m",
+    "target_bearing": 27.5,
+    "target_range": 1.23,
+    "cmd": [
+     0.749558149551851,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "fast_side_step_left",
+  "s": 1,
+  "a": 4,
+  "code": "r13",
+  "passed": false,
+  "share": 0.7549668874172185,
+  "gap": 0.7399271469925792,
+  "contacts": false,
+  "events": [
+   {
+    "t": 8.3,
+    "text": "[CONFLICT] on reason=memory-track box_bearing=-15.3deg box_range=0.82m lidar_bearing=5.9deg age=0.102s d=0.501m newest=1",
+    "target_bearing": -19.4,
+    "target_range": 1.09,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 8.6,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": -21.5,
+    "target_range": 1.21,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.0,
+    "text": "[CONFLICT] on reason=edge box_bearing=-26.6deg box_range=5.33m lidar_bearing=29.1deg",
+    "target_bearing": 28.8,
+    "target_range": 2.44,
+    "cmd": [
+     1.627945437982744,
+     0.8
+    ]
+   },
+   {
+    "t": 14.1,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 27.9,
+    "target_range": 2.39,
+    "cmd": [
+     1.5743038705589822,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "fast_side_step_left",
+  "s": 1,
+  "a": 4,
+  "code": "r14",
+  "passed": false,
+  "share": 0.7549668874172185,
+  "gap": 0.7399271469925792,
+  "contacts": false,
+  "events": [
+   {
+    "t": 8.3,
+    "text": "[CONFLICT] on reason=memory-track box_bearing=-15.3deg box_range=0.82m lidar_bearing=5.9deg age=0.102s d=0.501m newest=1",
+    "target_bearing": -19.4,
+    "target_range": 1.09,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 8.6,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": -21.5,
+    "target_range": 1.21,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.0,
+    "text": "[CONFLICT] far-box waiting box_bearing=-26.6deg box_range=5.33m predicted_range=2.24m",
+    "target_bearing": 28.8,
+    "target_range": 2.44,
+    "cmd": [
+     1.627945437982744,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "side_step",
+  "s": 1,
+  "a": 4,
+  "code": "r13",
+  "passed": true,
+  "share": 0.977859778597786,
+  "gap": 0.5314743397318487,
+  "contacts": false,
+  "events": [
+   {
+    "t": 7.5,
+    "text": "[CONFLICT] on reason=edge box_bearing=-31.4deg box_range=9.24m lidar_bearing=27.3deg",
+    "target_bearing": 16.1,
+    "target_range": 1.01,
+    "cmd": [
+     0.6149858608265836,
+     0.8
+    ]
+   },
+   {
+    "t": 7.6,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 10.4,
+    "target_range": 0.97,
+    "cmd": [
+     0.5700651670653109,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "side_step",
+  "s": 1,
+  "a": 4,
+  "code": "r14",
+  "passed": true,
+  "share": 0.977859778597786,
+  "gap": 0.5314743397318487,
+  "contacts": false,
+  "events": [
+   {
+    "t": 7.5,
+    "text": "[CONFLICT] far-box waiting box_bearing=-31.4deg box_range=9.24m predicted_range=0.82m",
+    "target_bearing": 16.1,
+    "target_range": 1.01,
+    "cmd": [
+     0.6149858608265836,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "side_step",
+  "s": 3,
+  "a": 3,
+  "code": "r13",
+  "passed": false,
+  "share": 0.28044280442804426,
+  "gap": 3.047327790843018,
+  "contacts": false,
+  "events": [
+   {
+    "t": 6.8,
+    "text": "[CONFLICT] on reason=edge box_bearing=-31.4deg box_range=3.60m lidar_bearing=41.6deg",
+    "target_bearing": 44.6,
+    "target_range": 1.0,
+    "cmd": [
+     0.5672267349727577,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "side_step",
+  "s": 3,
+  "a": 3,
+  "code": "r14",
+  "passed": true,
+  "share": 0.974169741697417,
+  "gap": 0.5343416167231181,
+  "contacts": false,
+  "events": [
+   {
+    "t": 6.8,
+    "text": "[CONFLICT] far-box waiting box_bearing=-31.4deg box_range=3.60m predicted_range=0.70m",
+    "target_bearing": 44.6,
+    "target_range": 1.0,
+    "cmd": [
+     0.5672267349727577,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "side_step",
+  "s": 3,
+  "a": 5,
+  "code": "r13",
+  "passed": true,
+  "share": 0.977859778597786,
+  "gap": 0.5090203283902299,
+  "contacts": false,
+  "events": [
+   {
+    "t": 6.7,
+    "text": "[CONFLICT] on reason=edge box_bearing=-34.3deg box_range=3.71m lidar_bearing=29.0deg",
+    "target_bearing": 39.7,
+    "target_range": 0.98,
+    "cmd": [
+     0.5234001484182182,
+     0.8
+    ]
+   },
+   {
+    "t": 7.4,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 28.1,
+    "target_range": 1.08,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "side_step",
+  "s": 3,
+  "a": 5,
+  "code": "r14",
+  "passed": true,
+  "share": 0.977859778597786,
+  "gap": 0.5297922472286587,
+  "contacts": false,
+  "events": [
+   {
+    "t": 6.7,
+    "text": "[CONFLICT] far-box waiting box_bearing=-34.3deg box_range=3.71m predicted_range=0.73m",
+    "target_bearing": 39.7,
+    "target_range": 0.98,
+    "cmd": [
+     0.5234001484182182,
+     0.8
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "shade_crossing",
+  "s": 0,
+  "a": 2,
+  "code": "r13",
+  "passed": true,
+  "share": 1.0,
+  "gap": 0.535424033348882,
+  "contacts": false,
+  "events": [
+   {
+    "t": 13.5,
+    "text": "[CONFLICT] on reason=edge box_bearing=-16.6deg box_range=3.42m lidar_bearing=31.6deg",
+    "target_bearing": 0.7,
+    "target_range": 1.44,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.2,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 0.7,
+    "target_range": 1.65,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "sc": "shade_crossing",
+  "s": 0,
+  "a": 2,
+  "code": "r14",
+  "passed": true,
+  "share": 1.0,
+  "gap": 0.535424033348882,
+  "contacts": false,
+  "events": [
+   {
+    "t": 13.5,
+    "text": "[CONFLICT] on reason=edge box_bearing=-16.6deg box_range=3.42m lidar_bearing=31.6deg",
+    "target_bearing": 0.7,
+    "target_range": 1.44,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.2,
+    "text": "[CONFLICT] off reason=camera-accepted",
+    "target_bearing": 0.7,
+    "target_range": 1.65,
+    "cmd": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ }
+]

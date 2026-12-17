@@ -1,0 +1,23 @@
+[INFO] [1797444227.437508396] [lidar_sectorizer]: LidarSectorizer started ✅ — 9 sectors, FOV=-35.0° to 35.0°, offset=180.0°
+[INFO] [1797444232.225817956] [lidar_sectorizer]: #30: dist[mid]=0.53 m, var[mid]=0.0005, angle[mid]=0.0°
+[INFO] [1797444235.225807047] [lidar_sectorizer]: #60: dist[mid]=0.74 m, var[mid]=0.0008, angle[mid]=0.0°
+[INFO] [1797444238.225394309] [lidar_sectorizer]: #90: dist[mid]=0.75 m, var[mid]=0.0011, angle[mid]=0.0°
+[INFO] [1797444241.225361306] [lidar_sectorizer]: #120: dist[mid]=inf m, var[mid]=0.0000, angle[mid]=0.0°
+[INFO] [1797444244.225999517] [lidar_sectorizer]: #150: dist[mid]=0.77 m, var[mid]=0.0005, angle[mid]=0.0°
+[INFO] [1797444247.225819087] [lidar_sectorizer]: #180: dist[mid]=0.73 m, var[mid]=0.0004, angle[mid]=0.0°
+[INFO] [1797444250.226471365] [lidar_sectorizer]: #210: dist[mid]=0.55 m, var[mid]=0.0011, angle[mid]=0.0°
+[INFO] [1797444253.224950483] [lidar_sectorizer]: #240: dist[mid]=0.55 m, var[mid]=0.0009, angle[mid]=0.0°
+[INFO] [1797444256.225832824] [lidar_sectorizer]: #270: dist[mid]=0.56 m, var[mid]=0.0021, angle[mid]=0.0°
+[INFO] [1797444259.225627682] [lidar_sectorizer]: #300: dist[mid]=0.56 m, var[mid]=0.0014, angle[mid]=0.0°
+Traceback (most recent call last):
+  File "/repo/ros2_yolo_ws/scripts/Lidar/lidar_sectorizer_node.py", line 132, in <module>
+    main()
+  File "/repo/ros2_yolo_ws/scripts/Lidar/lidar_sectorizer_node.py", line 128, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

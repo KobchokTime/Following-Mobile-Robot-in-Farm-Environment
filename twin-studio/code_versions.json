@@ -1,0 +1,41 @@
+{
+  "comment": "Versions of the twin and robot nodes the Experiment panel can run. Files are read with git, never from a working tree. 'repo' is a folder; '.' is this repository. Versions that exist only on one PC go in code_versions.local.json (same format, not in git).",
+  "default": "r12",
+  "versions": [
+    {
+      "id": "r14carc",
+      "label": "Round 14c + avoid_arc (398846e)",
+      "commit": "398846e",
+      "repo": ".",
+      "note": "Merge of T22 round 14c fusion (f8ddbc0) and follow_stop avoid_arc (eac329d), plus a CI workflow that turns avoid_arc on. Off by default in the code. CI 110, 109, 108 of 110 with it on. Not reviewed, not on the robot."
+    },
+    {
+      "id": "arc",
+      "label": "Round 13 + avoid_arc (eac329d)",
+      "commit": "eac329d",
+      "repo": ".",
+      "note": "Set follow_stop avoid_arc to true to pass someone at a corner on a clear arc. Off by default. CI 109, 107, 109 of 110 with it on. Not reviewed, not on the robot."
+    },
+    {
+      "id": "r13",
+      "label": "T22 round 13 (4e17875)",
+      "commit": "4e17875",
+      "repo": ".",
+      "note": "Follows past 2.0 s only while the LiDAR track keeps closing, hard cap 3.5 s."
+    },
+    {
+      "id": "r12",
+      "label": "T22 round 12 (db0cc7b)",
+      "commit": "db0cc7b",
+      "repo": ".",
+      "note": "The code of the two recorded blind_corner runs. Stops LiDAR-only following 2.0 s after the last camera fix."
+    },
+    {
+      "id": "r11b",
+      "label": "T22 round 11b (1cf69aa)",
+      "commit": "1cf69aa",
+      "repo": ".",
+      "note": "Before the out-of-view limits."
+    }
+  ]
+}

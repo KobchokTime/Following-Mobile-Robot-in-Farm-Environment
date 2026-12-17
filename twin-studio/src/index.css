@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* robot-console's colours, on a denser tool layout */
+@theme {
+  --color-bg: #0a1412;
+  --color-panel: #101b19;
+  --color-raised: #182623;
+  --color-line: #27403c;
+  --color-text: #dce9e6;
+  --color-muted: #8fa5a1;
+  --color-accent: #59e6a7;
+  --color-amber: #f2bd59;
+  --color-a: #338ced;
+  --color-b: #e76624;
+  --color-actual: #00a888;
+  --color-good: #0aac23;
+  --color-critical: #eb6263;
+  --font-sans: 'Segoe UI', 'Noto Sans Thai', 'Leelawadee UI', sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, 'Leelawadee UI', monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 13px/1.45 var(--font-sans);
+}
+
+button,
+select,
+[role='treeitem'],
+tbody tr[data-link] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded border border-line bg-raised px-2.5 py-1 text-xs whitespace-nowrap text-text hover:border-muted;
+  }
+  .btn-main {
+    @apply inline-flex items-center justify-center gap-1.5 rounded bg-accent px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-bg hover:brightness-110;
+  }
+  .icon-btn {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded text-text hover:bg-raised;
+  }
+  .field {
+    @apply rounded border border-line bg-bg px-2 py-1 text-[13px] text-text;
+  }
+  .num {
+    @apply font-mono text-xs tabular-nums;
+  }
+  .panel-title {
+    @apply flex h-8 shrink-0 items-center gap-2 border-b border-line px-3 text-xs font-semibold text-text;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .btn-main,
+  .icon-btn {
+    transition: background-color 0.12s, border-color 0.12s;
+  }
+}

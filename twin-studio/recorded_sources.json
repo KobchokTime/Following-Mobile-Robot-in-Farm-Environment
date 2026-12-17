@@ -1,0 +1,21 @@
+{
+  "comment": "Recorded CI twin runs to import with runner/import_recorded.py. Read from git, never from another worktree.",
+  "runs": [
+    {
+      "id": "blind_corner_s1_attempt1",
+      "ref": "19d88b8",
+      "path": "experiments/hardware-runs/20261115-site01/t22_offline_replay/round12/twin_blind_corner_s1_attempt1",
+      "code": "r12",
+      "attempt": 1,
+      "workflow_run": 48965764105
+    },
+    {
+      "id": "blind_corner_s1_attempt2",
+      "ref": "19d88b8",
+      "path": "experiments/hardware-runs/20261115-site01/t22_offline_replay/round12/twin_blind_corner_s1_attempt2",
+      "code": "r12",
+      "attempt": 2,
+      "workflow_run": 48965764105
+    }
+  ]
+}

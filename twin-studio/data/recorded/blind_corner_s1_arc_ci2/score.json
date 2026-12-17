@@ -1,0 +1,33 @@
+{
+  "scenario": "blind_corner",
+  "bridge_mode": "mps",
+  "seed": 1,
+  "ros_params": [
+    "avoid_arc:=true"
+  ],
+  "realism": true,
+  "doc": "turn_90 with someone the camera never detects standing at the inside of the corner, 0.45 m from the target's path. A robot cutting the corner meets them; only the LiDAR sees them (obstacle stop).",
+  "samples": 300,
+  "duration_s": 29.9,
+  "distance_travelled_m": 3.439623800864462,
+  "final_gap_m": 2.8529947022349775,
+  "median_gap_m": 1.70540148011143,
+  "max_gap_m": 2.8529947022349775,
+  "gap_target_m": 0.5,
+  "time_moving_s": 10.5,
+  "max_speed_mps": 0.5014240059959977,
+  "min_speed_mps": 0.0,
+  "max_abs_target_bearing_deg": 80.88343463564274,
+  "final_target_bearing_deg": 80.88343463564274,
+  "target_in_camera_fov_end": false,
+  "min_person_range_m": 0.5620697378590143,
+  "contact": false,
+  "max_abs_rpm": 54.69180217308727,
+  "turned": true,
+  "target_visible_share": 0.30996309963099633,
+  "min_other_range_m": 0.5620697378590143,
+  "published": 107,
+  "published_other": 0,
+  "published_other_share": 0.0,
+  "published_unmatched": 1
+}

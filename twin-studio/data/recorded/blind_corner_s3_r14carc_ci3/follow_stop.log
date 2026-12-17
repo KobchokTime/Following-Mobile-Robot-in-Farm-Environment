@@ -1,0 +1,295 @@
+[INFO] [1797483864.352819700] [follow_stop_node]: FollowStopNode ✅ started | Target=0.50 m (init 0.5-1.0 m)
+[INFO] [1797483866.434890423] [follow_stop_node]: [INIT ✅] Target locked at 0.73 m — starting follow mode
+[INFO] [1797483866.435547237] [follow_stop_node]: [MOVE] dist=0.73m (err=+0.23) sec_prev=4 sec_now=4 P=0.67 edge_cnt=0 ff=0.00 → v=(0.34, 0.00)
+[INFO] [1797483866.535817495] [follow_stop_node]: [MOVE] dist=0.72m (err=+0.22) sec_prev=4 sec_now=4 P=0.73 edge_cnt=0 ff=0.02 → v=(0.35, 0.00) clr=0.95
+[INFO] [1797483866.635380073] [follow_stop_node]: [MOVE] dist=0.73m (err=+0.23) sec_prev=4 sec_now=4 P=0.77 edge_cnt=0 ff=0.04 → v=(0.39, 0.00)
+[INFO] [1797483866.735681849] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.80 edge_cnt=0 ff=0.06 → v=(0.35, 0.00)
+[INFO] [1797483866.835485745] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.82 edge_cnt=0 ff=0.08 → v=(0.32, 0.00)
+[INFO] [1797483866.935525441] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.86 edge_cnt=0 ff=0.10 → v=(0.34, 0.00)
+[INFO] [1797483867.035742399] [follow_stop_node]: [MOVE] dist=0.62m (err=+0.12) sec_prev=4 sec_now=4 P=0.88 edge_cnt=0 ff=0.11 → v=(0.28, 0.00) clr=0.86
+[INFO] [1797483867.135709679] [follow_stop_node]: [MOVE] dist=0.59m (err=+0.09) sec_prev=4 sec_now=4 P=0.89 edge_cnt=0 ff=0.12 → v=(0.12, 0.00)
+[INFO] [1797483867.236252060] [follow_stop_node]: [MOVE] dist=0.56m (err=+0.06) sec_prev=4 sec_now=4 P=0.89 edge_cnt=0 ff=0.12 → v=(0.12, 0.00)
+[INFO] [1797483867.336032201] [follow_stop_node]: [MOVE] dist=0.54m (err=+0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.13 → v=(0.13, 0.00) clr=0.77
+[INFO] [1797483867.436504028] [follow_stop_node]: [MOVE] dist=0.51m (err=+0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.13 → v=(0.00, 0.00)
+[INFO] [1797483867.535961732] [follow_stop_node]: [MOVE] dist=0.51m (err=+0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.13 → v=(0.09, 0.00)
+[INFO] [1797483867.635798307] [follow_stop_node]: [MOVE] dist=0.52m (err=+0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.13 → v=(0.04, 0.00)
+[INFO] [1797483867.735502756] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.09 → v=(0.00, 0.00)
+[INFO] [1797483867.835507851] [follow_stop_node]: [MOVE] dist=0.52m (err=+0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.09 → v=(0.09, 0.00)
+[INFO] [1797483867.935658852] [follow_stop_node]: [MOVE] dist=0.50m (err=+0.00) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.09 → v=(0.00, 0.00)
+[INFO] [1797483868.035469549] [follow_stop_node]: [MOVE] dist=0.50m (err=+0.00) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.10 → v=(0.05, 0.00)
+[INFO] [1797483868.135240056] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.07 → v=(0.00, 0.00)
+[INFO] [1797483868.235498286] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.05 → v=(0.00, 0.00)
+[INFO] [1797483868.335249064] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.03 → v=(0.00, 0.00)
+[INFO] [1797483868.535348176] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.02 → v=(0.00, 0.00)
+[INFO] [1797483868.635878169] [follow_stop_node]: [MOVE] dist=0.51m (err=+0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.02 → v=(0.02, 0.00)
+[INFO] [1797483868.735526104] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.01 → v=(0.00, 0.00)
+[INFO] [1797483868.835569426] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.01 → v=(0.00, 0.00)
+[INFO] [1797483868.935526388] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.01 → v=(0.00, 0.00)
+[INFO] [1797483869.035398326] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483869.236035766] [follow_stop_node]: [MOVE] dist=0.53m (err=+0.03) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.01 → v=(0.01, 0.00)
+[INFO] [1797483869.335825281] [follow_stop_node]: [MOVE] dist=0.56m (err=+0.06) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.02 → v=(0.02, 0.00) clr=0.79
+[INFO] [1797483869.435776957] [follow_stop_node]: [MOVE] dist=0.60m (err=+0.10) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.03 → v=(0.03, 0.00)
+[INFO] [1797483869.535597157] [follow_stop_node]: [MOVE] dist=0.61m (err=+0.11) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.04 → v=(0.21, 0.00)
+[INFO] [1797483869.635885722] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.06 → v=(0.31, 0.00)
+[INFO] [1797483869.735686215] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.07 → v=(0.35, 0.00)
+[INFO] [1797483869.835465164] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.09 → v=(0.38, 0.00) clr=0.96
+[INFO] [1797483869.935406054] [follow_stop_node]: [MOVE] dist=0.72m (err=+0.22) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.12 → v=(0.45, 0.00)
+[INFO] [1797483870.035562843] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.92 edge_cnt=0 ff=0.13 → v=(0.39, 0.00) clr=0.91
+[INFO] [1797483870.135916915] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.15 → v=(0.44, 0.00)
+[INFO] [1797483870.235834451] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.18 → v=(0.44, 0.00)
+[INFO] [1797483870.335915939] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.19 → v=(0.42, 0.00)
+[INFO] [1797483870.435730430] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.22 → v=(0.46, 0.00)
+[INFO] [1797483870.535815484] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.23 → v=(0.39, 0.00)
+[INFO] [1797483870.636013015] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.25 → v=(0.39, 0.00)
+[INFO] [1797483870.735891842] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.27 → v=(0.46, 0.00)
+[INFO] [1797483870.835861455] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.29 → v=(0.43, 0.00)
+[INFO] [1797483870.935973728] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.31 → v=(0.37, 0.00)
+[INFO] [1797483871.135957308] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.35 → v=(0.43, 0.00)
+[INFO] [1797483871.235976735] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.37 → v=(0.36, 0.00) clr=0.91
+[INFO] [1797483871.335867068] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.38 → v=(0.42, 0.00) clr=0.94
+[INFO] [1797483871.435870726] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.40 → v=(0.42, 0.00)
+[INFO] [1797483871.535851218] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.42 → v=(0.39, 0.00)
+[INFO] [1797483871.635435583] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.44 → v=(0.39, 0.00)
+[INFO] [1797483871.735357758] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.46 → v=(0.45, 0.00)
+[INFO] [1797483871.835405430] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.48 → v=(0.39, 0.00)
+[INFO] [1797483871.935460802] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.49 → v=(0.39, 0.00)
+[INFO] [1797483872.035305243] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.51 → v=(0.41, 0.00)
+[INFO] [1797483872.135409278] [follow_stop_node]: [MOVE] dist=0.65m (err=+0.15) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.53 → v=(0.34, 0.00)
+[INFO] [1797483872.235340246] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.55 → v=(0.42, 0.00)
+[INFO] [1797483872.335672399] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.57 → v=(0.41, 0.00)
+[INFO] [1797483872.435352986] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.59 → v=(0.44, 0.00)
+[INFO] [1797483872.535597539] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.61 → v=(0.43, 0.00)
+[INFO] [1797483872.636658693] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.63 → v=(0.42, 0.00)
+[INFO] [1797483872.735351656] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.65 → v=(0.43, 0.00)
+[INFO] [1797483872.835363885] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.66 → v=(0.40, 0.00) clr=1.88
+[INFO] [1797483872.935421883] [follow_stop_node]: [MOVE] dist=0.64m (err=+0.14) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.68 → v=(0.32, 0.00) clr=0.90
+[INFO] [1797483873.035490414] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.69 → v=(0.40, 0.00) clr=1.86
+[INFO] [1797483873.135641719] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.72 → v=(0.45, 0.00) clr=1.81
+[INFO] [1797483873.136613759] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=3 sec_now=3 P=0.91 edge_cnt=0 ff=0.72 → v=(0.43, 0.00) clr=0.83
+[INFO] [1797483873.235378971] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.73 → v=(0.41, 0.00) clr=1.73
+[INFO] [1797483873.236299294] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.73 → v=(0.41, 0.00) clr=0.84
+[INFO] [1797483873.435587120] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.77 → v=(0.36, 0.00) clr=1.64
+[INFO] [1797483873.536472733] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=5 sec_now=5 P=0.91 edge_cnt=0 ff=0.78 → v=(0.39, 0.00) clr=0.89
+[INFO] [1797483873.635991090] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.80 → v=(0.37, 0.00) clr=1.52
+[INFO] [1797483873.735619420] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.82 → v=(0.42, 0.00) clr=1.58
+[INFO] [1797483873.835767852] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.84 → v=(0.42, 0.00) clr=1.50
+[INFO] [1797483873.936280522] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.86 → v=(0.42, 0.00) clr=1.45
+[INFO] [1797483874.136107716] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.89 → v=(0.40, 0.00) clr=1.36
+[INFO] [1797483874.235304257] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.91 → v=(0.39, 0.00) clr=1.41
+[INFO] [1797483874.335492256] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.93 → v=(0.42, 0.00) clr=1.30
+[INFO] [1797483874.435432248] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.95 → v=(0.40, 0.00) clr=1.24
+[INFO] [1797483874.536226757] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.97 → v=(0.39, 0.00) clr=1.19
+[INFO] [1797483874.635831531] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.99 → v=(0.41, 0.00) clr=1.13
+[INFO] [1797483874.736203213] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.40, 0.00) clr=1.11
+[INFO] [1797483874.835803071] [follow_stop_node]: [MOVE] dist=0.65m (err=+0.15) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.34, 0.00) clr=0.87
+[INFO] [1797483874.935514603] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.45, 0.00) clr=1.04
+[INFO] [1797483875.036078099] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.42, 0.00) clr=1.01
+[INFO] [1797483875.136373728] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.42, 0.00) clr=0.95
+[INFO] [1797483875.236308421] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.34, 0.00) clr=0.91
+[INFO] [1797483875.335242854] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.38, 0.00) clr=0.89
+[INFO] [1797483875.435736706] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.43, 0.00) clr=0.83
+[INFO] [1797483875.535407680] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.37, 0.00) clr=0.76
+[INFO] [1797483875.635435832] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.37, 0.00) clr=0.75
+[INFO] [1797483875.735367981] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.46, 0.00) clr=0.70
+[INFO] [1797483875.835903556] [follow_stop_node]: [ARC] on v=0.41 w=-0.20
+[INFO] [1797483875.836412550] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.41, -0.20) clr=2.63
+[INFO] [1797483876.036779636] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.41, -0.25) clr=2.53
+[INFO] [1797483876.237043839] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.43, -0.20) clr=2.51
+[INFO] [1797483876.336314949] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.36, -0.15) clr=2.53
+[INFO] [1797483876.435661912] [follow_stop_node]: [ARC] off
+[INFO] [1797483876.436262822] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.39, 0.00)
+[INFO] [1797483876.536218128] [follow_stop_node]: [ARC] on v=0.40 w=-0.20
+[INFO] [1797483876.536696376] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.40, -0.20) clr=0.95
+[INFO] [1797483876.636484612] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.39, -0.24) clr=2.25
+[INFO] [1797483876.735489499] [follow_stop_node]: [ARC] off
+[INFO] [1797483876.736123318] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.37, 0.00) clr=0.80
+[INFO] [1797483876.836368602] [follow_stop_node]: [ARC] on v=0.19 w=-0.07
+[INFO] [1797483876.836974951] [follow_stop_node]: [MOVE] dist=0.59m (err=+0.09) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.19, -0.07) clr=2.39
+[INFO] [1797483876.936426879] [follow_stop_node]: [ARC] off
+[INFO] [1797483876.937195718] [follow_stop_node]: [MOVE] dist=0.61m (err=+0.11) sec_prev=3 sec_now=3 P=0.90 edge_cnt=0 ff=1.00 → v=(0.29, 0.00) clr=6.94
+[INFO] [1797483877.035825699] [follow_stop_node]: [MOVE] dist=0.57m (err=+0.07) sec_prev=3 sec_now=3 P=0.90 edge_cnt=0 ff=1.00 → v=(0.11, 0.00) clr=6.82
+[INFO] [1797483877.136648870] [follow_stop_node]: [ARC] on v=0.11 w=-0.07
+[INFO] [1797483877.137135441] [follow_stop_node]: [MOVE] dist=0.55m (err=+0.05) sec_prev=2 sec_now=2 P=0.90 edge_cnt=1 ff=1.00 → v=(0.11, -0.07) clr=2.14
+[INFO] [1797483877.336515664] [follow_stop_node]: [MOVE] dist=0.54m (err=+0.04) sec_prev=2 sec_now=2 P=0.90 edge_cnt=2 ff=1.00 → v=(0.15, 0.02)
+[INFO] [1797483877.437095754] [follow_stop_node]: [MOVE] dist=0.56m (err=+0.06) sec_prev=1 sec_now=1 P=0.90 edge_cnt=3 ff=1.00 → v=(0.21, 0.10)
+[INFO] [1797483877.536781380] [follow_stop_node]: [MOVE] dist=0.56m (err=+0.06) sec_prev=1 sec_now=1 P=0.90 edge_cnt=4 ff=1.00 → v=(0.15, 0.10)
+[INFO] [1797483877.636757153] [follow_stop_node]: [MOVE] dist=0.56m (err=+0.06) sec_prev=0 sec_now=0 P=0.90 edge_cnt=5 ff=1.00 → v=(0.23, 0.22)
+[INFO] [1797483877.736842160] [follow_stop_node]: [MOVE] dist=0.57m (err=+0.07) sec_prev=0 sec_now=0 P=0.90 edge_cnt=6 ff=1.00 → v=(0.21, 0.22)
+[INFO] [1797483878.081937675] [follow_stop_node]: [STALE] no target message for 0.30 s → stop
+[INFO] [1797483878.129403571] [follow_stop_node]: [ARC] off
+[INFO] [1797483878.130298547] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=0 sec_now=0 P=0.90 edge_cnt=7 ff=0.00 → v=(0.00, 0.00) clr=0.72
+[INFO] [1797483878.229508667] [follow_stop_node]: [OBST] on clearance=0.27 m
+[INFO] [1797483878.229951132] [follow_stop_node]: [OBST] off clearance=inf m
+[INFO] [1797483878.230441990] [follow_stop_node]: [MOVE] dist=0.59m (err=+0.09) sec_prev=0 sec_now=0 P=0.90 edge_cnt=8 ff=0.01 → v=(0.01, 0.00)
+[INFO] [1797483878.430589120] [follow_stop_node]: [ARC] on v=0.26 w=+0.17
+[INFO] [1797483878.431080367] [follow_stop_node]: [MOVE] dist=0.65m (err=+0.15) sec_prev=0 sec_now=0 P=0.90 edge_cnt=9 ff=0.04 → v=(0.26, 0.17)
+[INFO] [1797483878.530954973] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=0 sec_now=0 P=0.90 edge_cnt=10 ff=0.06 → v=(0.36, 0.22)
+[INFO] [1797483878.630981181] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=0 sec_now=0 P=0.90 edge_cnt=11 ff=0.08 → v=(0.37, 0.20)
+[INFO] [1797483878.732043356] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=0 sec_now=0 P=0.90 edge_cnt=12 ff=0.10 → v=(0.38, 0.22)
+[INFO] [1797483878.832030909] [follow_stop_node]: [MOVE] dist=0.77m (err=+0.27) sec_prev=0 sec_now=0 P=0.90 edge_cnt=13 ff=0.12 → v=(0.53, 0.35)
+[INFO] [1797483878.930854156] [follow_stop_node]: [MOVE] dist=0.79m (err=+0.29) sec_prev=0 sec_now=0 P=0.90 edge_cnt=14 ff=0.15 → v=(0.55, 0.65)
+[INFO] [1797483879.030804974] [follow_stop_node]: [MOVE] dist=0.76m (err=+0.26) sec_prev=0 sec_now=0 P=0.90 edge_cnt=15 ff=0.18 → v=(0.50, 0.50)
+[INFO] [1797483879.129649462] [follow_stop_node]: [ARC] off
+[INFO] [1797483879.130397660] [follow_stop_node]: [MOVE] dist=0.80m (err=+0.30) sec_prev=0 sec_now=0 P=0.90 edge_cnt=16 ff=0.21 → v=(0.56, 0.80) clr=1.12
+[INFO] [1797483879.229983697] [follow_stop_node]: [MOVE] dist=0.80m (err=+0.30) sec_prev=0 sec_now=0 P=0.90 edge_cnt=17 ff=0.24 → v=(0.54, 0.80) clr=1.08
+[INFO] [1797483879.330005942] [follow_stop_node]: [MOVE] dist=0.80m (err=+0.30) sec_prev=0 sec_now=0 P=0.90 edge_cnt=18 ff=0.27 → v=(0.55, 0.80) clr=1.10
+[INFO] [1797483879.430380225] [follow_stop_node]: [MOVE] dist=0.80m (err=+0.30) sec_prev=0 sec_now=0 P=0.90 edge_cnt=19 ff=0.30 → v=(0.55, 0.80) clr=1.06
+[INFO] [1797483879.530445625] [follow_stop_node]: [MOVE] dist=0.84m (err=+0.34) sec_prev=0 sec_now=0 P=0.90 edge_cnt=20 ff=0.33 → v=(0.61, 0.80) clr=1.13
+[INFO] [1797483879.629968060] [follow_stop_node]: [MOVE] dist=0.80m (err=+0.30) sec_prev=0 sec_now=0 P=0.90 edge_cnt=21 ff=0.36 → v=(0.54, 0.80) clr=1.12
+[INFO] [1797483879.730001713] [follow_stop_node]: [MOVE] dist=0.84m (err=+0.34) sec_prev=0 sec_now=0 P=0.90 edge_cnt=22 ff=0.40 → v=(0.61, 0.80) clr=1.16
+[INFO] [1797483879.831435229] [follow_stop_node]: [MOVE] dist=0.85m (err=+0.35) sec_prev=0 sec_now=0 P=0.90 edge_cnt=23 ff=0.43 → v=(0.60, 0.80) clr=1.19
+[INFO] [1797483879.930271417] [follow_stop_node]: [MOVE] dist=0.83m (err=+0.33) sec_prev=0 sec_now=0 P=0.90 edge_cnt=24 ff=0.47 → v=(0.58, 0.80) clr=1.18
+[INFO] [1797483880.029935302] [follow_stop_node]: [MOVE] dist=0.86m (err=+0.36) sec_prev=0 sec_now=0 P=0.90 edge_cnt=25 ff=0.50 → v=(0.62, 0.80) clr=1.20
+[INFO] [1797483880.130203451] [follow_stop_node]: [MOVE] dist=0.85m (err=+0.35) sec_prev=0 sec_now=0 P=0.90 edge_cnt=26 ff=0.54 → v=(0.59, 0.80) clr=1.21
+[INFO] [1797483880.230399705] [follow_stop_node]: [MOVE] dist=0.85m (err=+0.35) sec_prev=0 sec_now=0 P=0.90 edge_cnt=27 ff=0.57 → v=(0.61, 0.80) clr=1.23
+[INFO] [1797483880.330392337] [follow_stop_node]: [MOVE] dist=0.83m (err=+0.33) sec_prev=0 sec_now=0 P=0.90 edge_cnt=28 ff=0.60 → v=(0.57, 0.80) clr=1.21
+[INFO] [1797483880.430017524] [follow_stop_node]: [MOVE] dist=0.85m (err=+0.35) sec_prev=0 sec_now=0 P=0.90 edge_cnt=29 ff=0.64 → v=(0.61, 0.80) clr=2.01
+[INFO] [1797483880.529992519] [follow_stop_node]: [MOVE] dist=0.82m (err=+0.32) sec_prev=0 sec_now=0 P=0.90 edge_cnt=30 ff=0.67 → v=(0.56, 0.80) clr=1.82
+[INFO] [1797483880.630217856] [follow_stop_node]: [MOVE] dist=0.82m (err=+0.32) sec_prev=0 sec_now=0 P=0.90 edge_cnt=31 ff=0.70 → v=(0.58, 0.80) clr=1.81
+[INFO] [1797483880.636432022] [follow_stop_node]: [MOVE] dist=0.83m (err=+0.33) sec_prev=0 sec_now=0 P=0.90 edge_cnt=32 ff=0.70 → v=(0.58, 0.80) clr=1.77
+[INFO] [1797483880.736629648] [follow_stop_node]: [MOVE] dist=0.83m (err=+0.33) sec_prev=0 sec_now=0 P=0.90 edge_cnt=33 ff=0.74 → v=(0.59, 0.80) clr=1.70
+[INFO] [1797483880.836363926] [follow_stop_node]: [MOVE] dist=0.80m (err=+0.30) sec_prev=1 sec_now=1 P=0.90 edge_cnt=34 ff=0.77 → v=(0.54, 0.80) clr=1.53
+[INFO] [1797483880.936232424] [follow_stop_node]: [MOVE] dist=0.79m (err=+0.29) sec_prev=1 sec_now=1 P=0.90 edge_cnt=35 ff=0.80 → v=(0.53, 0.80) clr=1.47
+[INFO] [1797483881.036205307] [follow_stop_node]: [MOVE] dist=0.77m (err=+0.27) sec_prev=2 sec_now=2 P=0.90 edge_cnt=36 ff=0.82 → v=(0.52, 0.60) clr=1.66
+[INFO] [1797483881.136585823] [follow_stop_node]: [MOVE] dist=0.76m (err=+0.26) sec_prev=2 sec_now=2 P=0.90 edge_cnt=37 ff=0.85 → v=(0.50, 0.60) clr=1.58
+[INFO] [1797483881.335763580] [follow_stop_node]: [MOVE] dist=0.74m (err=+0.24) sec_prev=3 sec_now=3 P=0.90 edge_cnt=0 ff=0.90 → v=(0.48, 0.00) clr=0.88
+[INFO] [1797483881.436097178] [follow_stop_node]: [MOVE] dist=0.76m (err=+0.26) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.92 → v=(0.51, 0.00) clr=0.86
+[INFO] [1797483881.536234983] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.94 → v=(0.30, 0.00)
+[INFO] [1797483881.636164302] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=0.96 → v=(0.42, 0.00)
+[INFO] [1797483881.736256470] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=0.98 → v=(0.41, 0.00)
+[INFO] [1797483881.836505472] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.42, 0.00)
+[INFO] [1797483882.036288876] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.39, 0.00)
+[INFO] [1797483882.136159657] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.38, 0.00) clr=0.96
+[INFO] [1797483882.235911984] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.45, 0.00)
+[INFO] [1797483882.336006986] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.40, 0.00)
+[INFO] [1797483882.435980830] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.42, 0.00)
+[INFO] [1797483882.536052169] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.36, 0.00)
+[INFO] [1797483882.735823255] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=6 sec_now=6 P=0.90 edge_cnt=1 ff=1.00 → v=(0.44, -0.60)
+[INFO] [1797483882.835821885] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=6 sec_now=6 P=0.90 edge_cnt=2 ff=1.00 → v=(0.40, -0.60)
+[INFO] [1797483882.935785744] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=6 sec_now=6 P=0.90 edge_cnt=3 ff=1.00 → v=(0.44, -0.60)
+[INFO] [1797483883.035816512] [follow_stop_node]: [MOVE] dist=0.71m (err=+0.21) sec_prev=6 sec_now=6 P=0.90 edge_cnt=4 ff=1.00 → v=(0.44, -0.60)
+[INFO] [1797483883.236075091] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.38, 0.00)
+[INFO] [1797483883.335973253] [follow_stop_node]: [MOVE] dist=0.70m (err=+0.20) sec_prev=5 sec_now=5 P=0.90 edge_cnt=0 ff=1.00 → v=(0.45, 0.00)
+[INFO] [1797483883.436483592] [follow_stop_node]: [MOVE] dist=0.66m (err=+0.16) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.34, 0.00)
+[INFO] [1797483883.535754894] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.45, 0.00)
+[INFO] [1797483883.635737531] [follow_stop_node]: [MOVE] dist=0.67m (err=+0.17) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.35, 0.00)
+[INFO] [1797483883.736198457] [follow_stop_node]: [MOVE] dist=0.68m (err=+0.18) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.41, 0.00)
+[INFO] [1797483883.835403021] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.42, 0.00)
+[INFO] [1797483883.935668297] [follow_stop_node]: [MOVE] dist=0.69m (err=+0.19) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.40, 0.00)
+[INFO] [1797483884.235822523] [follow_stop_node]: [MOVE] dist=0.64m (err=+0.14) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.31, 0.00)
+[INFO] [1797483884.336016702] [follow_stop_node]: [MOVE] dist=0.62m (err=+0.12) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.30, 0.00)
+[INFO] [1797483884.435987692] [follow_stop_node]: [MOVE] dist=0.55m (err=+0.05) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.00, 0.00)
+[INFO] [1797483884.536203655] [follow_stop_node]: [MOVE] dist=0.57m (err=+0.07) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=1.00 → v=(0.23, 0.00)
+[INFO] [1797483884.735639093] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.51 → v=(0.00, 0.00)
+[INFO] [1797483884.836441034] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.37 → v=(0.00, 0.00)
+[INFO] [1797483884.935606791] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.26 → v=(0.00, 0.00)
+[INFO] [1797483885.135569080] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.14 → v=(0.00, 0.00)
+[INFO] [1797483885.235811382] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.10 → v=(0.00, 0.00)
+[INFO] [1797483885.335682103] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.07 → v=(0.00, 0.00)
+[INFO] [1797483885.436198660] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.05 → v=(0.00, 0.00)
+[INFO] [1797483885.536584375] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.04 → v=(0.00, 0.00)
+[INFO] [1797483885.635787808] [follow_stop_node]: [MOVE] dist=0.44m (err=-0.06) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.03 → v=(0.00, 0.00)
+[INFO] [1797483885.735572591] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.02 → v=(0.00, 0.00)
+[INFO] [1797483885.835760492] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.01 → v=(0.00, 0.00)
+[INFO] [1797483885.935849105] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.01 → v=(0.00, 0.00)
+[INFO] [1797483886.035826936] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.01 → v=(0.00, 0.00)
+[INFO] [1797483886.135717857] [follow_stop_node]: [MOVE] dist=0.43m (err=-0.07) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.235785179] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.335696069] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.436187540] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.535831055] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.635835654] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.736074620] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.835846825] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483886.935957491] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.035557802] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.135908184] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.235696523] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.335669025] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.435685591] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.536998861] [follow_stop_node]: [MOVE] dist=0.50m (err=-0.00) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.635941310] [follow_stop_node]: [MOVE] dist=0.44m (err=-0.06) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.735703984] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.836055140] [follow_stop_node]: [MOVE] dist=0.43m (err=-0.07) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483887.936213199] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.035570523] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.236047822] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.335915721] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.435590896] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.635799105] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.735964856] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.835437369] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483888.935813242] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.90 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.135828797] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.335940283] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.435585163] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.536294890] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.636216088] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.736408418] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.836244631] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483889.936621014] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.035456946] [follow_stop_node]: [MOVE] dist=0.51m (err=+0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.235711043] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.335658160] [follow_stop_node]: [MOVE] dist=0.42m (err=-0.08) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.535693293] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.635724956] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.735648448] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483890.935734036] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.036525004] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.135875346] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.136843500] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=5 sec_now=5 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.236040937] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.335764043] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.535767599] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.635838489] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.735908028] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.835927212] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483891.935871935] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.035607239] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.135945505] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.235855108] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.335442852] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.435712388] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.536076382] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.635548806] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.735748777] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483892.935675570] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.035568877] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.235797798] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.335945312] [follow_stop_node]: [MOVE] dist=0.43m (err=-0.07) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.435586125] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.535437711] [follow_stop_node]: [MOVE] dist=0.50m (err=-0.00) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.635813533] [follow_stop_node]: [MOVE] dist=0.44m (err=-0.06) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.736283415] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483893.835737612] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.136066746] [follow_stop_node]: [MOVE] dist=0.43m (err=-0.07) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.235776712] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.335479087] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.435900496] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.535286072] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.635306858] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.735831821] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.836040616] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483894.935844021] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.036494579] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.135598317] [follow_stop_node]: [MOVE] dist=0.45m (err=-0.05) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.235952868] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.336279498] [follow_stop_node]: [MOVE] dist=0.43m (err=-0.07) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.436508864] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.536278142] [follow_stop_node]: [MOVE] dist=0.49m (err=-0.01) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.635647297] [follow_stop_node]: [MOVE] dist=0.46m (err=-0.04) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.736263931] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.835996114] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483895.935638483] [follow_stop_node]: [MOVE] dist=0.48m (err=-0.02) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483896.035773004] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+[INFO] [1797483896.135710171] [follow_stop_node]: [MOVE] dist=0.47m (err=-0.03) sec_prev=4 sec_now=4 P=0.91 edge_cnt=0 ff=0.00 → v=(0.00, 0.00)
+Traceback (most recent call last):
+  File "/repo/ros2_yolo_ws/scripts/MAIN/Control/follow_stop_node.py", line 948, in <module>
+    main()
+  File "/repo/ros2_yolo_ws/scripts/MAIN/Control/follow_stop_node.py", line 943, in main
+    node.publish_stop()
+  File "/repo/ros2_yolo_ws/scripts/MAIN/Control/follow_stop_node.py", line 930, in publish_stop
+    self.pub.publish(twist)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389

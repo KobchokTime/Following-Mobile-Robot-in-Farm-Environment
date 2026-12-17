@@ -1,0 +1,4 @@
+{
+ "r13": {"code": "r13"},
+ "arc": {"code": "arc", "params": {"follow_stop": {"avoid_arc": true}}}
+}

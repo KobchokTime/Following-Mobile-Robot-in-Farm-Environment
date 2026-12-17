@@ -1,0 +1,2 @@
+# recorded evidence keeps its exact bytes (MD5SUMS.txt)
+data/recorded/** -text

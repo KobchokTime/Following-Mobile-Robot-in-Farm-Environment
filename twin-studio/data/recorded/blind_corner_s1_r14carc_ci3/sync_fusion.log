@@ -1,0 +1,29 @@
+[INFO] [1797483859.295726575] [sync_fusion_node]: [GATE] ambiguity_radius_m=1 ambiguity_window_s=1 bearing_sigma_deg=5 crowd_from_scan=1 crowd_radius_m=0.5 hist_weight=0.25 lateral_sigma_m=0.15 lidar_assist=1 lidar_assist_dist_m=0.35 lidar_assist_speed_mps=1.5 lidar_conflict_behind_m=1.5 lidar_conflict_confirm_s=0.5 lidar_conflict_sep_deg=20 lidar_last_fix_guard=1 occluded_gap_m=0.4 range_sigma_m=0.15 reacquire_after_s=1 reacquire_bearing_deg=35 reacquire_colour_max=1 reacquire_dist_m=0.8 reacquire_dist_max_m=3 reacquire_speed_mps=1.5
+[INFO] [1797483859.301636839] [sync_fusion_node]: SyncFusion started ✅ | yolo=/target_centroid_sector lidar=/lidar_sector_dists max_dt=0.100s buffer=2.0s
+[INFO] [1797483861.434735804] [sync_fusion_node]: [CROWD] on t=1797483861.43 reason=gate
+[INFO] [1797483862.335578574] [sync_fusion_node]: [CROWD] off t=1797483862.33
+[INFO] [1797483862.336465927] [sync_fusion_node]: [SYNC] cx=324.0, cy=9.0, dist=0.53m, sector=4, dt=99.6ms
+[INFO] [1797483863.335769334] [sync_fusion_node]: [SYNC] cx=321.0, cy=-3.0, dist=0.50m, sector=4, dt=99.2ms
+[INFO] [1797483864.435550910] [sync_fusion_node]: [SYNC] cx=321.0, cy=19.0, dist=0.63m, sector=4, dt=98.8ms
+[INFO] [1797483865.535448356] [sync_fusion_node]: [SYNC] cx=320.0, cy=48.0, dist=0.68m, sector=4, dt=99.1ms
+[INFO] [1797483866.635632812] [sync_fusion_node]: [SYNC] cx=327.0, cy=44.0, dist=0.69m, sector=4, dt=99.2ms
+[INFO] [1797483867.735500507] [sync_fusion_node]: [SYNC] cx=319.0, cy=47.0, dist=0.67m, sector=4, dt=99.0ms
+[INFO] [1797483868.835382041] [sync_fusion_node]: [SYNC] cx=328.0, cy=47.0, dist=0.71m, sector=4, dt=98.7ms
+[INFO] [1797483869.835039486] [sync_fusion_node]: [CROWD] on t=1797483869.83 reason=scan
+[INFO] [1797483869.935578516] [sync_fusion_node]: [SYNC] cx=333.0, cy=47.0, dist=0.70m, sector=4, dt=98.5ms
+[INFO] [1797483870.935829589] [sync_fusion_node]: [SYNC] cx=330.0, cy=45.0, dist=0.66m, sector=4, dt=99.1ms
+[INFO] [1797483872.035490058] [sync_fusion_node]: [SYNC] cx=222.0, cy=14.0, dist=0.54m, sector=3, dt=98.7ms
+[INFO] [1797483873.335126310] [sync_fusion_node]: [CONFLICT] on reason=edge box_bearing=-34.7deg box_range=1.95m lidar_bearing=46.5deg
+[INFO] [1797483876.834740372] [sync_fusion_node]: [CROWD] off t=1797483876.83
+Traceback (most recent call last):
+  File "/repo/ros2_yolo_ws/scripts/Image/sync_fusion_node.py", line 1160, in <module>
+    main()
+  File "/repo/ros2_yolo_ws/scripts/Image/sync_fusion_node.py", line 1156, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

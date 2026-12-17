@@ -1,0 +1,119 @@
+[INFO] [1797444230.756924236] [fusion_prob_node]: FusionProbNode v3.0 started 🧠 | weights C=0.7, L=0.3, α=0.7
+[INFO] [1797444232.540151903] [fusion_prob_node]: dt=0.33s | Sec=4 D=0.76m | P_C=1.00 P_L(avg)=0.62 P_prev=0.66 → P_fused=0.66
+[INFO] [1797444232.741063861] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.74m | P_C=1.00 P_L(avg)=0.62 P_prev=0.78 → P_fused=0.78
+[INFO] [1797444232.840701138] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.63 P_prev=0.85 → P_fused=0.85
+[INFO] [1797444232.940877747] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.64 P_prev=0.87 → P_fused=0.87
+[INFO] [1797444233.041184529] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.64m | P_C=1.00 P_L(avg)=0.65 P_prev=0.89 → P_fused=0.89
+[INFO] [1797444233.140745803] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.56m | P_C=1.00 P_L(avg)=0.66 P_prev=0.89 → P_fused=0.89
+[INFO] [1797444233.240745319] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.57m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444233.340343878] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.57m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444233.540611223] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.51m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444233.841838848] [fusion_prob_node]: dt=0.30s | Sec=4 D=0.54m | P_C=1.00 P_L(avg)=0.69 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444234.040955016] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.49m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.240992345] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.49m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.341660652] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.48m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.541131853] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.48m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.640828099] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.49m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.740936314] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.50m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.840957969] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.51m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444234.941456354] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.46m | P_C=1.00 P_L(avg)=0.72 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444235.041020189] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.46m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.241517956] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.51m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.340645968] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.54m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.440587710] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.54m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.540818907] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.61m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.641124685] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.61m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.740932012] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.72 P_prev=0.92 → P_fused=0.92
+[INFO] [1797444235.841108989] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444235.941588425] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444236.040938772] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.70m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444236.140571690] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444236.540784931] [fusion_prob_node]: dt=0.40s | Sec=4 D=0.70m | P_C=1.00 P_L(avg)=0.71 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444236.641347211] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.72m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444236.741343138] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.70m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444236.940481824] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.72m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.041163151] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.73m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.141015575] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.73m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.240468234] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.73m | P_C=1.00 P_L(avg)=0.70 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.340741625] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.440869448] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.72m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.540717265] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.641175029] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.72m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.740800126] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.67m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.840854625] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444237.940966560] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444238.040536364] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444238.140525691] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.67m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444238.240577858] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444238.340903806] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.69 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444238.841192683] [fusion_prob_node]: dt=0.50s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.68 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444238.940873486] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.68 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444239.040889103] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.68 P_prev=0.91 → P_fused=0.91
+[INFO] [1797444239.140823709] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.72m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444239.340905206] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444239.441230257] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.72m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444239.540592278] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.74m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444239.741002550] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444239.840927482] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.67m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444239.940747118] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.041222932] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.141324279] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.241312555] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.340874741] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.71m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.440857012] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.540473372] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.641277720] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.741056464] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444240.840717476] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.041322151] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.140878551] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.67m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.340875159] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.70m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.440510699] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.540801213] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.640987520] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.70m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.740635944] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444241.840903253] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.040984370] [fusion_prob_node]: dt=0.20s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.140806694] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.67m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.241022797] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.68m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.340752849] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.70m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.440842375] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.69m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.540774044] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.66m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.840951833] [fusion_prob_node]: dt=0.30s | Sec=4 D=0.61m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444242.940713762] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.62m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.041018533] [fusion_prob_node]: dt=0.10s | Sec=4 D=0.62m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.140800873] [fusion_prob_node]: dt=0.10s | Sec=3 D=0.59m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.240838547] [fusion_prob_node]: dt=0.10s | Sec=3 D=0.57m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.341074033] [fusion_prob_node]: dt=0.10s | Sec=3 D=0.57m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.440634399] [fusion_prob_node]: dt=0.10s | Sec=2 D=0.55m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.540695888] [fusion_prob_node]: dt=0.10s | Sec=2 D=0.55m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.640865541] [fusion_prob_node]: dt=0.10s | Sec=2 D=0.55m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.740765498] [fusion_prob_node]: dt=0.10s | Sec=1 D=0.55m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.840931861] [fusion_prob_node]: dt=0.10s | Sec=1 D=0.59m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444243.941065814] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.53m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.040818239] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.55m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.369065621] [fusion_prob_node]: dt=0.33s | Sec=0 D=0.62m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.469037355] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.62m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.569155752] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.64m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.669500286] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.66m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.769044758] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.67m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.869067250] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.67m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444244.968967507] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.72m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444245.069371812] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.71m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444245.169119881] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.75m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444245.269280089] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.76m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444245.369348438] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.78m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444245.469323869] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.80m | P_C=1.00 P_L(avg)=0.68 P_prev=0.90 → P_fused=0.90
+[INFO] [1797444245.569218579] [fusion_prob_node]: dt=0.10s | Sec=0 D=0.82m | P_C=1.00 P_L(avg)=0.67 P_prev=0.90 → P_fused=0.90
+Traceback (most recent call last):
+  File "/repo/ros2_yolo_ws/scripts/Image/fusion_prob_node.py", line 154, in <module>
+    main()
+  File "/repo/ros2_yolo_ws/scripts/Image/fusion_prob_node.py", line 150, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
