@@ -10,7 +10,9 @@ without it only the baseline (--code, no overrides) runs. Runs are written to a 
 scenario, seed and attempt give every setting the same people, noise and message timing.
 "lost": the target ended more than 2 m away. "wrong-person": somebody else was published as the target for 1 s
 or longer without a break. The simulator matches a published target to a person by image column only, so this misses
-a LiDAR track on something else in the same direction. "turned-away": the robot was told to turn away from the target.
+a LiDAR track on something else outside the image or in the same direction. "wrong-range" finds those: for 0.5 s or
+longer the robot followed something more than 0.3 m nearer or farther than the target. "turned-away": the robot was told
+to turn away from the target.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,6 +34,10 @@ import code_store
 HERE = Path(__file__).resolve().parent
 KEEP = ("final_gap_m", "min_person_range_m", "min_other_range_m", "target_visible_share", "target_in_camera_fov_end", "contact",
         "max_abs_target_bearing_deg", "published", "published_other")
+
+
+MOVE = re.compile(r"\[(\d+\.\d+)\] \[follow_stop_node\]: \[MOVE\] dist=(-?[\d.]+)m")
+BODY_M = 0.25  # the controller's distance is to the near side of the target, range_m is to their centre
 
 
 def numbers(text: str) -> list[int]:
@@ -54,6 +61,28 @@ def wrong_person_s(state: Path) -> float:
         else:
             since = r["t"] if since is None else since
             worst = max(worst, r["t"] - since)
+    return round(worst, 2)
+
+
+def wrong_range_s(run: Path) -> float:
+    """Longest time in a row that the distance being followed was more than 0.3 m off the target's true one.
+
+    In a normal run the two agree within 0.1 m (99% of the commands), also while the LiDAR follows alone.
+    """
+    offset = json.loads((run / "run.json").read_text(encoding="utf-8"))["log_offset_s"]
+    states = [json.loads(line) for line in (run / "state.jsonl").read_text(encoding="utf-8").splitlines()]
+    worst, since, last = 0.0, None, None
+    for m in MOVE.finditer((run / "follow_stop.log").read_text(encoding="utf-8")):
+        t = float(m[1]) - offset
+        people = states[min(len(states) - 1, max(0, round(t * 10) - 1))]["people"].values()  # 10 states a second
+        target = next(p["range_m"] for p in people if p["is_target"])
+        if abs(target - BODY_M - float(m[2])) <= 0.3:
+            since = None
+            continue
+        if since is None or t - last > 0.5:
+            since = t
+        last = t
+        worst = max(worst, t - since)
     return round(worst, 2)
 
 
@@ -89,7 +118,8 @@ def one(job, root: Path) -> dict:
         raise RuntimeError(f"{name} {scenario} s{seed} a{attempt}: {done.stderr[-800:]}")
     r = json.loads(done.stdout.splitlines()[-1])["result"]
     return {"setting": name, "scenario": scenario, "seed": seed, "attempt": attempt, "passed": r["passed"],
-            "wrong_person_s": wrong_person_s(out / "state.jsonl"), "turned_away_s": turned_away_s(out / "state.jsonl"),
+            "wrong_person_s": wrong_person_s(out / "state.jsonl"), "wrong_range_s": wrong_range_s(out),
+            "turned_away_s": turned_away_s(out / "state.jsonl"),
             **{k: r[k] for k in KEEP if k in r}}
 
 
@@ -103,7 +133,7 @@ def summary(rows: list[dict], names: list[str]) -> list[str]:
     by = {n: {(r["scenario"], r["seed"], r["attempt"]): r for r in rows if r["setting"] == n} for n in names}
     base = by[names[0]]
     width = max(map(len, names))
-    out = [f"{'setting':{width}}  passed      95% CI       lost  contacts  wrong-person  turned-away  gained/broken"]
+    out = [f"{'setting':{width}}  passed      95% CI       lost  contacts  wrong-person  wrong-range  turned-away  gained/broken"]
     for n in names:
         rs = by[n]
         k = sum(r["passed"] for r in rs.values())
@@ -112,6 +142,7 @@ def summary(rows: list[dict], names: list[str]) -> list[str]:
         broken = sum(not r["passed"] and base[key]["passed"] for key, r in rs.items())
         out.append(f"{n:{width}}  {k:4d}/{len(rs):<4d}  {lo:4.0%}-{hi:4.0%}  {sum(r['final_gap_m'] > 2 for r in rs.values()):5d}"
                    f"  {sum(r['contact'] for r in rs.values()):8d}  {sum(r['wrong_person_s'] >= 1.0 for r in rs.values()):12d}"
+                   f"  {sum(r['wrong_range_s'] >= 0.5 for r in rs.values()):11d}"
                    f"  {sum(r['turned_away_s'] > 0 for r in rs.values()):11d}  +{gained}/-{broken}")
     return out
 

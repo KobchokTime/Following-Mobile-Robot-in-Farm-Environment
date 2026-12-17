@@ -41,5 +41,16 @@ test('tune.py compares settings run by run and writes one row per run', async ()
   const gap = (setting, seed) => rows.find((r) => r.setting === setting && r.seed === seed).final_gap_m;
   assert.equal(gap('base', 2), gap('same', 2));
   assert.ok(gap('far', 2) > gap('base', 2) + 0.3);
-  assert.ok(rows.every((r) => r.wrong_person_s === 0 && r.turned_away_s === 0));
+  assert.ok(rows.every((r) => r.wrong_person_s === 0 && r.wrong_range_s === 0 && r.turned_away_s === 0));
+});
+
+test('tune.py notices when the robot follows something at another distance than the target', async () => {
+  const tune = fileURLToPath(new URL('../runner/tune.py', import.meta.url));
+  const out = join(tmp, 'bush.json');
+  // known case: the LiDAR track jumps to a bush 1 m behind the target, outside the image, and the image check misses it
+  await promisify(execFile)(process.env.TWIN_STUDIO_PYTHON ?? 'python', [tune, '--code', 'r13', '--scenarios', 'side_step',
+    '--seeds', '160', '--attempts', '2', '--out', out], { env: { ...process.env, PYTHONUTF8: '1' } });
+  const [row] = JSON.parse(readFileSync(out, 'utf8')).rows;
+  assert.equal(row.wrong_person_s, 0);
+  assert.ok(row.wrong_range_s >= 0.5, `wrong_range_s ${row.wrong_range_s}`);
 });
