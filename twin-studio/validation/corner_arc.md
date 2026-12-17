@@ -28,9 +28,12 @@ No other scenario lost a run in these sets, but `side_step` did on more seeds (b
 | --- | --- | --- | --- | --- | --- |
 | Round 13 | 108 | 107 | 107 | 322/330 | 8/15 |
 | Round 13 + `avoid_arc` | 109 | 107 | 109 | 325/330 | 4/15 |
+| Round 14c (T22 session's runs) | 106 | 107 | 108 | 321/330 | not read |
+| Round 14c + `avoid_arc` | 110 | 109 | 108 | 327/330 | 3/15 |
 
-0 contacts. **Both versions meet the bar in every attempt, and the difference is not statistically clear**: Fisher's exact test
-gives p = 0.26 for `blind_corner` and 0.58 for all runs. The local runner showed a larger gain in `blind_corner` on the same
+0 contacts. **Every version meets the bar in every attempt, and no difference is statistically clear**: Fisher's exact test
+gives p = 0.26 for `blind_corner` and 0.58 for all runs between the first two rows, and p = 0.13 and 0.22 between round 13
+and round 14c + `avoid_arc`. The local runner showed a larger gain in `blind_corner` on the same
 seeds (20 of 25 failed on round 13, 4 of 25 with `avoid_arc`), because round 13 fails there more often than on CI.
 
 - Round 13: runs [49866847972](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49866847972), [49913689407](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49913689407), [49913697275](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49913697275).
@@ -38,6 +41,10 @@ seeds (20 of 25 failed on round 13, 4 of 25 with `avoid_arc`), because round 13 
 - `avoid_arc`: runs [49973493294](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49973493294), [49973492934](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49973492934), [49973493412](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49973493412),
   commit 695310c (eac329d plus the workflow, which passes `avoid_arc:=true`). Failures: `zigzag` s4 in attempt 1 (in view 0.849),
   `blind_corner` s0, s1 and s3 in attempt 2 (target lost, gap 2.8 m), `blind_corner` s2 in attempt 3 (in view 0.875).
+- Round 14c + `avoid_arc`: runs [49980567236](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49980567236), [49980567382](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49980567382), [49980567489](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49980567489),
+  commit 398846e (a merge of f8ddbc0 and eac329d, which change separate files, plus the same workflow). Failures, all
+  `blind_corner`: s1 in attempt 2 (in view 0.897), s1 in attempt 3 (target lost, gap 2.8 m), s3 in attempt 3 (in view 0.897).
+  Only the scores were read; why s1 lost the target in attempt 3 is not known.
 - **`zigzag` had not failed on CI in the three round 13 attempts.** Locally the two versions are alike: 1 of 205 runs failed on round 13
   and 2 of 205 with `avoid_arc` (seeds 0-4 x 5 and 5-64 x 3), each time on the in-view share, never by losing the target.
 - The arc was taken in 197 of the 345 runs: in all 15 runs of `blind_corner`, `crossing`, `curve_left`, `shade_side_by_side`,
@@ -66,8 +73,7 @@ five runs are in the app as `blind_corner_s0_arc_ci2`, `blind_corner_s1_arc_ci2`
 ## Round 14c fusion with `avoid_arc` (local)
 
 Round 14c (f8ddbc0, from the T22 session) changes sync_fusion only: a single far camera box no longer latches the stop
-while the target is being followed. "r14c + arc" is f8ddbc0 with the follow_stop of eac329d and `avoid_arc` on. **Not run
-on CI.** On CI, round 14c alone scored 106, 107 and 108.
+while the target is being followed. "r14c + arc" is f8ddbc0 with the follow_stop of eac329d and `avoid_arc` on. **The table is the local runner, not CI; on CI it scored 110, 109 and 108 (see "CI twin").** On CI, round 14c alone scored 106, 107 and 108.
 
 | Local runner | r13 | r13 + arc | r14c | r14c + arc |
 | --- | --- | --- | --- | --- |
