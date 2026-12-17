@@ -63,6 +63,44 @@ The boxes were told apart by stepping the simulator through the recorded poses, 
 five runs are in the app as `blind_corner_s0_arc_ci2`, `blind_corner_s1_arc_ci2`, `blind_corner_s3_arc_ci2`,
 `blind_corner_s2_arc_ci3` and `zigzag_s4_arc_ci1`. The 3% is the simulator's setting, not a rate measured here.
 
+## Round 14c fusion with `avoid_arc` (local)
+
+Round 14c (f8ddbc0, from the T22 session) changes sync_fusion only: a single far camera box no longer latches the stop
+while the target is being followed. "r14c + arc" is f8ddbc0 with the follow_stop of eac329d and `avoid_arc` on. **Not run
+on CI.** On CI, round 14c alone scored 106, 107 and 108.
+
+| Local runner | r13 | r13 + arc | r14c | r14c + arc |
+| --- | --- | --- | --- | --- |
+| Seeds 0-4, attempts 1, 2, 3 (of 110 each) | 104, 105, 105 | 109, 110, 108 | 104, 105, 106 | 110, 110, 109 |
+| `blind_corner`, `zigzag`, `side_step`, `crossing`, `pass_by`, seeds 5-64 | 253/300 | 284/300 | 258/300 | 289/300 |
+| `blind_corner` alone, seeds 5-64 | 16/60 | 48/60 | 19/60 | 51/60 |
+| Followed somebody else for 1 s or longer (by distance, see below) | 1/630 | 1/630 | 1/630 | 2/630 |
+| Contacts | 0 | 0 | 0 | 0 |
+
+- On top of `avoid_arc`, round 14c fixed 5 runs of the 300 and broke none (sign test p = 0.06), and 2 of 330 on seeds 0-4.
+  Most of the gain is the arc: 36 fixed against 5 broken on round 13.
+- Of the 11 runs r14c + arc still failed on seeds 5-64, 5 stopped on false camera boxes that round 14c does not wait
+  for (two boxes in a row, or one whose range is close to the track's), 5 followed to the end with an in-view share of
+  0.893-0.897, and one followed the bystander (below).
+
+### Following somebody else
+
+`tune.py` matched published targets to people by image column only, so a LiDAR track on somebody outside the image was
+never counted. In `blind_corner` s50 with r14c + arc it reported 0 while the robot turned towards the bystander for 4.2 s.
+It now also counts "wrong-range": the distance being followed is more than 0.3 m off the target's for 0.5 s or longer.
+In a normal run they agree within 0.1 m in 99% of the commands.
+
+| Run | Version | How long | What happened |
+| --- | --- | --- | --- |
+| `blind_corner` s40 | r13, r14c | 3.1 s | after the target left the image the LiDAR follow went to the bystander 0.6 m away; the robot backed off and turned 55 degrees towards them |
+| `blind_corner` s1, attempt 3 | r13 + arc, r14c + arc | 4.3 s | the same |
+| `blind_corner` s50 | r14c + arc | 4.2 s | the same; with r13 + arc a false camera box stopped the robot first |
+
+All three lost the target. **This happens in every version, also round 13 without the arc**, about once in 300 runs.
+The other wrong-range runs were 0.5-0.8 s, mostly in `crossing` and `pass_by` while a person walked between the robot
+and the target. The one traced (`crossing` s52) backed away from the person for 0.2 s and then stood still until the
+target came back; the rest were not traced.
+
 ## Why the robot lost the target
 
 The bystander stands 0.55 m from the robot's straight path, so their near side is 5 cm outside the 0.30 m corridor.
@@ -132,7 +170,9 @@ still blocked.
 
 ## Files
 
-`corner_arc/grid_*.json` are the settings, `corner_arc/rows_*.json` one row per run. Re-run (the `arc` version must be
+`corner_arc/grid_*.json` are the settings, `corner_arc/rows_*.json` one row per run. `grid_r14c.json` reads round 14c from
+`.cache/r14c` and `.cache/r14carc`, made with `git archive f8ddbc0 sim ros2_yolo_ws/scripts`; the second also gets
+`ros2_yolo_ws/scripts/MAIN/Control/follow_stop_node.py` from eac329d. Re-run (the `arc` version must be
 listed in `code_versions.json` or `code_versions.local.json` with commit eac329d):
 
 ```
