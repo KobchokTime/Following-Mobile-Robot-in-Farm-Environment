@@ -1,6 +1,6 @@
 # `blind_corner`: tuning, and a controller change that fixes most of it
 
-2026-12-17. Simulation only: the local runner (`runner/local_twin.py`), not the CI twin and not the robot.
+2026-12-17. Simulation only, not the robot. The numbers are from the local runner (`runner/local_twin.py`), except in "CI twin".
 Base code: T22 round 13 (4e17875). Change: commit eac329d on `claude/robot/corner-arc`, one new option
 `follow_stop.avoid_arc`, **off by default**. No fusion code changed.
 
@@ -21,8 +21,27 @@ Project bar: at least 106 of 110 runs passed (22 scenarios x seeds 0-4, without 
 | Runs that followed somebody else for 1 s or longer (by image column only) | 0 | 0 |
 
 No other scenario lost a run in these sets, but `side_step` did on more seeds (below). `fast_side_step_left` fails every time with both versions.
-Round 13 on the CI twin scored 108/110 in one attempt (T22 report, run 49866847972), so it can meet the bar
-without this change; the local runner puts it at 104-107. The change has not been run on CI.
+
+## CI twin
+
+| CI attempt | 1 | 2 | 3 | All | `blind_corner` failed |
+| --- | --- | --- | --- | --- | --- |
+| Round 13 | 108 | 107 | 107 | 322/330 | 8/15 |
+| Round 13 + `avoid_arc` | 109 | 107 | 109 | 325/330 | 4/15 |
+
+0 contacts. **Both versions meet the bar in every attempt, and the difference is not statistically clear**: Fisher's exact test
+gives p = 0.26 for `blind_corner` and 0.58 for all runs. The local runner showed a larger gain in `blind_corner` on the same
+seeds (20 of 25 failed on round 13, 4 of 25 with `avoid_arc`), because round 13 fails there more often than on CI.
+
+- Round 13: runs [49866847972](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49866847972), [49913689407](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49913689407), [49913697275](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49913697275).
+  All 8 failures are `blind_corner`.
+- `avoid_arc`: runs [49973493294](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49973493294), [49973492934](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49973492934), [49973493412](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49973493412),
+  commit 695310c (eac329d plus the workflow, which passes `avoid_arc:=true`). Failures: `zigzag` s4 in attempt 1 (in view 0.849),
+  `blind_corner` s0, s1 and s3 in attempt 2 (target lost, gap 2.8 m), `blind_corner` s2 in attempt 3 (in view 0.875).
+- **`zigzag` had not failed on CI in the three round 13 attempts.** Locally the two versions are alike: 1 of 205 runs failed on round 13
+  and 2 of 205 with `avoid_arc` (seeds 0-4 x 5 and 5-64 x 3), each time on the in-view share, never by losing the target.
+- Only the scores were read. The logs in the CI artifacts were not, so how often the arc was taken on CI and why these
+  five runs failed is not known.
 
 ## Why the robot lost the target
 
@@ -88,7 +107,7 @@ on the round 13 fusion code, not round 14.
 
 ## Before this goes on the robot
 
-CI twin, review of the controller change, and a decision on the smaller distance to walking people. Motion is
+Review of the controller change, and a decision on the smaller distance to walking people. Motion is
 still blocked.
 
 ## Files
