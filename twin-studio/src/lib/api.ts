@@ -20,7 +20,8 @@ export const api = {
   track: (id: string) => call<TrackFile>(`tracks/${id}`),
   versions: () => call<{ default: string; versions: Version[] }>('versions'),
   jobs: () => call<Job[]>('jobs'),
-  start: (body: { code: string; scenario: string; seeds: number[]; attempts: number[]; params: Params }) =>
+  start: (body: { code: string; scenarios: string[]; seeds: number[]; attempts: number[]; params: Params }) =>
     call<Job[]>('experiments', post(body)),
+  limits: () => call<{ parallel: number; maxBatch: number }>('limits'),
   cancel: (id: number) => call<Job>(`jobs/${id}/cancel`, post({})),
 };

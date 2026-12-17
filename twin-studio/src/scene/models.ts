@@ -1,5 +1,6 @@
 // Simple shapes for the things the 2D simulator knows as points and circles. Heights are for looks only.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const mat = (color: THREE.ColorRepresentation, roughness = 0.75, metalness = 0.05) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -112,4 +113,29 @@ export function lineOf(points: THREE.Vector3[], color: THREE.ColorRepresentation
     : new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
   if (dashed) line.computeLineDistances();
   return line;
+}
+
+/**
+ * One geometry with the model's colours in its vertices, so that a hundred copies can be drawn as one
+ * InstancedMesh. Moving parts (legs, wheels) stay where the model built them.
+ */
+export function bake(model: THREE.Object3D): THREE.BufferGeometry {
+  model.updateMatrixWorld(true);
+  const parts: THREE.BufferGeometry[] = [];
+  model.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || o.name === 'footprint') return;
+    const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+    g.deleteAttribute('uv');
+    g.applyMatrix4(m.matrixWorld);
+    const c = (m.material as THREE.MeshStandardMaterial).color ?? new THREE.Color('#ffffff');
+    const n = g.getAttribute('position').count;
+    const colors = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) colors.set([c.r, c.g, c.b], i * 3);
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    parts.push(g);
+  });
+  const out = mergeGeometries(parts);
+  for (const p of parts) p.dispose();
+  return out;
 }

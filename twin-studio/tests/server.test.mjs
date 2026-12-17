@@ -71,10 +71,18 @@ test('answers only to localhost and to its own page', async () => {
 test('refuses settings the robot code does not have', async () => {
   for (const bad of [
     { ...good, code: 'x' }, { ...good, scenario: '../../x' }, { ...good, seeds: [-1] }, { ...good, seeds: [] },
-    { ...good, seeds: [...Array(61).keys()] }, { ...good, params: { constructor: { a: 1 } } },
+    { ...good, seeds: [...Array(401).keys()] }, { ...good, scenario: undefined, scenarios: [] }, { ...good, scenarios: 'blind_corner' },
+    { ...good, scenarios: ['blind_corner', '../x'] }, { ...good, scenarios: ['blind_corner'], seeds: [...Array(201).keys()], attempts: [1, 2] },
+    { ...good, params: { constructor: { a: 1 } } },
     { ...good, params: { follow_stop: { nope: 1 } } }, { ...good, params: { follow_stop: { target_distance: '1' } } }, 'null', '{',
   ]) assert.equal((await start(bad)).status, 400, JSON.stringify(bad));
   assert.equal(JSON.parse((await call('GET', '/api/jobs')).text).length, 0);
+});
+
+test('says how many runs it makes at once', async () => {
+  const limits = JSON.parse((await call('GET', '/api/limits')).text);
+  assert.ok(Number.isInteger(limits.parallel) && limits.parallel >= 1 && limits.parallel <= 24);
+  assert.equal(limits.maxBatch, 400);
 });
 
 test('serves no file from outside the app and no other route', async () => {

@@ -132,4 +132,11 @@ export interface Job {
   passed: boolean | null;
   error: string | null;
   runId: string | null;
+  /** Where the run will be once done, known from the start. */
+  planned: string;
+  /** Jobs started by one press of the button share it. */
+  batch: number;
+  /** ms */
+  startedAt: number | null;
+  endedAt: number | null;
 }

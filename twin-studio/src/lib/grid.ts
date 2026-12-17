@@ -1,6 +1,6 @@
 // The grid view: many runs side by side, each a small top-down map, all on one clock.
 // It replays runs that have finished; nothing here runs the simulator.
-import type { Range, RunSummary } from '../types';
+import type { Job, Range, RunSummary, Score } from '../types';
 // with its extension, so that the tests can load this file in Node as it is
 import { CAMERA_HALF_DEG, paramText, walkPaths, type Pose } from './derive.ts';
 
@@ -94,8 +94,49 @@ export function fitView(b: Bounds, width: number, height: number): View {
 
 export const toScreen = (v: View, x: number, y: number): [number, number] => [v.ox + x * v.scale, v.oy - y * v.scale];
 
+// ------------------------------------------------------------ runs still being made
+/** The job making a run, while it is not done. Such a run shows its progress, not an older file of the same name. */
+export function unfinished(jobs: Map<string, Job>, id: string): Job | null {
+  const job = jobs.get(id);
+  return job && job.status !== 'done' ? job : null;
+}
+
+/** Counts for a heading. A run with no files yet (`updated` 0) counts as running. */
+export function tally(runs: RunSummary[], jobs: Map<string, Job>) {
+  let passed = 0;
+  let running = 0;
+  let broken = 0;
+  for (const r of runs) {
+    const job = unfinished(jobs, r.id);
+    if (job?.status === 'failed' || job?.status === 'cancelled') broken++;
+    else if (job || !r.updated) running++;
+    else if (r.passed) passed++;
+  }
+  return { total: runs.length, passed, running, broken };
+}
+
+/** The runs on disk, plus one stand-in for each run a job is still making, so it has its place from the start. */
+export function withPlanned(runs: RunSummary[], jobs: Job[], labels: Map<string, string>): RunSummary[] {
+  const have = new Set(runs.map((r) => r.id));
+  const extra = new Map<string, RunSummary>();
+  for (const j of jobs) {
+    if (have.has(j.planned)) continue;
+    if (j.status === 'cancelled') extra.delete(j.planned);
+    else extra.set(j.planned, {
+      id: j.planned, source: 'local', engine: 'local', scenario: j.scenario, seed: j.seed, attempt: j.attempt, realism: true,
+      bridge_mode: '', params: j.params, passed: false, code: { id: j.code, label: labels.get(j.code) ?? j.code, commit: '' },
+      score: {} as Score, updated: 0,
+    });
+  }
+  return extra.size ? [...runs, ...extra.values()] : runs;
+}
+
+export const tallyText = (t: ReturnType<typeof tally>) =>
+  `${t.total} รัน · ผ่าน ${t.passed}${t.running ? ` · กำลังรัน ${t.running}` : ''}${t.broken ? ` · รันไม่สำเร็จ ${t.broken}` : ''}`;
+
 // ------------------------------------------------------------ which runs, in which order
 export const MAX_TILES = 120; // a CI set is 110 runs
+export const MAX_FIELD = 400; // the 3D field draws every run with a few shared meshes, so it can take more
 export const TILE_SIZES = { s: 168, m: 232, l: 320 } as const;
 export type TileSize = keyof typeof TILE_SIZES;
 
@@ -122,20 +163,95 @@ const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const ciFirst = (r: RunSummary) => (r.source === 'recorded' ? 0 : 1);
 
 /** The runs to show, grouped by scenario, code version and changed parameters, at most MAX_TILES. */
-export function arrange(runs: RunSummary[], f: GridFilter): { groups: Group[]; matched: number; shown: number } {
+export function arrange(runs: RunSummary[], f: GridFilter, limit = MAX_TILES): { groups: Group[]; matched: number; shown: number } {
   const only = f.ids && new Set(f.ids);
   const list = runs
     .filter((r) => (!only || only.has(r.id)) && (!f.scenario || r.scenario === f.scenario) && (!f.code || r.code.id === f.code)
-      && (!f.source || r.source === f.source) && (!f.result || r.passed === (f.result === 'pass')))
+      && (!f.source || r.source === f.source) && (!f.result || (r.updated > 0 && r.passed === (f.result === 'pass'))))
     .map((r) => ({ r, params: paramText(r.params) }))
     .sort((a, b) => byText(a.r.scenario, b.r.scenario) || byText(a.r.code.id, b.r.code.id) || byText(a.params, b.params)
       || a.r.seed - b.r.seed || ciFirst(a.r) - ciFirst(b.r) || (a.r.attempt ?? 0) - (b.r.attempt ?? 0) || byText(a.r.id, b.r.id));
   const groups: Group[] = [];
-  for (const { r, params } of list.slice(0, MAX_TILES)) {
+  for (const { r, params } of list.slice(0, limit)) {
     const key = `${r.scenario}|${r.code.id}|${params}`;
     let g = groups[groups.length - 1];
     if (!g || g.key !== key) groups.push((g = { key, scenario: r.scenario, code: r.code, params, runs: [] }));
     g.runs.push(r);
   }
-  return { groups, matched: list.length, shown: Math.min(list.length, MAX_TILES) };
+  return { groups, matched: list.length, shown: Math.min(list.length, limit) };
+}
+
+// ------------------------------------------------------------ the 3D field
+/** Where an area of this size sits before any run of its scenario has loaded. */
+const FIRST_AREA: Bounds = { x0: -2, x1: 12, y0: -4, y1: 4 };
+export const FIELD_GAP = 2; // m between two runs
+
+export interface Plot {
+  id: string;
+  /** World point of the run's own (0, 0). */
+  x: number;
+  y: number;
+  /** The plot's rectangle, centre and size. */
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+}
+
+export interface FieldLayout {
+  plots: Plot[];
+  /** Above the first plot of each group, for its heading; `w` is the width of the group's block. */
+  heads: { key: string; x: number; y: number; w: number }[];
+  width: number;
+  height: number;
+}
+
+/**
+ * Every run on one ground, as Isaac Lab clones an environment: plots of one size in rows, a group
+ * (scenario, code version, changed parameters) at a time, groups side by side until the field is
+ * about `aspect` times as wide as it is deep. x runs to the right, y runs up, the field starts at (0, 0).
+ */
+export function layoutField(groups: Group[], bounds: Map<string, Bounds>, aspect = 1.6, atLeast = { w: 0, h: 0 }): FieldLayout {
+  const known = [...bounds.values()];
+  const w = Math.max(atLeast.w, ...(known.length ? known : [FIRST_AREA]).map((b) => b.x1 - b.x0));
+  const h = Math.max(atLeast.h, ...(known.length ? known : [FIRST_AREA]).map((b) => b.y1 - b.y0));
+  const stepX = w + FIELD_GAP;
+  const stepY = h + FIELD_GAP;
+  const head = 3; // m of room above a group for its heading
+  // as many plots in a row as the most usual group has runs (a CI group is 5 seeds), so one big group grows deeper, not wider
+  const sizes = new Map<number, number>();
+  for (const g of groups) sizes.set(g.runs.length, (sizes.get(g.runs.length) ?? 0) + 1);
+  const usual = [...sizes].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? 1;
+  const cols = Math.min(10, Math.max(1, usual));
+  const blocks = groups.map((g) => ({ g, rows: Math.ceil(g.runs.length / cols) }));
+  const blockW = cols * stepX;
+  const depthOf = (rows: number) => rows * stepY + head;
+
+  // as many groups side by side as brings the field closest to `aspect`
+  let best = { across: 1, score: Infinity };
+  for (let across = 1; across <= Math.max(1, blocks.length); across++) {
+    let depth = 0;
+    for (let i = 0; i < blocks.length; i += across) depth += depthOf(Math.max(...blocks.slice(i, i + across).map((b) => b.rows)));
+    const score = Math.abs(Math.log((across * blockW) / depth / aspect));
+    if (score < best.score) best = { across, score };
+  }
+
+  const plots: Plot[] = [];
+  const heads: FieldLayout['heads'] = [];
+  let top = 0;
+  for (let i = 0; i < blocks.length; i += best.across) {
+    const row = blocks.slice(i, i + best.across);
+    row.forEach(({ g }, k) => {
+      const left = k * blockW;
+      heads.push({ key: g.key, x: left, y: top - head * 0.3, w: blockW - FIELD_GAP });
+      g.runs.forEach((r, n) => {
+        const cx = left + (n % cols) * stepX + w / 2;
+        const cy = top - head - Math.floor(n / cols) * stepY - h / 2;
+        const b = bounds.get(r.scenario) ?? FIRST_AREA;
+        plots.push({ id: r.id, x: cx - (b.x0 + b.x1) / 2, y: cy - (b.y0 + b.y1) / 2, cx, cy, w, h });
+      });
+    });
+    top -= depthOf(Math.max(...row.map((b) => b.rows)));
+  }
+  return { plots, heads, width: Math.max(0, best.across * blockW - FIELD_GAP), height: -top };
 }

@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { createReadStream, existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, rename, rm, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { availableParallelism } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,8 +16,11 @@ const DIST = join(ROOT, 'dist');
 const RUNNER = join(ROOT, 'runner', 'local_twin.py');
 const PORT = Number(process.env.TWIN_STUDIO_PORT ?? 5190);
 const PYTHON = process.env.TWIN_STUDIO_PYTHON ?? 'python';
-const PARALLEL = Math.max(1, Number(process.env.TWIN_STUDIO_JOBS ?? 4));
-const MAX_BATCH = 60;
+// Each run is one Python process on one core. On a 32-thread laptop a 115-run set took 34 s with 8 at a
+// time, 27 s with 16 and 24 s with 24, so 20 leaves cores for the browser and costs little.
+const PARALLEL = Math.max(1, Number(process.env.TWIN_STUDIO_JOBS ?? Math.min(20, availableParallelism() - 4)));
+const MAX_BATCH = 400; // a whole CI set three times over is 345
+const KEEP_JOBS = 1000;
 const LOGS = ['sync_fusion', 'follow_stop', 'fusion_prob', 'lidar_sectorizer', 'world'];
 const NAME = /^[A-Za-z0-9_.-]{1,120}$/;
 
@@ -153,6 +157,7 @@ async function listVersions() {
 // ---------------------------------------------------------------- jobs
 const jobs = [];
 let nextJob = 1;
+let nextBatch = 1;
 
 function cleanParams(params, spec) {
   const out = {};
@@ -179,25 +184,32 @@ async function startExperiment(body) {
   const { versions } = await readVersions();
   if (!versions.some((v) => v.id === body.code)) throw new HttpError(400, 'unknown code version');
   const spec = await describe(body.code).catch((e) => { throw new HttpError(409, e.message); });
-  if (!spec.scenarios.some((s) => s.name === body.scenario)) throw new HttpError(400, 'unknown scenario');
+  // one scenario, or several at once (`scenarios`), as a CI set runs them
+  const scenarios = body.scenarios ?? [body.scenario];
+  if (!Array.isArray(scenarios) || !scenarios.length || !scenarios.every((n) => spec.scenarios.some((s) => s.name === n))) throw new HttpError(400, 'unknown scenario');
   if (!integers(body.seeds, 0, 9999)) throw new HttpError(400, 'seeds must be whole numbers from 0 to 9999');
   if (!integers(body.attempts, 1, 99)) throw new HttpError(400, 'attempts must be whole numbers from 1 to 99');
   const params = cleanParams(body.params, spec);
-  const pairs = [...new Set(body.seeds)].flatMap((seed) => [...new Set(body.attempts)].map((attempt) => ({ seed, attempt })));
-  if (pairs.length > MAX_BATCH) throw new HttpError(400, `at most ${MAX_BATCH} runs at a time`);
+  const runs = [...new Set(scenarios)].flatMap((scenario) => [...new Set(body.seeds)].flatMap((seed) =>
+    [...new Set(body.attempts)].map((attempt) => ({ scenario, seed, attempt }))));
+  if (runs.length > MAX_BATCH) throw new HttpError(400, `at most ${MAX_BATCH} runs at a time`);
   const json = Object.keys(params).length ? JSON.stringify(params) : null;
   // the name holds every setting, so the same experiment replaces itself instead of piling up
   const tag = json ? `_p${createHash('sha256').update(json).digest('hex').slice(0, 8)}` : '';
-  const created = pairs.map(({ seed, attempt }) => ({
-    id: nextJob++, code: body.code, scenario: body.scenario, seed, attempt, params, json,
-    name: `${body.scenario}_s${seed}_a${attempt}_${body.code}${tag}`, status: 'queued', progress: 0, error: null, passed: null,
+  const batch = nextBatch++;
+  const created = runs.map(({ scenario, seed, attempt }) => ({
+    id: nextJob++, batch, startedAt: null, endedAt: null, code: body.code, scenario, seed, attempt, params, json,
+    name: `${scenario}_s${seed}_a${attempt}_${body.code}${tag}`, status: 'queued', progress: 0, error: null, passed: null,
   }));
   jobs.push(...created);
+  // forget finished jobs beyond KEEP_JOBS; their runs stay on disk
+  while (jobs.length > KEEP_JOBS && ['done', 'failed', 'cancelled'].includes(jobs[0].status)) jobs.shift();
   pump();
   return created.map(publicJob);
 }
 
-const publicJob = ({ child: _child, json: _json, ...job }) => ({ ...job, runId: job.status === 'done' ? `local/${job.name}` : null });
+// `runId` is known before the run ends, so a page can lay out where each run will appear
+const publicJob = ({ child: _child, json: _json, ...job }) => ({ ...job, runId: job.status === 'done' ? `local/${job.name}` : null, planned: `local/${job.name}` });
 
 function pump() {
   while (jobs.filter((j) => j.status === 'running').length < PARALLEL) {
@@ -206,7 +218,11 @@ function pump() {
     const job = jobs.find((j) => j.status === 'queued' && !busy.has(j.name));
     if (!job) return;
     job.status = 'running';
-    void execute(job).finally(pump);
+    job.startedAt = Date.now();
+    void execute(job).finally(() => {
+      job.endedAt = Date.now();
+      pump();
+    });
   }
 }
 
@@ -275,7 +291,8 @@ async function api(req, path) {
   if (route === 'GET runs' && parts.length === 3) return loadRun(parts[1], parts[2]);
   if (route === 'GET tracks' && parts.length === 3) return loadTrack(parts[1], parts[2]);
   if (route === 'GET versions') return listVersions();
-  if (route === 'GET jobs') return jobs.slice(-200).map(publicJob);
+  if (route === 'GET jobs') return jobs.map(publicJob);
+  if (route === 'GET limits') return { parallel: PARALLEL, maxBatch: MAX_BATCH };
   if (route === 'POST experiments') return startExperiment(await readBody(req));
   if (route === 'POST jobs' && parts[2] === 'cancel') return cancel(Number(parts[1]));
   throw new HttpError(404, 'no such route');

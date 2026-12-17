@@ -1,8 +1,9 @@
-import { Box, Grid2x2, Home, LayoutGrid, PictureInPicture2, Rotate3d, Video, X } from 'lucide-react';
+import { Box, Grid2x2, Home, LayoutGrid, PictureInPicture2, Rotate3d, Trees, Video, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import { cx, Empty, Slot, SourceChip } from './components/common';
 import { ExperimentPanel, type Draft } from './components/ExperimentPanel';
+import { FieldView } from './components/FieldView';
 import { GridToolbar, GridView } from './components/GridView';
 import { LogPanel } from './components/LogPanel';
 import { PlotsPanel } from './components/PlotsPanel';
@@ -14,7 +15,7 @@ import { Timeline } from './components/Timeline';
 import { Viewport } from './components/Viewport';
 import { api } from './lib/api';
 import { buildRun, runLabel, type Run } from './lib/derive';
-import { arrange, NO_FILTER, type GridFilter, type TileSize } from './lib/grid';
+import { arrange, MAX_FIELD, NO_FILTER, withPlanned, type GridFilter, type TileSize } from './lib/grid';
 import { playback } from './lib/playback';
 import type { CameraMode, ObjectId, TwinScene } from './scene/TwinScene';
 import type { Job, RunSummary, Version } from './types';
@@ -23,7 +24,8 @@ const TABS = { runs: 'รันทั้งหมด', experiment: 'ทดลอ
 type Tab = keyof typeof TABS;
 const MODES: [CameraMode, string, typeof Box][] = [['orbit', 'หมุนอิสระ', Box], ['follow', 'ตามหุ่น', Video], ['top', 'มองจากบน', Grid2x2]];
 const FIRST_RUN = 'recorded/blind_corner_s1_attempt1';
-type View = '3d' | 'grid';
+type View = '3d' | 'grid' | 'field';
+const VIEWS = [['3d', 'ฉาก 3 มิติ', Rotate3d], ['grid', 'ตารางหลายรัน', LayoutGrid], ['field', 'ทุ่งหลายรัน', Trees]] as const;
 
 const start = new URLSearchParams(location.search);
 const startGrid: GridFilter = {
@@ -49,7 +51,7 @@ export function App() {
   const [mode, setMode] = useState<CameraMode>('orbit');
   const [homeKey, setHomeKey] = useState(0);
   const [inset, setInset] = useState(true);
-  const [view, setView] = useState<View>(start.get('view') === 'grid' ? 'grid' : '3d');
+  const [view, setView] = useState<View>(VIEWS.some(([v]) => v === start.get('view')) ? (start.get('view') as View) : '3d');
   const [grid, setGrid] = useState<GridFilter>(startGrid);
   const [tileSize, setTileSize] = useState<TileSize>('s');
   const [draft, setDraft] = useState<Draft>({ code: 'r12', scenario: 'blind_corner', seeds: [1], attempts: 1, params: {} });
@@ -92,11 +94,15 @@ export function App() {
     open(slot, id);
     setView('3d');
   }, [open]);
-  const showGrid = useCallback((ids: string[]) => {
+  const showMany = useCallback((ids: string[], where: 'grid' | 'field') => {
     setGrid({ ...NO_FILTER, ids });
-    setView('grid');
+    setView(where);
   }, []);
-  const arranged = useMemo(() => arrange(runs, grid), [runs, grid]);
+  // runs a job is still making have their place from the start, in the grid and in the field
+  const labels = useMemo(() => new Map(versions.map((v) => [v.id, v.label])), [versions]);
+  const everything = useMemo(() => withPlanned(runs, jobs, labels), [runs, jobs, labels]);
+  const latestJob = useMemo(() => new Map(jobs.map((j) => [j.planned, j])), [jobs]);
+  const arranged = useMemo(() => arrange(everything, grid, view === 'field' ? MAX_FIELD : undefined), [everything, grid, view]);
 
   // ------------------------------------------------------------ clock
   useEffect(() => {
@@ -115,8 +121,8 @@ export function App() {
       if (idA) q.set('a', idA);
       if (idB) q.set('b', idB);
       q.set('tab', tab);
-      if (view === 'grid') {
-        q.set('view', 'grid');
+      if (view !== '3d') {
+        q.set('view', view);
         for (const k of ['scenario', 'code', 'source', 'result'] as const) if (grid[k]) q.set(k, grid[k]);
       }
       q.set('t', playback.t.toFixed(1));
@@ -166,12 +172,12 @@ export function App() {
     if (!mine.length || mine.some((j) => j.status === 'queued' || j.status === 'running')) return;
     waiting.current.clear();
     // one run: show it straight away, as pressing Play in a simulator does
-    if (batch.current === 1 && mine[0].runId) {
+    if (batch.current === 1 && mine[0].runId && view === '3d') {
       open('A', mine[0].runId);
       playback.seek(0);
       playback.play();
     }
-  }, [jobs, open]);
+  }, [jobs, open, view]);
 
   const shown = useMemo(() => (a ? (b ? [a, b] : [a]) : []), [a, b]);
   return (
@@ -197,18 +203,18 @@ export function App() {
               <div className="flex h-full flex-col">
                 <div className="flex h-8 shrink-0 items-center gap-1 border-b border-line bg-panel px-2">
                   <div role="group" aria-label="มุมมอง" className="mr-1 flex rounded border border-line">
-                    {([['3d', 'ฉาก 3 มิติ', Rotate3d], ['grid', 'ตารางหลายรัน', LayoutGrid]] as const).map(([v, label, Icon]) => (
+                    {VIEWS.map(([v, label, Icon]) => (
                       <button key={v} aria-pressed={view === v} className={cx('inline-flex h-6 items-center gap-1.5 px-2 text-xs whitespace-nowrap', view === v ? 'bg-accent/20' : 'text-muted hover:text-text')} onClick={() => setView(v)}>
                         <Icon size={13} /> {label}
                       </button>
                     ))}
                   </div>
-                  {view === 'grid' ? (
+                  {view !== '3d' ? (
                     <GridToolbar
-                      runs={runs}
+                      runs={everything}
                       filter={grid}
                       onFilter={setGrid}
-                      size={tileSize}
+                      size={view === 'grid' ? tileSize : null}
                       onSize={setTileSize}
                     />
                   ) : <>
@@ -226,7 +232,11 @@ export function App() {
                 </div>
                 {view === 'grid' ? (
                   <div className="min-h-0 flex-1">
-                    <GridView runs={runs} groups={arranged.groups} matched={arranged.matched} size={tileSize} a={idA} b={idB} onOpen={openTile} />
+                    <GridView runs={everything} groups={arranged.groups} matched={arranged.matched} jobs={latestJob} size={tileSize} a={idA} b={idB} onOpen={openTile} />
+                  </div>
+                ) : view === 'field' ? (
+                  <div className="min-h-0 flex-1">
+                    <FieldView runs={everything} groups={arranged.groups} matched={arranged.matched} jobs={latestJob} a={idA} b={idB} onOpen={openTile} />
                   </div>
                 ) : (
                 <div className="flex min-h-0 flex-1 divide-x-2 divide-line">
@@ -254,7 +264,7 @@ export function App() {
         <Separator className="h-[3px] bg-line hover:bg-accent" />
         <Panel minSize="20">
           <div className="flex h-full flex-col bg-panel">
-            {view === 'grid' ? <Timeline runs={[]} /> : shown.length > 0 && <Timeline runs={shown} />}
+            {view !== '3d' ? <Timeline runs={[]} /> : shown.length > 0 && <Timeline runs={shown} />}
             <div role="tablist" className="flex h-8 shrink-0 items-stretch gap-1 border-b border-line px-2">
               {(Object.keys(TABS) as Tab[]).map((k) => (
                 <button key={k} role="tab" aria-selected={tab === k} className={cx('border-b-2 px-3 text-xs whitespace-nowrap', tab === k ? 'border-accent' : 'border-transparent text-muted hover:text-text')} onClick={() => setTab(k)}>
@@ -271,11 +281,14 @@ export function App() {
                   onDraft={setDraft}
                   jobs={jobs}
                   onOpen={open}
-                  onGrid={showGrid}
+                  onShow={showMany}
                   onStarted={(list) => {
                     waiting.current = new Set(list.map((j) => j.id));
                     batch.current = list.length;
                     setJobs((old) => [...old, ...list]);
+                    // many runs: watch them appear in the field as each one finishes
+                    if (list.length > 1 && view !== 'grid') showMany(list.map((j) => j.planned), 'field');
+                    else if (list.length > 1) showMany(list.map((j) => j.planned), 'grid');
                   }}
                 />
               )}
