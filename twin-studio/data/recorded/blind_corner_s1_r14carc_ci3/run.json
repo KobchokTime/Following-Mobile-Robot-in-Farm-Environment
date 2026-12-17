@@ -1,0 +1,190 @@
+{
+  "source": "recorded",
+  "engine": "ros2-ci",
+  "scenario": "blind_corner",
+  "seed": 1,
+  "attempt": 3,
+  "bridge_mode": "mps",
+  "realism": true,
+  "params": {
+    "*": {
+      "avoid_arc": true
+    }
+  },
+  "code": {
+    "id": "r14carc",
+    "label": "Round 14c + avoid_arc (398846e)",
+    "commit": "398846ecf8c3ebb546c17741f4d534a366413a4c",
+    "files": {
+      "sim/__init__.py": "d41d8cd98f00b204e9800998ecf8427e",
+      "sim/twin/__init__.py": "7cb0cdee5296a3172d6f0922bf05f39e",
+      "sim/twin/scenarios.py": "6e0e5fefe9c3e5f15170e3ca7f8a054a",
+      "sim/twin/score.py": "94ed1cd9e333643794b70a4de66041e7",
+      "sim/twin/world.py": "b1e7b7187046cdf2d13e0bc78118ec0b",
+      "sim/twin/world_node.py": "021650e816fbe6220081abf9ec21d622",
+      "ros2_yolo_ws/scripts/Lidar/lidar_sectorizer_node.py": "604a2c2344b72a2a3f05cb19345f53e9",
+      "ros2_yolo_ws/scripts/Image/sync_fusion_node.py": "c8a410c10d10b2fcf1beb2f912ecd377",
+      "ros2_yolo_ws/scripts/Image/fusion_prob_node.py": "fd7d80170ee204a5e61181b02643dc81",
+      "ros2_yolo_ws/scripts/MAIN/Control/follow_stop_node.py": "b218256501f90d5768d66e55fdfa184e"
+    }
+  },
+  "origin": {
+    "folder": "blind_corner_mps",
+    "attempt": 3,
+    "workflow_run": 49980567489
+  },
+  "passed": false,
+  "alignment": {
+    "log_offset_s": 1797483861.037,
+    "matched_commands": 93,
+    "logged_commands": 109,
+    "residual_p95_s": 0.0022
+  },
+  "log_offset_s": 1797483861.037,
+  "sensors_proof": {
+    "moving_steps_checked": 112,
+    "max_speed_difference": 1.3877787807814457e-16,
+    "same_stream": true
+  },
+  "scene": {
+    "people": [
+      {
+        "name": "target",
+        "is_target": true,
+        "clothing_cbcr": [
+          110.0,
+          165.0
+        ],
+        "waypoints": [
+          [
+            0,
+            1.0,
+            0.0
+          ],
+          [
+            3,
+            1.0,
+            0.0
+          ],
+          [
+            10.5,
+            4.0,
+            0.0
+          ],
+          [
+            18,
+            4.0,
+            3.0
+          ]
+        ],
+        "hidden": []
+      },
+      {
+        "name": "bystander",
+        "is_target": false,
+        "clothing_cbcr": [
+          160.0,
+          110.0
+        ],
+        "waypoints": [
+          [
+            0,
+            3.55,
+            0.55
+          ],
+          [
+            30,
+            3.55,
+            0.55
+          ]
+        ],
+        "hidden": [
+          [
+            0.0,
+            30.0
+          ]
+        ]
+      }
+    ],
+    "clutter": [
+      [
+        2.0,
+        -1.2,
+        0.06
+      ],
+      [
+        4.0,
+        -1.2,
+        0.06
+      ],
+      [
+        6.0,
+        -1.2,
+        0.06
+      ],
+      [
+        8.0,
+        -1.2,
+        0.06
+      ],
+      [
+        10.0,
+        -1.2,
+        0.06
+      ],
+      [
+        3.0,
+        1.4,
+        0.06
+      ],
+      [
+        7.0,
+        1.4,
+        0.06
+      ],
+      [
+        11.0,
+        1.4,
+        0.06
+      ],
+      [
+        5.0,
+        -1.6,
+        0.25
+      ],
+      [
+        9.0,
+        1.9,
+        0.25
+      ],
+      [
+        2.5,
+        2.2,
+        0.3
+      ]
+    ],
+    "shade": [],
+    "blackouts": [],
+    "camera": {
+      "hfov_deg": 70.0,
+      "width": 640,
+      "height": 480,
+      "height_m": 0.5,
+      "detect_range_m": [
+        0.3,
+        8.0
+      ]
+    },
+    "lidar": {
+      "rays": 720,
+      "range_max_m": 12.0
+    },
+    "robot": {
+      "wheel_radius_m": 0.085,
+      "track_width_m": 0.4
+    },
+    "person_radius_m": 0.2,
+    "person_height_m": 1.7,
+    "duration_s": 30.0
+  }
+}

@@ -3,6 +3,13 @@
   "default": "r12",
   "versions": [
     {
+      "id": "r14carc",
+      "label": "Round 14c + avoid_arc (398846e)",
+      "commit": "398846e",
+      "repo": ".",
+      "note": "Merge of T22 round 14c fusion (f8ddbc0) and follow_stop avoid_arc (eac329d), plus a CI workflow that turns avoid_arc on. Off by default in the code. CI 110, 109, 108 of 110 with it on. Not reviewed, not on the robot."
+    },
+    {
       "id": "arc",
       "label": "Round 13 + avoid_arc (eac329d)",
       "commit": "eac329d",

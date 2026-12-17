@@ -44,7 +44,15 @@ seeds (20 of 25 failed on round 13, 4 of 25 with `avoid_arc`), because round 13 
 - Round 14c + `avoid_arc`: runs [49980567236](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49980567236), [49980567382](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49980567382), [49980567489](https://github.com/KobchokTime/Following-Mobile-Robot-in-Farm-Environment/actions/runs/49980567489),
   commit 398846e (a merge of f8ddbc0 and eac329d, which change separate files, plus the same workflow). Failures, all
   `blind_corner`: s1 in attempt 2 (in view 0.897), s1 in attempt 3 (target lost, gap 2.8 m), s3 in attempt 3 (in view 0.897).
-  Only the scores were read; why s1 lost the target in attempt 3 is not known.
+  s1 in attempt 3 stopped on a false camera box again: 0.6 s after the last box of the target, one at -35 degrees and
+  1.95 m latched `edge`. Round 14c waits only for a box more than 1.5 m beyond the track's predicted range, and this one
+  was nearer. In the other two the target was outside the image for 2.8 s at the corner and no stop latched.
+  The three runs are in the app as `blind_corner_s1_r14carc_ci3`, `blind_corner_s1_r14carc_ci2` and
+  `blind_corner_s3_r14carc_ci3`.
+- **No CI run followed somebody else.** By the wrong-range check of `tune.py`, 0 of 330 runs with round 14c + `avoid_arc`
+  and 0 of 330 with round 13 + `avoid_arc` followed a distance more than 0.3 m off the target's for 1 s or longer (one
+  run of the second set did for 0.5 s, `shade_crossing` s2, and passed). The bystander case of the local runner did not
+  happen on CI. The round 13 CI runs were not downloaded.
 - **`zigzag` had not failed on CI in the three round 13 attempts.** Locally the two versions are alike: 1 of 205 runs failed on round 13
   and 2 of 205 with `avoid_arc` (seeds 0-4 x 5 and 5-64 x 3), each time on the in-view share, never by losing the target.
 - In the round 13 + `avoid_arc` runs the arc was taken in 197 of 345: in all 15 runs of `blind_corner`, `crossing`, `curve_left`, `shade_side_by_side`,
