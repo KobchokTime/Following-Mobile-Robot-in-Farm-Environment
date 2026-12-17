@@ -1,0 +1,32 @@
+{
+  "scenario": "zigzag",
+  "bridge_mode": "mps",
+  "seed": 4,
+  "ros_params": [
+    "avoid_arc:=true"
+  ],
+  "realism": true,
+  "doc": "Target weaves 0.6 m left and right every 3 s while walking at 0.4 m/s.",
+  "samples": 300,
+  "duration_s": 29.9,
+  "distance_travelled_m": 6.293988743554409,
+  "final_gap_m": 0.5209440524051947,
+  "median_gap_m": 0.6847187530034193,
+  "max_gap_m": 1.9582514573409113,
+  "gap_target_m": 0.5,
+  "time_moving_s": 15.8,
+  "max_speed_mps": 1.2393582997129382,
+  "min_speed_mps": 0.0,
+  "max_abs_target_bearing_deg": 45.464345946374266,
+  "final_target_bearing_deg": -2.1464448516406662,
+  "target_in_camera_fov_end": true,
+  "min_person_range_m": 0.7209440524051947,
+  "contact": false,
+  "max_abs_rpm": 143.80117211126532,
+  "turned": true,
+  "target_visible_share": 0.8487084870848709,
+  "published": 228,
+  "published_other": 0,
+  "published_other_share": 0.0,
+  "published_unmatched": 13
+}

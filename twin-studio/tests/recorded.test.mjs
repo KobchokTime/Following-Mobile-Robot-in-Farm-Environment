@@ -34,8 +34,11 @@ for (const name of readdirSync(root)) {
 
   test(`${name}: people are drawn where the simulator put them`, () => {
     const run = open(name);
-    // the bystander never moves, so every range + bearing must point at one place
-    const [first, ...rest] = run.people.bystander;
+    // the target walks: in 0.1 s a wrong angle or pose would move them further than anyone walks
+    const steps = run.people.target.slice(1).map((p, i) => Math.hypot(p.x - run.people.target[i].x, p.y - run.people.target[i].y));
+    assert.ok(Math.max(...steps) < 0.15, `the target jumps ${Math.max(...steps)} m in one step`);
+    // the bystander (not in every scenario) never moves, so every range + bearing must point at one place
+    const [first, ...rest] = run.people.bystander ?? [];
     for (const p of rest) assert.ok(Math.hypot(p.x - first.x, p.y - first.y) < 1e-6);
   });
 }

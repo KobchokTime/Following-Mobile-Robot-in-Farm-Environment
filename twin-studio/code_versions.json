@@ -3,6 +3,13 @@
   "default": "r12",
   "versions": [
     {
+      "id": "arc",
+      "label": "Round 13 + avoid_arc (eac329d)",
+      "commit": "eac329d",
+      "repo": ".",
+      "note": "Set follow_stop avoid_arc to true to pass someone at a corner on a clear arc. Off by default. CI 109, 107, 109 of 110 with it on. Not reviewed, not on the robot."
+    },
+    {
       "id": "r13",
       "label": "T22 round 13 (4e17875)",
       "commit": "4e17875",

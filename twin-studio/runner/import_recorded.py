@@ -100,11 +100,11 @@ def rebuild_sensors(rows: list[dict], score: dict, code: Path):
 
 
 def params_of(score: dict) -> dict:
-    """score.json keeps overrides as "node.name:=value"."""
+    """score.json keeps overrides as "node.name:=value"; a bare "name:=value" went to every node and is kept under "*"."""
     out: dict = {}
     for item in score.get("ros_params") or []:
         key, _, text = item.partition(":=")
-        node, _, name = key.partition(".")
+        node, name = key.split(".", 1) if "." in key else ("*", key)
         try:
             value = json.loads(text.lower() if text in ("True", "False") else text)
         except json.JSONDecodeError:

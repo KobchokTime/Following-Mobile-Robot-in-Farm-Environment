@@ -40,8 +40,28 @@ seeds (20 of 25 failed on round 13, 4 of 25 with `avoid_arc`), because round 13 
   `blind_corner` s0, s1 and s3 in attempt 2 (target lost, gap 2.8 m), `blind_corner` s2 in attempt 3 (in view 0.875).
 - **`zigzag` had not failed on CI in the three round 13 attempts.** Locally the two versions are alike: 1 of 205 runs failed on round 13
   and 2 of 205 with `avoid_arc` (seeds 0-4 x 5 and 5-64 x 3), each time on the in-view share, never by losing the target.
-- Only the scores were read. The logs in the CI artifacts were not, so how often the arc was taken on CI and why these
-  five runs failed is not known.
+- The arc was taken in 197 of the 345 runs: in all 15 runs of `blind_corner`, `crossing`, `curve_left`, `shade_side_by_side`,
+  `side_by_side`, `side_by_side_same`, `side_step`, `turn_90` and `zigzag`, and never in `come_back` or `walk_up_same`.
+
+### Why the five runs failed
+
+**All five stopped on a false camera box, not on the arc.** The simulator adds a person box that is nobody in 3% of the
+frames. In these runs it came within 1.5 s of the last box of the real target, who was just leaving the image, so the
+robot was following, or about to follow, on LiDAR alone. sync_fusion took it for the target somewhere else in the image
+and stopped publishing (`[CONFLICT] on`), and the robot stood still. The LiDAR bearing it gave up was within 5 degrees
+of the real target in every run.
+
+| Run | Stopped at | Rule | False box | LiDAR / true bearing | After the stop |
+| --- | --- | --- | --- | --- | --- |
+| `blind_corner` s0, attempt 2 | 12.6 s | `edge`, one box | -34 deg, 2.6 m | 48.6 / 52.4 deg | target lost |
+| `blind_corner` s1, attempt 2 | 12.2 s | `memory-track`, two boxes | 16 deg, no range | 47.0 / 51.7 deg | target lost |
+| `blind_corner` s3, attempt 2 | 11.9 s | `edge`, one box | -2 deg, 6.7 m | 44.2 / 45.9 deg | target lost |
+| `blind_corner` s2, attempt 3 | 13.2 s | `edge`, one box | -15 deg, 5.2 m | 53.1 / 49.6 deg | found again after 2.0 s, in view 0.875 |
+| `zigzag` s4, attempt 1 | 13.55 s | `memory-track`, two boxes | 34 deg, no range | -35.5 / -35.4 deg | found again after 2.75 s, in view 0.849 |
+
+The boxes were told apart by stepping the simulator through the recorded poses, which names the source of every box. The
+five runs are in the app as `blind_corner_s0_arc_ci2`, `blind_corner_s1_arc_ci2`, `blind_corner_s3_arc_ci2`,
+`blind_corner_s2_arc_ci3` and `zigzag_s4_arc_ci1`. The 3% is the simulator's setting, not a rate measured here.
 
 ## Why the robot lost the target
 
