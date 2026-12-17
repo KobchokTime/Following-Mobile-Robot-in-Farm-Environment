@@ -11,6 +11,7 @@ import { PropertyPanel } from './components/PropertyPanel';
 import { ResultsPanel } from './components/ResultsPanel';
 import { RunsPanel } from './components/RunsPanel';
 import { StageTree } from './components/StageTree';
+import { SummaryPanel } from './components/SummaryPanel';
 import { Timeline } from './components/Timeline';
 import { Viewport } from './components/Viewport';
 import { api } from './lib/api';
@@ -20,7 +21,7 @@ import { playback } from './lib/playback';
 import type { CameraMode, ObjectId, TwinScene } from './scene/TwinScene';
 import type { Job, RunSummary, Version } from './types';
 
-const TABS = { runs: 'รันทั้งหมด', experiment: 'ทดลอง', results: 'ผล', plots: 'กราฟ', log: 'Log' } as const;
+const TABS = { runs: 'รันทั้งหมด', summary: 'สรุปผล', experiment: 'ทดลอง', results: 'ผล', plots: 'กราฟ', log: 'Log' } as const;
 type Tab = keyof typeof TABS;
 const MODES: [CameraMode, string, typeof Box][] = [['orbit', 'หมุนอิสระ', Box], ['follow', 'ตามหุ่น', Video], ['top', 'มองจากบน', Grid2x2]];
 const FIRST_RUN = 'recorded/blind_corner_s1_attempt1';
@@ -274,6 +275,7 @@ export function App() {
             </div>
             <div role="tabpanel" className="min-h-0 flex-1">
               {tab === 'runs' && <RunsPanel runs={runs} a={idA} b={idB} onOpen={open} />}
+              {tab === 'summary' && <SummaryPanel runs={everything} versions={versions} onShow={showMany} />}
               {tab === 'experiment' && (
                 <ExperimentPanel
                   versions={versions}
