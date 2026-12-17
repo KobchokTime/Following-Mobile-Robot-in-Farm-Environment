@@ -47,7 +47,7 @@ seeds (20 of 25 failed on round 13, 4 of 25 with `avoid_arc`), because round 13 
   Only the scores were read; why s1 lost the target in attempt 3 is not known.
 - **`zigzag` had not failed on CI in the three round 13 attempts.** Locally the two versions are alike: 1 of 205 runs failed on round 13
   and 2 of 205 with `avoid_arc` (seeds 0-4 x 5 and 5-64 x 3), each time on the in-view share, never by losing the target.
-- The arc was taken in 197 of the 345 runs: in all 15 runs of `blind_corner`, `crossing`, `curve_left`, `shade_side_by_side`,
+- In the round 13 + `avoid_arc` runs the arc was taken in 197 of 345: in all 15 runs of `blind_corner`, `crossing`, `curve_left`, `shade_side_by_side`,
   `side_by_side`, `side_by_side_same`, `side_step`, `turn_90` and `zigzag`, and never in `come_back` or `walk_up_same`.
 
 ### Why the five runs failed
