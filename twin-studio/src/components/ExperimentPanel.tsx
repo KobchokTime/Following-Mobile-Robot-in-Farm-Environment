@@ -1,9 +1,9 @@
-import { Play, RotateCcw, Square } from 'lucide-react';
+import { LayoutGrid, Play, RotateCcw, Square } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { api } from '../lib/api';
+import { paramText } from '../lib/derive';
 import type { Job, Params, ParamSpec, Version } from '../types';
 import { cx, Empty, Slot, Verdict } from './common';
-import { paramText } from './RunsPanel';
 
 // what earlier rounds of this project tuned; every other parameter is one search away
 const OFTEN = ['lidar_out_of_view_max_s', 'lidar_out_of_view_hard_max_s', 'lidar_track_max_s', 'lidar_conflict_sep_deg', 'target_distance', 'bearing_gain', 'steer_mode', 'obstacle_stop', 'obstacle_avoid', 'avoid_arc'];
@@ -23,9 +23,11 @@ interface Props {
   jobs: Job[];
   onStarted: (jobs: Job[]) => void;
   onOpen: (slot: 'A' | 'B', id: string) => void;
+  /** Show these runs side by side in the grid view. */
+  onGrid: (ids: string[]) => void;
 }
 
-export function ExperimentPanel({ versions, draft, onDraft, jobs, onStarted, onOpen }: Props) {
+export function ExperimentPanel({ versions, draft, onDraft, jobs, onStarted, onOpen, onGrid }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const version = versions.find((v) => v.id === draft.code);
@@ -97,7 +99,7 @@ export function ExperimentPanel({ versions, draft, onDraft, jobs, onStarted, onO
         </div>
       </div>
       <ParamEditor specs={version?.params ?? {}} params={draft.params} onChange={(params) => set({ params })} />
-      <JobList jobs={jobs} onOpen={onOpen} />
+      <JobList jobs={jobs} onOpen={onOpen} onGrid={onGrid} />
     </div>
   );
 }
@@ -164,12 +166,19 @@ function ParamEditor({ specs, params, onChange }: { specs: Record<string, ParamS
 
 const STATUS: Record<Job['status'], string> = { queued: 'รอคิว', running: 'กำลังรัน', done: 'เสร็จ', failed: 'รันไม่สำเร็จ', cancelled: 'ยกเลิกแล้ว' };
 
-function JobList({ jobs, onOpen }: { jobs: Job[]; onOpen: Props['onOpen'] }) {
+function JobList({ jobs, onOpen, onGrid }: { jobs: Job[]; onOpen: Props['onOpen']; onGrid: Props['onGrid'] }) {
   if (!jobs.length) return <div className="w-[400px] shrink-0"><Empty>รันที่เริ่มจากหน้านี้จะแสดงสถานะตรงนี้</Empty></div>;
   const done = jobs.filter((j) => j.status === 'done');
   return (
     <div className="flex w-[400px] shrink-0 flex-col">
-      <div className="flex h-10 shrink-0 items-center px-3 text-xs text-muted">เสร็จ {done.length}/{jobs.length} · ผ่าน {done.filter((j) => j.passed).length}</div>
+      <div className="flex h-10 shrink-0 items-center gap-2 px-3 text-xs text-muted">
+        <span className="flex-1">เสร็จ {done.length}/{jobs.length} · ผ่าน {done.filter((j) => j.passed).length}</span>
+        {done.length > 1 && (
+          <button className="btn" title="ดูรันที่เสร็จแล้วจากหน้านี้พร้อมกันในตาราง" onClick={() => onGrid([...new Set(done.map((j) => j.runId!))])}>
+            <LayoutGrid size={13} /> ดู {new Set(done.map((j) => j.runId)).size} รันในตาราง
+          </button>
+        )}
+      </div>
       <div className="min-h-0 flex-1 overflow-auto">
         {[...jobs].reverse().map((j) => (
           <div key={j.id} className="border-t border-line/50 px-3 py-1">

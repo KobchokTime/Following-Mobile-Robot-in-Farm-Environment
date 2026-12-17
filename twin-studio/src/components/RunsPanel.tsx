@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react';
-import { fmt } from '../lib/derive';
-import type { Params, RunSummary } from '../types';
+import { fmt, paramText } from '../lib/derive';
+import type { RunSummary } from '../types';
 import { cx, Empty, Slot, SourceChip, Verdict } from './common';
-
-export const paramText = (params: Params) =>
-  Object.values(params).flatMap((kv) => Object.entries(kv).map(([k, v]) => `${k}=${v}`)).join(', ');
 
 interface Props {
   runs: RunSummary[];

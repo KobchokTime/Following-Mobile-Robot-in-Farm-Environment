@@ -4,7 +4,7 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, rename, rm } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, rm, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,12 +39,14 @@ async function listRuns() {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
       try {
-        const [run, score] = await Promise.all([
+        const [run, score, states] = await Promise.all([
           readJson(join(dir, entry.name, 'run.json')),
           readJson(join(dir, entry.name, 'score.json')),
+          stat(join(dir, entry.name, 'state.jsonl')),
         ]);
         const { scene: _scene, code, ...rest } = run;
-        runs.push({ id: `${source}/${entry.name}`, ...rest, code: { id: code.id, label: code.label, commit: code.commit }, score });
+        // `updated` changes when a local run is made again under the same name
+        runs.push({ id: `${source}/${entry.name}`, ...rest, code: { id: code.id, label: code.label, commit: code.commit }, score, updated: Math.round(states.mtimeMs) });
       } catch {
         // a folder without a complete run is not a run
       }
@@ -53,10 +55,15 @@ async function listRuns() {
   return runs;
 }
 
-async function loadRun(source, name) {
+function runDir(source, name) {
   if (!['recorded', 'local'].includes(source) || !NAME.test(name) || name.startsWith('.')) throw new HttpError(404, 'no such run');
   const dir = join(DATA, source, name);
   if (!existsSync(join(dir, 'run.json'))) throw new HttpError(404, 'no such run');
+  return dir;
+}
+
+async function loadRun(source, name) {
+  const dir = runDir(source, name);
   const optional = async (file, read) => (existsSync(join(dir, file)) ? read(join(dir, file)) : null);
   const [run, score, states, sensors] = await Promise.all([
     readJson(join(dir, 'run.json')),
@@ -70,6 +77,27 @@ async function loadRun(source, name) {
     if (text !== null) logs[log] = text;
   }
   return { id: `${source}/${name}`, run, score, states: states.split('\n').filter(Boolean).map((l) => JSON.parse(l)), sensors, logs };
+}
+
+const round = (v, digits) => Math.round(v * 10 ** digits) / 10 ** digits;
+
+/** Only where the robot and the people were, for the grid view: about 16 KB of a 600 KB run. */
+async function loadTrack(source, name) {
+  const dir = runDir(source, name);
+  const [run, states] = await Promise.all([readJson(join(dir, 'run.json')), readFile(join(dir, 'state.jsonl'), 'utf8')]);
+  const rows = states.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const { scene } = run;
+  const names = Object.keys(rows[0].people);
+  return {
+    id: `${source}/${name}`,
+    scene: {
+      clutter: scene.clutter, shade: scene.shade, person_radius_m: scene.person_radius_m, hfov_deg: scene.camera.hfov_deg,
+      detect_range_m: scene.camera.detect_range_m, people: names.map((n) => ({ name: n, is_target: rows[0].people[n].is_target })),
+    },
+    t: rows.map((r) => r.t),
+    robot: rows.map(({ robot: r }) => [round(r.x, 3), round(r.y, 3), round(r.yaw_deg, 2)]),
+    people: Object.fromEntries(names.map((n) => [n, rows.map((r) => [round(r.people[n].range_m, 3), round(r.people[n].bearing_deg, 2)])])),
+  };
 }
 
 // ---------------------------------------------------------------- code versions
@@ -245,6 +273,7 @@ async function api(req, path) {
   const route = `${req.method} ${parts[0]}`;
   if (route === 'GET runs' && parts.length === 1) return listRuns();
   if (route === 'GET runs' && parts.length === 3) return loadRun(parts[1], parts[2]);
+  if (route === 'GET tracks' && parts.length === 3) return loadTrack(parts[1], parts[2]);
   if (route === 'GET versions') return listVersions();
   if (route === 'GET jobs') return jobs.slice(-200).map(publicJob);
   if (route === 'POST experiments') return startExperiment(await readBody(req));

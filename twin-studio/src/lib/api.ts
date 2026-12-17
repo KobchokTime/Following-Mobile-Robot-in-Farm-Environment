@@ -1,4 +1,5 @@
 import type { Job, Params, RunFile, RunSummary, Version } from '../types';
+import type { TrackFile } from './grid';
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api/${path}`, init);
@@ -16,6 +17,7 @@ const post = (body: unknown): RequestInit => ({
 export const api = {
   runs: () => call<RunSummary[]>('runs'),
   run: (id: string) => call<RunFile>(`runs/${id}`),
+  track: (id: string) => call<TrackFile>(`tracks/${id}`),
   versions: () => call<{ default: string; versions: Version[] }>('versions'),
   jobs: () => call<Job[]>('jobs'),
   start: (body: { code: string; scenario: string; seeds: number[]; attempts: number[]; params: Params }) =>

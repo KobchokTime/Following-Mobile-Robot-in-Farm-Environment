@@ -5,6 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { buildRun } from '../src/lib/derive.ts';
+import { buildTrack } from '../src/lib/grid.ts';
 
 const root = new URL('../', import.meta.url);
 const PORT = 5197;
@@ -37,6 +39,27 @@ test('lists and opens the recorded runs', async () => {
   assert.ok(runs.some((r) => r.id === 'recorded/blind_corner_s1_attempt1' && r.source === 'recorded'));
   const run = JSON.parse((await call('GET', '/api/runs/recorded/blind_corner_s1_attempt1')).text);
   assert.equal(run.states.length, 300);
+});
+
+test('the grid view gets a light copy of a run that puts everyone where the whole run does', async () => {
+  const id = 'recorded/blind_corner_s1_attempt1';
+  const [light, whole] = await Promise.all([call('GET', `/api/tracks/${id}`), call('GET', `/api/runs/${id}`)]);
+  assert.equal(light.status, 200);
+  assert.ok(light.text.length * 10 < whole.text.length, `${light.text.length} bytes against ${whole.text.length}`);
+  const track = buildTrack(JSON.parse(light.text));
+  const run = buildRun(JSON.parse(whole.text));
+  assert.deepEqual(track.times, run.times);
+  assert.equal(track.target, run.target);
+  // rounded to the millimetre and a hundredth of a degree, so a few millimetres at most
+  const apart = (p, q) => Math.max(...p.map((a, i) => Math.hypot(a.x - q[i].x, a.y - q[i].y)));
+  assert.ok(apart(track.robot, run.robot) < 0.001);
+  for (const name of Object.keys(run.people)) assert.ok(apart(track.people[name], run.people[name]) < 0.005, name);
+  // the camera wedge turns red on the same states as the timeline's camera lane
+  assert.deepEqual(track.inView, run.series.bearing.map((b) => Math.abs(b) <= 35));
+  for (const path of ['/api/tracks/recorded/..%2f..%2fpackage.json', '/api/tracks/other/x', '/api/tracks/recorded/.part-1'])
+    assert.equal((await call('GET', path)).status, 404, path);
+  const runs = JSON.parse((await call('GET', '/api/runs')).text);
+  assert.ok(runs.every((r) => Number.isInteger(r.updated) && r.updated > 0));
 });
 
 test('answers only to localhost and to its own page', async () => {

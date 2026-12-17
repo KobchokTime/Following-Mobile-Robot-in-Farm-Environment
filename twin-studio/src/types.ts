@@ -69,6 +69,8 @@ interface RunBase {
 export interface RunSummary extends RunBase {
   id: string;
   score: Score;
+  /** When state.jsonl was written, ms. */
+  updated: number;
 }
 
 export interface Manifest extends RunBase {

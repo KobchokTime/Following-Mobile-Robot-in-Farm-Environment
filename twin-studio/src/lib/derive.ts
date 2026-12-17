@@ -1,5 +1,5 @@
 // Everything the screen shows that is not a raw field of state.jsonl is computed here.
-import type { RunFile, Score, SensorFrame, StateRow } from '../types';
+import type { Params, RunFile, Score, SensorFrame, StateRow } from '../types';
 
 export const CAMERA_HALF_DEG = 35; // score.py
 export const VISIBLE_GAP_M = 2.0; // score.py
@@ -119,23 +119,23 @@ export function recompute(rows: StateRow[], target: string, radius: number): Par
   };
 }
 
-export function buildRun(file: RunFile): Run {
-  const { states, score, run } = file;
-  const target = Object.entries(states[0].people).find(([, p]) => p.is_target)![0];
-  const robot = states.map<Pose>(({ robot: r }) => ({ x: r.x, y: r.y, yaw: r.yaw_deg * RAD, speed: r.v }));
+/**
+ * Where each person stood, from the robot's pose and the range and bearing state.jsonl records
+ * ([range m, bearing deg] per state). The grid view uses this too, so both draw people alike.
+ */
+export function walkPaths(times: number[], robot: Pose[], seen: Record<string, [number, number][]>, target: string): Record<string, Pose[]> {
   const people: Record<string, Pose[]> = {};
-  for (const name of Object.keys(states[0].people)) {
-    const path = states.map((s, i) => {
-      const p = s.people[name];
-      const a = robot[i].yaw + p.bearing_deg * RAD;
-      return { x: robot[i].x + p.range_m * Math.cos(a), y: robot[i].y + p.range_m * Math.sin(a), yaw: 0, speed: 0 };
+  for (const [name, rows] of Object.entries(seen)) {
+    const path = rows.map(([range, bearing], i) => {
+      const a = robot[i].yaw + bearing * RAD;
+      return { x: robot[i].x + range * Math.cos(a), y: robot[i].y + range * Math.sin(a), yaw: 0, speed: 0 };
     });
     // face the way they walk; someone who never walks faces the robot's start
     let facing = Math.PI;
     for (let i = 0; i < path.length; i++) {
       const j = Math.min(i + 1, path.length - 1);
       const k = Math.max(0, j - 1);
-      const dt = states[j].t - states[k].t || 1;
+      const dt = times[j] - times[k] || 1;
       const [dx, dy] = [path[j].x - path[k].x, path[j].y - path[k].y];
       path[i].speed = Math.hypot(dx, dy) / dt;
       if (path[i].speed > 0.02) facing = Math.atan2(dy, dx);
@@ -144,6 +144,16 @@ export function buildRun(file: RunFile): Run {
     }
     people[name] = path;
   }
+  return people;
+}
+
+export function buildRun(file: RunFile): Run {
+  const { states, score, run } = file;
+  const target = Object.entries(states[0].people).find(([, p]) => p.is_target)![0];
+  const robot = states.map<Pose>(({ robot: r }) => ({ x: r.x, y: r.y, yaw: r.yaw_deg * RAD, speed: r.v }));
+  const seen = Object.fromEntries(Object.keys(states[0].people).map((name) =>
+    [name, states.map((s): [number, number] => [s.people[name].range_m, s.people[name].bearing_deg])]));
+  const people = walkPaths(states.map((s) => s.t), robot, seen, target);
   const byTime = new Map(file.sensors?.frames.map((f) => [f.t, f]));
   const log = parseLogs(file.logs, run.log_offset_s);
   const again = recompute(states, target, run.scene.person_radius_m);
@@ -177,6 +187,9 @@ export function buildRun(file: RunFile): Run {
     }),
   };
 }
+
+export const paramText = (params: Params) =>
+  Object.values(params).flatMap((kv) => Object.entries(kv).map(([k, v]) => `${k}=${v}`)).join(', ');
 
 export function runLabel(r: { scenario: string; seed: number; attempt: number | null; source: string }): string {
   return `${r.scenario} s${r.seed} · ${r.source === 'recorded' ? 'CI' : 'local'} #${r.attempt ?? '?'}`;
