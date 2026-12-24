@@ -1,5 +1,7 @@
 # Offline twin
 
+For **FollowerSim R4 / R5**, see the [simulation archive and restore guide](FOLLOWERSIM.md).
+
 Run the robot's software without the robot. The twin replaces the camera/YOLO node, the
 LiDAR driver and the ZLAC motor driver. The real perception → fusion → controller
 nodes in `ros2_yolo_ws/scripts/` run **unmodified** around it. This is levels 1–2 of the

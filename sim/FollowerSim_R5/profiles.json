@@ -1,0 +1,35 @@
+[
+  {
+    "control": {
+      "gain": 1.15,
+      "turn": 1.2,
+      "brake": 1.0,
+      "ff": 1.4
+    },
+    "edge": 35,
+    "after": 0.2,
+    "conf": 0.45
+  },
+  {
+    "control": {
+      "gain": 1.15,
+      "turn": 1.2,
+      "brake": 1.0,
+      "ff": 1.4
+    },
+    "edge": 35,
+    "after": 0.2,
+    "conf": 0.4
+  },
+  {
+    "control": {
+      "gain": 1.15,
+      "turn": 1.05,
+      "brake": 1.0,
+      "ff": 1.4
+    },
+    "edge": 35,
+    "after": 0.2,
+    "conf": 0.45
+  }
+]

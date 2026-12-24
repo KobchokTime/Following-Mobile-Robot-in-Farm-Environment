@@ -1,0 +1,38 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FollowerSim · N · Ablation</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./three.js"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1760px;background:#080f17;color:#e7eff9;padding:14px 2vw;font:14px/1.47 'Segoe UI',Tahoma,sans-serif;--mut:#9eafc3;--mint:#60e6c1}
+h1,h2,p{margin:0}h1{font-size:clamp(19px,1.9vw,28px)}h2{font-size:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+em,.num,#status{font:600 12px Consolas;letter-spacing:1px;color:var(--mint)}small,footer,#detail,th{color:var(--mut)}button,a,select{color:#e6f2ff;background:#142436;padding:5px 10px;border:1px solid #304257;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#23435a}button:disabled{opacity:.5;cursor:default}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}article,section{padding:12px;background:#101c29;border:1px solid #25384a;border-radius:10px;min-width:0}
+section{margin:10px 0}canvas{display:block;width:100%;height:clamp(152px,24vh,340px);object-fit:contain;background:#08131d;border-radius:6px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font:14px/1.35 Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:4px;text-align:right;border-bottom:1px solid #203346}th,td:first-child{font:13px 'Segoe UI',Tahoma,sans-serif}td:first-child,th:first-child{text-align:left}
+.over{overflow:auto}#bar{height:4px;background:var(--mint);width:0}#progress{margin:10px 0;background:#243349}.alert{color:#ff898e}.ok{color:var(--mint)}
+#grid{display:grid;grid-template-columns:repeat(100,minmax(0,1fr));gap:2px;margin:10px 0;min-width:690px}#grid button{border-radius:2px;position:relative;padding:0;height:24px;border:0}#grid button:nth-child(10n){margin-right:2px}#grid button.active{outline:2px solid white;z-index:1}
+#seek{width:100%;accent-color:var(--mint)}#scene{position:fixed;left:-3000px;top:0;width:640px;height:480px;pointer-events:none}footer{font-size:13px}summary{cursor:pointer;color:#c8d9e8}#shortcuts{margin-top:7px;justify-content:flex-start}
+@media(max-width:1120px){article{padding:7px}td,th{padding:3px 2px;font-size:12px}td:first-child,th:first-child{font-size:12px}}
+@media(max-width:900px){#cards{grid-template-columns:1fr}canvas{height:220px}}
+.key{color:#b7cddd;margin-top:8px}.key b{font: bold 15px Consolas;color:#6ce3c7}.key span{color:#95aac2}#grid button{height:40px}tbody tr:first-child,tbody tr:last-child{background:#162638}tr:hover{background:#1c3448}input{accent-color:var(--mint)}.radar{height:auto;max-height:144px}small[id^=state]{display:flex;gap:4px;flex-wrap:wrap;font:11px Consolas}#detail{font-size:13px}</style><body>
+<header><div><em>FOLLOWER SIM　/　ABLATION STUDY　·　100 SEEDS</em><h1>H+P เทียบ N　·　แยกผลของ 3 ฟังก์ชัน</h1></div>
+<nav><span id="status">กำลังโหลด</span><button id="pause">พัก</button><a id="csv" href="results.csv" download="N-ablation.csv">↓ CSV</a></nav></header>
+<div class="key"><b>+ A</b> วางทางอ้อมล่วงหน้า　 <b>+ G</b> ปรับระยะก่อนถูกบัง　 <b>+ C</b> คุมความโค้ง　 <span>ทุกแบบใช้ H+P เป็นฐาน · N เปิดครบทั้งสามส่วน</span></div><div id="progress"><div id="bar"></div></div>
+<div class="row"><div id="detail"></div><nav><label><input type="checkbox" checked id="adas"> ADAS</label><select id="layer" aria-label="เลือกแผนที่"><option value="4">แผนที่ N</option><option value="0">แผนที่ H+P</option><option value="1">แผนที่ + A</option><option value="2">แผนที่ + G</option><option value="3">แผนที่ + C</option></select><select id="view" aria-label="มุมมอง"><option value="0">เส้นทางทั้ง 5 แบบ</option><option value="1">กล้องสด + A</option><option value="2">กล้องสด + G</option><option value="3">กล้องสด + C</option></select></nav></div>
+<section><div class="row"><h2>ผลสะสม <span id="n" class="num"></span></h2><small>H+P และ N จากรอบเดิม · รันใหม่ 3 แบบ · สรุปเฉพาะ seed ที่จบครบทุกแบบ</small></div>
+<div class="over"><table><thead><tr><th>รุ่น</th><th>เดินตัดหน้า</th><th>เสื้อเหมือน</th><th>หลังต้นไม้</th><th>ผ่านรวม</th><th>สลับคน</th><th>LOST (s)</th><th>HOLD ไกล (s)</th><th>ซ้อน (รอบ)</th></tr></thead><tbody id="totals"></tbody></table></div></section>
+<div id="cards"></div>
+<section><div class="row"><h2>ฉากต้นไม้ · แยกการหยุดค้างออกจากการหลุดเป้า</h2><small>Δ เทียบกับ H+P ที่ seed เดียวกัน · ค่าติดลบหมายถึงหยุดรอน้อยลง</small></div>
+<div class="over"><table><thead><tr><th>รุ่น</th><th>HOLD ไกล (s)</th><th>Δ รวม (s)</th><th>LOST (s)</th><th>ในระยะ %</th><th>RMSE (m)</th><th>ผ่านต้นไม้</th><th>หยุดค้าง</th><th>จบถูกคน</th><th>ซ้อน (รอบ)</th></tr></thead><tbody id="trees"></tbody></table></div>
+<small>ในระยะและ RMSE ใช้มัธยฐานรายรอบ · HOLD ไกล นับเฉพาะเวลาหยุดรอเมื่อเป้าอยู่ไกลกว่า 1.5 ม.</small></section>
+<section><div class="row"><b>เลือกดูย้อนหลัง · รอบ 1–100</b><small>แต่ละช่องเรียง 5 แบบจากบนลงล่างตามตาราง · เขียวผ่านทุกฉาก ส้มผ่านบางฉาก แดงไม่ผ่านเลย</small><nav><button id="play" disabled>เล่น</button><button id="latest">ล่าสุด</button></nav></div><div class="over"><div id="grid"></div></div>
+<input id="seek" type="range" min="0" max="600" value="0" disabled><nav id="shortcuts"></nav></section>
+<section><div class="row"><b>ระยะตามในฉากต้นไม้ (ม.)</b><span id="budget"></span></div>
+<canvas id="gapChart" width="1180" height="198" aria-label="ระยะตามตามเวลา"></canvas>
+<small>แถบเขียวคือระยะ 0.9–1.5 ม. ตัวเลขแสดงจำนวนจุดนอกระยะสะสมถึงเวลาที่เลือก เกิน 90 จุดจาก 601 จุดจะไม่ผ่านเกณฑ์ระยะ 85%</small></section>
+<footer>จุดเขียวคือเป้าหมาย จุดแดงคืออีกคน วงกลมสีทองคือต้นไม้ เส้นทางและกรอบหุ่นใช้สีเดียวกับชื่อรุ่น ภาพย้อนหลังใช้ตำแหน่งจากซิม
+<details><summary>การทดลองและเกณฑ์ผ่าน</summary>H+P คือ H ที่ใช้ Path Memory เครื่องหมายบวกคือเพิ่มทีละส่วนจากฐานนี้ จุดสีส้มคือประวัติเป้า วงม่วงคือตำแหน่งคาดการณ์ เส้นขาวแสดงแนวคำสั่งปัจจุบัน ข้อมูล ADAS แสดงเพื่อการวิเคราะห์แม้รุ่นนั้นไม่ได้ใช้ตัดสินใจ<br>หยุดค้างนับเมื่อหยุดเพราะทางถูกขวางใกล้ลำต้นไม่เกิน 30 ซม. ติดต่อกันอย่างน้อย 1 วินาทีขณะเป้าห่างเกิน 1.5 ม. ผ่านต้นไม้เมื่อหุ่นจบรอบเลยแนวต้นไม้เกิน 55 ซม.<br>ต้องรักษาระยะ 0.9–1.5 ม. อย่างน้อย 85% และ RMSE จาก 1.2 ม. ไม่เกิน 0.26 ม. มีผล fusion ไม่มี CONTACT หรือกรอบซ้อน ถูกคนอย่างน้อย 85% ของเวลา จบที่คนเดิมและไม่เคยตามผิดคน นับการสลับจากเป้าหมายไปคนอื่นแม้มีช่วงขาดสัญญาณ</details></footer>
+<div id="scene"></div><script type="module" src="./n_study.js"></script></body></html>
+
+
+
+

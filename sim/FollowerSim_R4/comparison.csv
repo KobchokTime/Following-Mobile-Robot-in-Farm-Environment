@@ -1,0 +1,3 @@
+route,backend,mode,rough_mm,spring_N_m,damping_Ns_m,turn,gap_m,delay_s,pace_mps,rmse_m,min_m,band_percent,frames_with_person_box,camera_frames,fused_messages,without_box_s,max_travel_mm,max_roll_deg
+slalom,OpenVINO_CPU,YOLO,26,3600,145,2.5,1.2,0.2,0.55,1.430,0.82,3.7,94,151,100,11.4,15.2,4.48
+slalom,OpenVINO_CPU,YOLO,26,3600,145,1.6,1.2,0.2,0.55,0.269,0.82,21.6,126,151,125,4.8,14.9,3.14

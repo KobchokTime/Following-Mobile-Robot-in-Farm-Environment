@@ -1,0 +1,8 @@
+/FollowerSim_R4/deps/
+/FollowerSim_R4/settings/
+/FollowerSim_R4/ros2_yolo_ws/scripts/ros2_yolo_live.py
+/FollowerSim_R5/identity_deps/lap/
+/FollowerSim_R5/identity_deps/lap-*.dist-info/
+/FollowerSim_R5/**/*.gz
+/FollowerSim_R5/**/review.html
+/.followersim-*/

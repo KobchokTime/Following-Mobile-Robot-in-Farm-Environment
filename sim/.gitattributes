@@ -1,0 +1,3 @@
+# Keep the archived experiment inputs byte-identical across platforms.
+FollowerSim_R4/** -text
+FollowerSim_R5/** -text

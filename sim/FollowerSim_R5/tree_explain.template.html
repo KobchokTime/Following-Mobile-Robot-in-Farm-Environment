@@ -1,0 +1,55 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FollowerSim • วิเคราะห์การอ้อมต้นไม้</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1500px;padding:2vw;background:#09131b;color:#f0f5f9;font:15px/1.5 "Segoe UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums}header,nav,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.flex{justify-content:space-between}h1{font-size:clamp(22px,2.4vw,34px);margin:0}small,p,summary{color:#acbfd0}button{font:inherit;color:inherit;background:#192c3c;border:1px solid #345062;border-radius:8px;cursor:pointer;padding:6px 13px}button:hover{border-color:white}button.on,#play{background:#69e1c6;color:#0e2625;font-weight:600}article,.panel{background:#101f2c;border:1px solid #263b4d;border-radius:12px;padding:14px;min-width:0}main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}canvas{width:100%;display:block;border-radius:6px;margin:9px 0;background:#07121b}strong,b{font-weight:600}strong{font-size:19px}#seek{flex:1;min-width:120px;accent-color:#69e1c6}#time{min-width:105px;font:17px Consolas}p{margin:8px 0}.note{padding:10px 14px;border-left:3px solid #69e1c6;background:#102432;margin-top:16px}em{font:600 12px Consolas;letter-spacing:2px;color:#69e1c6}.cell{font-size:14px;color:#b8cbd8}.cell b{color:#f3f7fa}small{font-size:13px}article .flex{gap:3px}.reason{font-size:14px;margin:6px 0}details{padding:10px}#read{color:#e4eff9}@media(max-width:850px){main{grid-template-columns:1fr}.flex{gap:3px}article{max-width:620px;width:100%;margin:auto}}
+</style>
+<header><div><em>FOLLOWER SIM　/　TREE　·　REPLAY</em><h1>หุ่นหยุดเพราะอะไร?</h1></div><nav id="pick"></nav></header>
+<div class="note" id="read"></div>
+<main></main>
+<div class="panel"><nav><button id="play">▶ เล่น</button><button id="back">−1 s</button><input aria-label="เวลา" type="range" id="seek" value="400" min="0" max="600"><button id="next">+1 s</button><span id="time"></span></nav>
+<p><span style="color:#6ee6c1">● เป้าเดิม</span>　<span style="color:#ed95e9">● อีกคน</span>　<span style="color:#efb166">● ลำต้น</span>　เส้นประจากกล้องเปลี่ยนเป็นสีแดงเมื่อลำต้นบังแนวกลางถึงเป้า</p>
+<small>แถบเวลา 0–30 วินาที　<span style="color:#6ee6c1">■ TRACK</span>　<span style="color:#efb166">■ HOLD</span>　<span style="color:#ff7785">■ LOST</span>　■ WAIT　คลิกแถบเพื่อข้ามเวลา</small></div>
+<details open><summary>วิธีอ่านผลจากซิม</summary><p>ภาพมุมบนแสดงตำแหน่งจริงที่บันทึกหลังรัน จุดเขียวจึงยังปรากฏแม้หุ่นหลุดเป้า เส้นทึบคือทางที่ผ่านแล้ว เส้นประแสดงแนวถึงเป้าโดยพิจารณาเฉพาะลำต้น ไม่ได้ยืนยันว่ากล้องตรวจจับได้ กรอบหุ่นหมุนตามทิศจริง ระยะขอบวัดจากกรอบตัวถังถึงผิวลำต้น</p>
+<p>ตัววางทางบันทึก blocked เมื่อไม่มีคำสั่งเคลื่อนที่ที่ผ่านทุกเงื่อนไขในการตรวจครั้งนั้น ข้อมูลที่เก็บไว้ไม่ได้ระบุว่าแต่ละคำสั่งตกเพราะอะไร สถานะ HOLD อาจเกิดจากเหตุอื่นได้ด้วย แถบเวลานับจากสถานะของตัวควบคุมที่ 20 Hz</p></details>
+<script>
+const data=DATA_HERE
+const $=id=>document.getElementById(id), colors={TRACK:'#6ee6c1',LOST:'#ff7785',HOLD:'#efb166',WAIT:'#657489'}
+const cases=[[67,20,'หยุดค้าง','H ยังจับถูกคน แต่ตัววางทางไม่พบคำสั่งที่ผ่านเกณฑ์ ขณะที่ I เคลื่อนพ้นต้นไม้แล้ว ลองเลื่อนจากวินาที 15 ถึง 21'],[34,12,'หลุดเป้า','I ตามอีกคนช่วง 11.7–14.0 วินาที ส่วน J ยังหาเป้าอยู่ H จับเป้าเดิมได้อีกครั้งที่ 19.3 วินาที'],[52,20,'หยุดทั้งสามรุ่น','ที่วินาที 20 ทั้งสามรุ่นยังระบุตัวคนได้และสั่งหยุด แม้แนวถึงเป้าพ้นลำต้นแล้ว'],[57,15.5,'อ้อมสำเร็จ','H และ J ผ่านครบทุกเกณฑ์ในรอบนี้ แม้มีช่วงหลุดเป้า ลองดูจังหวะคืนระยะตั้งแต่วินาที 14 ถึง 21']]
+let rec,n=400,playing=false,base,stamp
+const arms=['H','I','J']
+$('pick').innerHTML=cases.map(([j,t,name])=>'<button id="p'+j+'">#'+j+' · '+name+'</button>').join('')
+const cell=(k,label)=>'<div class="flex cell">'+label+'<b id="'+k+'"></b></div>'
+document.querySelector('main').innerHTML=arms.map(k=>'<article><div class="flex"><strong>รุ่น '+k+'</strong><b id="state'+k+'"></b></div><canvas id="view'+k+'" width="680" height="416"></canvas><b id="why'+k+'" class="reason"></b>'+['เป้าที่ระบบติดตาม','ระยะถึงคนเดิม','ขอบหุ่นถึงลำต้น','ความเร็วจริง / คำสั่งเดินหน้า','แนวกล้องถึงคนเดิม'].map((x,i)=>cell(k+i,x)).join('')+'<canvas id="strip'+k+'" width="601" height="22"></canvas></article>').join('')
+function draw(k,scale){
+ const a=rec[k], f=a[n], [t,x,y,yaw,px,py,ox,oy,d,v,cmd,w,state,id,gap,blocked,mode,decision]=f
+ const g=$('view'+k).getContext('2d'), [tx,ty,r]=rec.tree
+ const X=p=>88+(p-x)*scale,Y=p=>208-(p-y)*scale
+ const line=(p,q,u,v,c,w=2)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(p,q);g.lineTo(u,v);g.stroke()}
+ g.clearRect(0,0,680,416)
+ for(let i=-12;i<40;i++){line(X(i),0,X(i),416,'#182d3a',1);line(0,Y(i),680,Y(i),'#182d3a',1)}
+ for(let i=Math.max(1,n-100);i<=n;i++)for(let [j,c] of [[1,'#75bfff'],[4,'#6ee6c166']])line(X(a[i-1][j]),Y(a[i-1][j+1]),X(a[i][j]),Y(a[i][j+1]),c,3)
+ function dot(u,v,R,c){g.fillStyle=c;g.beginPath();g.arc(X(u),Y(v),R*scale,0,Math.PI*2);g.fill()}
+ dot(tx,ty,r,'#c98640');dot(tx,ty,.62*r,'#efb166')
+ dot(ox,oy,.20,'#ed95e9');dot(px,py,.20,'#6ee6c1')
+ g.setLineDash([8,7]);line(X(x+.204*Math.cos(yaw)),Y(y+.204*Math.sin(yaw)),X(px),Y(py),blocked?'#ff7785':'#c5d3e0',3);g.setLineDash([])
+ g.save();g.translate(88,208);g.rotate(-yaw);g.fillStyle='#225280';g.strokeStyle='#8dc8ff';g.lineWidth=3;g.fillRect(-.25*scale,-.24*scale,.5*scale,.48*scale);g.strokeRect(-.25*scale,-.24*scale,.5*scale,.48*scale)
+ line(0,0,.24*scale,0,'white',3);for(const h of [-1,1])line(.24*scale,0,.1*scale,h*.10*scale,'white',3);g.restore()
+ line(28,386,28+scale,386,'#b1c9dc');g.font='20px Consolas';g.fillStyle='#b1c9dc';g.fillText('1 m',28,375)
+ const tr=$('strip'+k).getContext('2d');for(let i=0;i<=600;i++){tr.fillStyle=i==n?'white':colors[a[i][12]];tr.fillRect(i,0,1,22)}tr.fillStyle='white';tr.fillRect(n-1,0,3,22)
+ $('state'+k).textContent=state+' · '+mode.toUpperCase();$('state'+k).style.color=colors[state]
+ $('why'+k).textContent=decision=='blocked'?'ไม่มีคำสั่งอ้อมที่ผ่านเกณฑ์':decision=='confirm'?'รอยืนยันระยะเผื่อ':state=='LOST'?'ขาดตำแหน่งเป้าสด':id=='D'?'กำลังตามผิดคน':state=='HOLD'?'ตัวควบคุมสั่งหยุด':state=='WAIT'?'รอข้อมูล':decision?'ตัววางทางเลือกทางอ้อม':'ติดตามปกติ'
+ ;[({T:'คนเดิม',D:'อีกคน',O:'วัตถุ','?':'ไม่ชัดเจน','-':'ไม่มีข้อมูลสด'})[id],d.toFixed(2)+' ม.',(gap*100).toFixed(1)+' ซม.',v.toFixed(2)+' / '+cmd.toFixed(2)+' m/s',blocked?'ลำต้นบัง':'แนวพ้นลำต้น'].forEach((txt,i)=>$(k+i).textContent=txt)
+}
+function render(){
+ $('time').textContent=(n/20).toFixed(2)+' / 30 s';$('seek').value=n
+ let scale=140;for(const k of arms){let f=rec[k][n];scale=Math.min(scale,535/Math.max(2,f[4]-f[1],f[6]-f[1]),165/Math.max(1,Math.abs(f[5]-f[2]),Math.abs(f[7]-f[2])))}
+ for(const k of arms)draw(k,scale)
+}
+function stop(){playing=false;$('play').textContent='▶ เล่น'}
+function seek(x){stop();n=Math.max(0,Math.min(600,Math.round(x)));render()}
+for(const [j,t,name,txt] of cases)$('p'+j).onclick=()=>{rec=data[j];for(let [i] of cases)$('p'+i).className=i==j?'on':'';$('read').textContent=txt+'　·　seed '+rec.seed;seek(t*20)}
+$('seek').oninput=e=>seek(+e.target.value);$('back').onclick=()=>seek(n-20);$('next').onclick=()=>seek(n+20)
+for(let k of arms)$('strip'+k).onclick=e=>seek(600*e.offsetX/e.currentTarget.clientWidth)
+$('play').onclick=()=>{if(playing)return stop();if(n==600)n=0;playing=true;base=n;stamp=performance.now();$('play').textContent='พัก'}
+setInterval(()=>{if(!playing)return;n=Math.min(600,base+Math.floor((performance.now()-stamp)/50));render();if(n===600)stop()},40)
+$('p67').onclick()
+</script></html>

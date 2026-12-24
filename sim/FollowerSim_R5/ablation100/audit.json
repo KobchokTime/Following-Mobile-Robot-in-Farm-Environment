@@ -1,0 +1,493 @@
+{
+  "rounds": 100,
+  "arms": {
+    "A": {
+      "passed": 494,
+      "all5": 95,
+      "scene": {
+        "slalom": 98,
+        "straight": 99,
+        "stop": 99,
+        "bend": 100,
+        "loss": 98
+      },
+      "lost_trials": 5,
+      "lost_s": 17.35,
+      "off_axis_s": 39.4,
+      "median_rmse": 0.10329806311491443,
+      "p95_rmse": 0.16778874271177632,
+      "contacts": 0,
+      "rough_pass": 139
+    },
+    "B": {
+      "passed": 494,
+      "all5": 95,
+      "scene": {
+        "slalom": 98,
+        "straight": 99,
+        "stop": 99,
+        "bend": 100,
+        "loss": 98
+      },
+      "lost_trials": 5,
+      "lost_s": 3.05,
+      "off_axis_s": 39.4,
+      "median_rmse": 0.10329806311491443,
+      "p95_rmse": 0.16778874271177632,
+      "contacts": 0,
+      "rough_pass": 139
+    },
+    "C": {
+      "passed": 490,
+      "all5": 94,
+      "scene": {
+        "slalom": 98,
+        "straight": 98,
+        "stop": 98,
+        "bend": 99,
+        "loss": 97
+      },
+      "lost_trials": 3,
+      "lost_s": 15.6,
+      "off_axis_s": 62.05,
+      "median_rmse": 0.10207306970092202,
+      "p95_rmse": 0.16656399935585114,
+      "contacts": 0,
+      "rough_pass": 135
+    },
+    "D": {
+      "passed": 491,
+      "all5": 95,
+      "scene": {
+        "slalom": 98,
+        "straight": 98,
+        "stop": 98,
+        "bend": 99,
+        "loss": 98
+      },
+      "lost_trials": 3,
+      "lost_s": 1.1,
+      "off_axis_s": 48.1,
+      "median_rmse": 0.10207306970092202,
+      "p95_rmse": 0.16483949679425852,
+      "contacts": 0,
+      "rough_pass": 136
+    }
+  },
+  "raw_files": {
+    "001.json.gz": "64e4f780f9c19ff19ee5fbe41fc53a4d3c523cdfcf8cca8fc48565ab087c1ef3",
+    "002.json.gz": "0a06b77be6a105e2993f4a5d9730c96038e1a6201b54e2e4ff20493286cf0fcd",
+    "003.json.gz": "fe3f6a405acae9518942cac8ff7f29591064c0ccaf8d568aa9745cea6d614d40",
+    "004.json.gz": "d1de1ff8d3f204bd9fbd9825c8accf3f72d277735f55b3c292efb756574f08f8",
+    "005.json.gz": "d8c14b027471864451c58c327ff8bdd4e34738c5aa12f77b4b427dc86daaffa9",
+    "006.json.gz": "3e6ada2641d3468985625aaa912ff92cfe1b90234fedaebac9008be2c3ef1c26",
+    "007.json.gz": "8aaa05de283a9ba414335fbd8dbdbbbb9546b2fe170bfd9b332da21b894d65f4",
+    "008.json.gz": "aa4e5c1dcda3dfa46373641e15b912de13d8487c3e0ca75a895d9c9435209fb0",
+    "009.json.gz": "f2b571f4c4c27c4f48662a7795fe9d38d3dd0c6ac3a129d32ff9eb14fb8f62b4",
+    "010.json.gz": "a33edd9bfd4c1c5dc0d64a62458c03cc2269d3ab4cf438aaac55f97453ebcadc",
+    "011.json.gz": "a2f42d21a260370ab637b304b4de6545a73c77ecffd9104554f12470f48906b9",
+    "012.json.gz": "e56a591cd3849ce169d4abee2b80c6b0b05c947d89462071bdbcc7dbef6be491",
+    "013.json.gz": "09a14151b20b2a5057ce9b622797189b74160152f3ae412295052de0a25ab6eb",
+    "014.json.gz": "60513745d985c3f179065fbdd9fb046a1afb1cb0b7141ebb2a0c5a8327dcdc50",
+    "015.json.gz": "2968aab2ac52f491951053cbe8964f79503dca1b37dd5303d72e2f9efaf6fd0d",
+    "016.json.gz": "039f4c40ccd93689325b8ded9e2db6d28be22c8c9fba6d73094ef1bed92a4bcb",
+    "017.json.gz": "89ae0f3e845b1c2915bab3f5f267ff1b9270a0dd9f7226257f90032ac9e2410c",
+    "018.json.gz": "32db3e786e95c6204ff2a99248a20cd09e4e3c2acad9b2c2f98484514eaad6ba",
+    "019.json.gz": "7c764cbaf7b11365972ef9b5f05f3f83bf583ba0530cc39cb25ff1ecda39c745",
+    "020.json.gz": "6e190aa5a9480f5f345eb81b6cabdc5b43672f552bf422ba130cb80c50cd7be3",
+    "021.json.gz": "6031ef32e8b82eba9b51f9c56189cf7bb785c3ebab0f332f194b2b5b85d9530c",
+    "022.json.gz": "0c4397e4465ebaba9ba219587861a9cff7850b61103e32a6febb1e9471a83723",
+    "023.json.gz": "c8c1a711eedbc0943f1cf6ddf26c4bb4a75ac7fb647a0ff32572b452b640ab9a",
+    "024.json.gz": "2d38d8c9b46a94511d97e613aa53fa7d5f049b758363a181a77b9a1aa815676d",
+    "025.json.gz": "c821621190c39636fd63ef78f63836291597443af6eb53538b7634f151ff1395",
+    "026.json.gz": "ad4bd97538c462d21e793aafc1269d2cfe598d2b80b15f13b34ee17196cbeac8",
+    "027.json.gz": "0f43de7b1543c6ea619b8b45187f55f440816c6d3e7133625a21e1296540203f",
+    "028.json.gz": "01d897795da05913fa970ed8bc6110f20e10c465f3d37b8f116e30bca191e870",
+    "029.json.gz": "765993151b40e2bdbc0753e620c84b6e10543d669684f0f2feae11257a3882b7",
+    "030.json.gz": "3e8db746d209f55630293744579d0b8b44a4795907383d7e0ccd971462eea9a7",
+    "031.json.gz": "0d01cb25ae3a5feacd25b31ed565d91cd5cb38fd81d30dae0b2ebc194ff2e7b0",
+    "032.json.gz": "e138cfb7bdb785bb100205c57eb7dc17d9d2db26d717c7a1ab770f67f6506316",
+    "033.json.gz": "2d55acc430578d958904503bca8c1925d42862ded4329fb1fed6e6cf23da227b",
+    "034.json.gz": "b886946045a0c2b6fe3fd112860d119ecc5520b2ac44f658df6db78b4573462c",
+    "035.json.gz": "c85fd074bac7bff96cbb830638505926ea4f8979c80e34f8130babcbb74e3035",
+    "036.json.gz": "9d4e9bdc81683af2730b3ce3af7d21c4dc4257be2343ddbbb7e644f9c596ec24",
+    "037.json.gz": "d872f06dff34da41fb3967be735048d84302377ade9e83191165aa698ea7e277",
+    "038.json.gz": "8368a5b4153449803834df47f6b43346d7dbedaf8e981bd55a7179f3d896ac08",
+    "039.json.gz": "3fa87606e1242161cac4fe04a4b17d8d279a2f47e1e46c37a116150489afaeba",
+    "040.json.gz": "a10c1137c6030eeae2d1229ee5589050b3ca343e46079a9790d6ee46d5b6f757",
+    "041.json.gz": "acd7e5664635cd717aa428d991cdec79185774967013c75cec3a7edf0ffdec51",
+    "042.json.gz": "cfa7597e859ea6e7bf8baae89876ba94098370c5ebfb5a491d3f46413ec733a8",
+    "043.json.gz": "912ec8ac06d95d5609ff004e939efe251ae8302578a2b4ee67c29d9100bf9211",
+    "044.json.gz": "c4ad8c459a43e4ef77916f9c2645b9808c4fe3a87d1515a0098dbe3bf5d052cb",
+    "045.json.gz": "aab9b9c3453761ee5ce2ad72bb3f67351c8cbe554e64484de3963ba91016c7ba",
+    "046.json.gz": "14097ecdba4f97a22babc2b2ae1894c6c188c376173f7780865f56825ef3b1c5",
+    "047.json.gz": "31c4c3bc2e44d6781b09017ab0a016857748f0767288ecbd26fb0b9deb788355",
+    "048.json.gz": "9a69301be0d27987ac6b0eea9ec484c0d49c19f8dbe163e522a6beff25c705bd",
+    "049.json.gz": "9d2295dd64b1bb59c7f2593346fee7ea65f6105d2c90eb91ef2755828bc784ce",
+    "050.json.gz": "b5b2ca9c0f86984ca86f70aab3138381d6e50e0df9f21d458849b28c0615ad36",
+    "051.json.gz": "9990a74402c3ef405f86fde5b46606f3350dde634a808dcb61b11d933c7f9a2e",
+    "052.json.gz": "0c716b8b821a34db34689af26ac3d3b2bf932f873b12da4bba8a70d724ab0daa",
+    "053.json.gz": "338ba33520ac272d1a7827ade7aef98bd76fde005985876dad5474cd2f9e69d2",
+    "054.json.gz": "6c7ee6696a896ef158da6d8545d90feb3d51e7bb281bacaf02356a7e66b1c84e",
+    "055.json.gz": "46acb27073ebad5461442fd46e3830290d168f623a5f1da0acaf23994a8a9dfb",
+    "056.json.gz": "0299b1f16d807b3c5c98f81b598f7e2c253f9f147921b41eb7008309c3dcc151",
+    "057.json.gz": "dee63ed2069212777dbcc27b9b3eae872fe68635ab96baa9e38a4e16d113aec6",
+    "058.json.gz": "01eb30bdc7078a5b959beb7eeed8d49c4daac6844bef3243ec8a1ddb1cb6a3cd",
+    "059.json.gz": "fbffb85b3b8d8f6063431112caedae067e607c89e3ee75e19e122657f27237a3",
+    "060.json.gz": "de9db1d63f8f4dbdb83c558c76568a4bce3c35fffaa89e184013978156c66400",
+    "061.json.gz": "84c34e9732b400e0276689a48c15932295911adaaf63539600eda2a1abf9dc06",
+    "062.json.gz": "5eead5ae4bed7fa3b21faf4d5db31341957eaa80705f3978199ee1dbea92c206",
+    "063.json.gz": "ebd87295f4d9f1d2694a2ef0bde13f0968a63bb72e154d479ba5c349300f1e6f",
+    "064.json.gz": "a6b6bf549b6643685f98e75bb4f88ab37a2a1143cd30af24311f4644986399fc",
+    "065.json.gz": "a331f052c0bfe9ec979016ef68562b3cd9c95cc560a981079f234286892f5361",
+    "066.json.gz": "dda69003b0e7fcbcbcf7b24abf9b2507c0cdf6dfe36efb775f0ef6d535d8bd3b",
+    "067.json.gz": "decf95ec93d5f69fe96a82c475534e6e594c927b0276bec9a1b485000f373474",
+    "068.json.gz": "3a32d2ce7bd98003577f50c8fb53c5db1a0d41ee0aa5dcbbbe2fb8728cd31cc2",
+    "069.json.gz": "76c9210736fca59546516991cb0564d308e36fe0c822512776fbc6aa8e722f22",
+    "070.json.gz": "27657b64c0f3b3bb724b5ad3018cdda903d5606d65c23b170dd28862945fc282",
+    "071.json.gz": "383e2c694cc17d005c061d3b01c5af529c75b47edb6f0108ee15964884e7c788",
+    "072.json.gz": "835f29489c8d9a865cf239b296b44f2ddf3fe23505afa704c8223ce09e471aca",
+    "073.json.gz": "872a96cf3234b29f9b148a42fdc996cb5e93c9467fa6ecee4522d81f65692747",
+    "074.json.gz": "0f21f1378299021d5ac3385ecc186d36eec3f10d3108160e4be117cc3c879af3",
+    "075.json.gz": "8c43b24c79ccc5a937d4866e7a94cb7b7411525f93c65502473c6a285db5df44",
+    "076.json.gz": "0b0b7ab599cd9b0e69fddb06e97ad1fa9be4a7623e3c62493ed150ddcd6ace7a",
+    "077.json.gz": "c7b3b8e5664058e859acdd3f5cae9030239a42019da66ef9b577be98d0c9126d",
+    "078.json.gz": "6f5910ce446fa1b95b8529e36ceabd87bde2cc50ad648a0eb6dc4a5acf11e5f0",
+    "079.json.gz": "a5dafb0079e0708adb68e228cd9f1d240729b5dde104bf91e399e701f4fd240d",
+    "080.json.gz": "403987803fc78cd1c9fefaf818f66f17632bd039cb219476faac96f4ea75f026",
+    "081.json.gz": "11132e027f37754701c642634f85b47932efa8827019375a6adeeb5d93e1462b",
+    "082.json.gz": "9ca2f7aedf504c13e6fa8d4ae169043537ac8c445f1fbd25deaa9f57630fc040",
+    "083.json.gz": "038cdf4ff8c0d9b89312ad52f0026c8159b83ec4359243e3920f99ec3b4fd07b",
+    "084.json.gz": "1fbd070cb1eb07aedf1816dcb4bc3a3d2ed93c11a02bf07d0872f147e90a1a2e",
+    "085.json.gz": "5704c28688442133a4d7aa26a0c5df35f5e509f260fcc785513f144351fa8b4e",
+    "086.json.gz": "93074fd752b592e3fd12b3b3c9397edff2d0c89c5fca480d47f226d056478a7e",
+    "087.json.gz": "59bae0e3eed4f72a6892c31dd639ccb14b67cf0896aa61cce1df8895b3d72ba1",
+    "088.json.gz": "a098290c94cf897491140491c08c0606862660e8e846a06404f82b4ceea10d7d",
+    "089.json.gz": "d31aca53e67c40daf2f55eed9dcfdefd5336857c8f2d1eb78637a9def8fc7024",
+    "090.json.gz": "3ce3e2195a9d77cd9433933682960fc9e212ffe6efd68e8694c45bc5185c1427",
+    "091.json.gz": "195a6be68f594f7bf9e5e1e9728e56755b0fd92cf600efac1c6d71e7b0809ac7",
+    "092.json.gz": "e4c5efae954b372f7d67480213d2dde910ed7381ea3468829deee382a1666923",
+    "093.json.gz": "4252f621b72d5d04face29d5eabc28e2ada7cc0f3285e014761cfb549b64ae62",
+    "094.json.gz": "108b05d4ee38785db38512faa23aa8905f3cc45898c748a78d95dfed57f8f25f",
+    "095.json.gz": "d0ef8fcd4578a179f87e0172fc3498532663a1b7f20733e6f3abd808a11dd059",
+    "096.json.gz": "a94d511baba758e3ba653d4379564b937dd25056a395cf08ce9f246ed71d0dc2",
+    "097.json.gz": "8d79e749275b1449ea7397aaa9bf546a85dcd87d1b3b65ddbe34f014e6a1f710",
+    "098.json.gz": "02e7c4eed9ba26cde82d1eb8b4a26e031fe3e779b003e952fa2d061557604600",
+    "099.json.gz": "ce52f10417de496c84fa124964fb7a514f9ae7733f3ee03529564f2fad235394",
+    "100.json.gz": "608714797674eb6c48ce28bdf3d90e0e59c2b9fab210fe0507d3eaaf740b6df5"
+  },
+  "counts": {
+    "A_trials": 500,
+    "B_cached": 75428,
+    "B_fresh": 72,
+    "B_trials": 500,
+    "C_cached": 75427,
+    "C_fresh": 73,
+    "C_trials": 500,
+    "D_trials": 500
+  },
+  "branches": [
+    [
+      "C",
+      47,
+      "loss",
+      78,
+      73
+    ],
+    [
+      "B",
+      64,
+      "loss",
+      79,
+      72
+    ]
+  ],
+  "holds": [
+    [
+      "B",
+      29,
+      "slalom",
+      0
+    ],
+    [
+      "B",
+      53,
+      "slalom",
+      0
+    ],
+    [
+      "B",
+      64,
+      "loss",
+      1
+    ],
+    [
+      "B",
+      88,
+      "slalom",
+      0
+    ]
+  ],
+  "paired": {
+    "AB": {
+      "delta_pp": 0.0,
+      "bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "gains": 0,
+      "regressions": 0,
+      "changes": []
+    },
+    "AC": {
+      "delta_pp": -0.8,
+      "bootstrap_95_pp": [
+        -2.0,
+        0.2
+      ],
+      "gains": 3,
+      "regressions": 7,
+      "changes": [
+        [
+          20,
+          "slalom",
+          true
+        ],
+        [
+          34,
+          "stop",
+          false
+        ],
+        [
+          47,
+          "loss",
+          false
+        ],
+        [
+          64,
+          "loss",
+          true
+        ],
+        [
+          71,
+          "slalom",
+          false
+        ],
+        [
+          75,
+          "straight",
+          false
+        ],
+        [
+          75,
+          "stop",
+          true
+        ],
+        [
+          75,
+          "loss",
+          false
+        ],
+        [
+          78,
+          "stop",
+          false
+        ],
+        [
+          98,
+          "bend",
+          false
+        ]
+      ]
+    },
+    "AD": {
+      "delta_pp": -0.6,
+      "bootstrap_95_pp": [
+        -1.6,
+        0.4
+      ],
+      "gains": 3,
+      "regressions": 6,
+      "changes": [
+        [
+          20,
+          "slalom",
+          true
+        ],
+        [
+          34,
+          "stop",
+          false
+        ],
+        [
+          64,
+          "loss",
+          true
+        ],
+        [
+          71,
+          "slalom",
+          false
+        ],
+        [
+          75,
+          "straight",
+          false
+        ],
+        [
+          75,
+          "stop",
+          true
+        ],
+        [
+          75,
+          "loss",
+          false
+        ],
+        [
+          78,
+          "stop",
+          false
+        ],
+        [
+          98,
+          "bend",
+          false
+        ]
+      ]
+    },
+    "BD": {
+      "delta_pp": -0.6,
+      "bootstrap_95_pp": [
+        -1.6,
+        0.4
+      ],
+      "gains": 3,
+      "regressions": 6,
+      "changes": [
+        [
+          20,
+          "slalom",
+          true
+        ],
+        [
+          34,
+          "stop",
+          false
+        ],
+        [
+          64,
+          "loss",
+          true
+        ],
+        [
+          71,
+          "slalom",
+          false
+        ],
+        [
+          75,
+          "straight",
+          false
+        ],
+        [
+          75,
+          "stop",
+          true
+        ],
+        [
+          75,
+          "loss",
+          false
+        ],
+        [
+          78,
+          "stop",
+          false
+        ],
+        [
+          98,
+          "bend",
+          false
+        ]
+      ]
+    },
+    "CD": {
+      "delta_pp": 0.2,
+      "bootstrap_95_pp": [
+        0.0,
+        0.6
+      ],
+      "gains": 1,
+      "regressions": 0,
+      "changes": [
+        [
+          47,
+          "loss",
+          true
+        ]
+      ]
+    },
+    "BC": {
+      "delta_pp": -0.8,
+      "bootstrap_95_pp": [
+        -2.0,
+        0.2
+      ],
+      "gains": 3,
+      "regressions": 7,
+      "changes": [
+        [
+          20,
+          "slalom",
+          true
+        ],
+        [
+          34,
+          "stop",
+          false
+        ],
+        [
+          47,
+          "loss",
+          false
+        ],
+        [
+          64,
+          "loss",
+          true
+        ],
+        [
+          71,
+          "slalom",
+          false
+        ],
+        [
+          75,
+          "straight",
+          false
+        ],
+        [
+          75,
+          "stop",
+          true
+        ],
+        [
+          75,
+          "loss",
+          false
+        ],
+        [
+          78,
+          "stop",
+          false
+        ],
+        [
+          98,
+          "bend",
+          false
+        ]
+      ]
+    }
+  }
+}

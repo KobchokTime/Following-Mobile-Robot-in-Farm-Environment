@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FollowerSim · Monte Carlo 100</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="mc.css">
+<script type="importmap">{"imports":{"three":"./three.js"}}</script></head>
+<body>
+<div id="scene" hidden></div>
+<header><svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M3 11 18 3 33 11 18 19Z" fill="currentColor"/><path d="m3 17 15 8 15-8M3 24l15 8 15-8"/></svg><b>Follower<span>Sim</span></b><em>R5</em> <strong>Monte Carlo</strong><i></i><span id="status">โหลดระบบ</span><button id="pause" disabled>Ⅱ พัก</button><a href="results.csv" download="FollowerSim-MC100.csv">↓ CSV</a></header>
+<main>
+<section class="progress"><div><small>รอบที่เสร็จ</small><b id="runs">0 / 100</b></div><div><small>ทดสอบแล้ว</small><b id="tests">0 / 500</b></div><div><small>ผ่านรายฉาก</small><b id="pass">—</b></div><div><small>ผ่านครบทั้ง 5 ฉาก</small><b id="all">—</b></div><div><small>เวลาที่เหลือโดยประมาณ</small><b id="eta">กำลังวัด</b></div></section>
+<div class="track"><div id="progress"></div></div>
+<div class="strip"><h1 id="now">กำลังเตรียมฉากสวน</h1><i></i><span id="conditions"></span></div>
+<div id="cards"></div>
+<div class="strip legend"><span>ระยะเป้าหมาย 1.20 ± 0.30 m　·　อยู่ในช่วง ≥ 85%　·　RMSE ≤ 0.26 m　·　ไม่ชนคน</span><i></i><span>เส้นฟ้า = ระยะตาม　 แถบเขียว = ช่วงเป้า</span></div>
+<section class="matrix"><div class="strip"><h2>ผลสะสม 100 รอบ</h2><i></i><span class="good">■ ผ่าน</span><span class="bad">■ ไม่ผ่าน</span><span>■ รอผล</span></div><div id="grid"></div>
+<div class="strip"><span id="inspect">เลือกช่องเพื่อดูรายละเอียดรอบที่เสร็จแล้ว</span><i></i><button id="latest">ล่าสุด</button></div></section>
+<footer id="note">เปิดหน้านี้ไว้เพื่อสร้างภาพกล้อง • บันทึกอัตโนมัติเมื่อจบรอบ • โหลดหน้าใหม่เพื่อทำต่อ</footer>
+<details><summary>เงื่อนไขสุ่มและพารามิเตอร์ที่ใช้</summary><p>แต่ละรอบใช้เงื่อนไขเดียวกันทั้งห้าฉาก สุ่มความเร็วคน 0.40–0.70 m/s พื้น 12–40 mm แสง 65–135% ความหน่วง 100–300 ms ทีละ 50 ms และสัญญาณรบกวน LiDAR 5–25 mm ด้วย seed หลัก 20261217</p>
+<p>YOLOv8n OpenVINO CPU · conf จริง 0.25 (โปรไฟล์ระบุ 0.45 แต่ไลบรารีใช้ค่า 0.25 ตอนเรียกโมเดล) · Turn Kp 1.20 · Linear Kp 1.15 · FF 1.40 · เบรก 1.0 m/s² · LiDAR 35° / 0.20 s · ค่าชดเชยหน่วงคงที่ 0.20 s</p>
+<p>กล้องจำลอง 5 Hz และ LiDAR จำลอง 10 Hz เก็บ 601 ตัวอย่างต่อฉาก ฉากกล้องขาดจะงดส่งผล YOLO ช่วง 10–14 s ให้ fusion</p>
+<a href="manifest.json" download>แผนการทดลอง JSON</a> <a href="summary.json" download>ผลตามรอบ JSON</a></details>
+</main><script type="module" src="mc.js"></script></body></html>

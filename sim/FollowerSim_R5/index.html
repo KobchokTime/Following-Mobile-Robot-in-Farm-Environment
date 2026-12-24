@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>FollowerSim · Parallel Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./three.js"}}</script>
+</head><body>
+<header>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M3 11 18 3 33 11 18 19Z" fill="currentColor"/><path d="m3 17 15 8 15-8M3 24l15 8 15-8"/></svg>
+<strong>Follower<span>Sim</span></strong><small>R5</small><div class="sep"></div><b class="subtitle">Parallel Lab</b>
+<div class="grow"></div><span class="online" id="status">กำลังโหลด</span>
+<button id="settings">⚙　ตั้งค่าการทดลอง</button><button id="export" disabled>↓　JSON</button>
+</header>
+<main>
+<nav>
+<div><h1>ทดสอบการเดินตาม</h1><div id="goal"></div></div>
+<div class="grow"></div>
+<select id="speed" aria-label="ความเร็ว"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="1000">Max</option></select>
+<button id="pause" disabled>Ⅱ　พัก</button><button id="stop" disabled title="หยุดชุดทดลอง" aria-label="หยุดชุดทดลอง">■</button>
+<button class="primary" id="start" disabled>▶　เริ่มทดลอง</button>
+</nav>
+<div class="grid">
+<section class="viewport">
+<div id="scene"><canvas id="fallback" hidden></canvas></div>
+<div class="hud"><b id="sceneTitle">01　เดินสลับซ้ายขวา</b><span id="source"></span></div>
+<div class="views"><button data-view="orbit" class="on">3D</button><button data-view="top">Top</button><button data-view="cam">RGB</button><button data-view="shock">โช้ค</button><button id="lidar" class="on">LiDAR</button></div>
+<div id="hint">กำลังเตรียมฉากสวน</div>
+<div class="tele"><div>ระยะตาม <b id="gap">—</b> m</div><div>ความเร็ว <b id="velocity">—</b> m/s</div><div>โช้ค L / R <b id="shock">—</b> mm</div><div id="state">—</div></div>
+<div class="transport"><button id="play" title="เล่นย้อนหลัง" disabled>▶</button><code id="time">00.00</code><input type="range" id="seek" aria-label="เวลาในซิม" value="0" min="0" max="600" disabled><code>30 s</code></div>
+</section>
+<section class="tests">
+<div class="title"><h2>ฉากทดสอบ</h2><span class="grow"></span><code id="count"></code></div>
+<div id="cards"></div>
+<div id="detail" hidden><canvas id="map"></canvas></div>
+<div class="sensor"><span id="detect"></span><span id="fusion"></span></div>
+<div class="foot" id="summary">เลือกฉากเพื่อดูภาพและกราฟ</div>
+</section>
+<section class="plot">
+<div class="title"><h2>ระยะตาม <em>m</em></h2><div class="grow"></div><span class="key">ระยะจริงในซิม</span><span class="key target">ช่วงเป้า</span><code id="rms"></code></div>
+<canvas id="chart"></canvas>
+</section>
+<section class="params">
+<div class="title"><h2>ค่าควบคุม</h2><span class="grow"></span><code id="round"></code></div>
+<div id="params"></div>
+<div id="mode" class="foot"></div>
+</section>
+</div>
+<section class="history">
+<div class="title"><h2>ประวัติการทดลอง</h2><span class="grow"></span><button id="back" hidden>กลับชุดล่าสุด</button><button id="ref" disabled>▶　ดูข้อมูลเดิม R4 · YOLO + LiDAR</button></div>
+<div id="runs"></div>
+</section>
+<footer>MUJOCO　/　400 Hz　 ·　 LiDAR 10 Hz　 ·　 กล้องจำลอง 5 Hz　 ·　 เก็บผลไว้ในแท็บนี้จนกว่าจะโหลดใหม่</footer>
+</main>
+<dialog id="dialog"><form id="form">
+<div class="title"><h2>ตั้งค่าการทดลอง</h2><div class="grow"></div><button type="button" id="close">✕</button></div>
+<fieldset><legend>ฉากที่รันพร้อมกัน</legend><div id="choose"></div></fieldset>
+<label>ข้อมูลภาพ<select id="method"><option value="fast">จูนเร็ว · จุดตรวจจับจำลอง + LiDAR</option><option id="full" value="full">YOLOv8n · ภาพจากซิม + LiDAR (ช้ากว่า)</option></select></label>
+<div class="inputs">
+<label>ระยะเป้าหมาย (m)<input id="g-gap" type="number" min=".5" max="2.2" step=".01" required></label>
+<label>ยอมให้คลาดเคลื่อน ± (m)<input id="g-tol" type="number" min=".05" max=".6" step=".01" required></label>
+<label>เวลาในช่วงเป้าขั้นต่ำ (%)<input id="g-band" type="number" min="1" max="100" required></label>
+<label>RMSE สูงสุด (m)<input id="g-rmse" type="number" min=".05" max="2" step=".01" required></label>
+<label>จำนวนรอบสูงสุด<input id="g-rounds" type="number" min="1" max="12" required></label>
+</div>
+<p>ทุกฉากต้องผ่านในรอบเดียวกัน มีข้อมูล fusion และไม่มีการชนคนในซิม ระบบจะลองปรับค่าควบคุมตามผลรอบก่อนโดยคงเป้าหมายเดิม</p>
+<p>การเริ่มชุดใหม่จะล้างประวัติชุดปัจจุบัน หากต้องการเก็บผลให้ดาวน์โหลด JSON ก่อน</p>
+<button class="primary">▶　เริ่มชุดใหม่</button>
+</form></dialog>
+<script type="module" src="./app.js"></script></body></html>

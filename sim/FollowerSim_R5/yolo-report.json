@@ -1,0 +1,454 @@
+{
+  "baseline": {
+    "slalom": {
+      "rmse": 1.4297570808008837,
+      "coverage": 11.647254575707155,
+      "passed": false,
+      "contact": false,
+      "hits": 94,
+      "fused_frames": 98,
+      "lost_state_s": 8.950000000000001,
+      "min_gap": 0.819671,
+      "max_gap": 4.249243
+    },
+    "straight": {
+      "rmse": 3.472857515431031,
+      "coverage": 3.327787021630616,
+      "passed": false,
+      "contact": false,
+      "hits": 146,
+      "fused_frames": 56,
+      "lost_state_s": 17.6,
+      "min_gap": 0.819671,
+      "max_gap": 7.253276
+    },
+    "stop": {
+      "rmse": 2.069961498896235,
+      "coverage": 22.296173044925126,
+      "passed": false,
+      "contact": false,
+      "hits": 146,
+      "fused_frames": 78,
+      "lost_state_s": 13.4,
+      "min_gap": 0.819671,
+      "max_gap": 5.102309
+    },
+    "bend": {
+      "rmse": 0.28791583826051426,
+      "coverage": 30.282861896838604,
+      "passed": false,
+      "contact": false,
+      "hits": 142,
+      "fused_frames": 132,
+      "lost_state_s": 1.75,
+      "min_gap": 0.819671,
+      "max_gap": 1.610806
+    },
+    "loss": {
+      "rmse": 1.017272193682145,
+      "coverage": 23.12811980033278,
+      "passed": false,
+      "contact": false,
+      "hits": 121,
+      "fused_frames": 109,
+      "lost_state_s": 5.75,
+      "min_gap": 0.819671,
+      "max_gap": 3.634057,
+      "gap_during_dropout": [
+        1.511807,
+        3.329111
+      ],
+      "fusion_frames_during_dropout": 1
+    }
+  },
+  "runs": [
+    {
+      "file": "experiments/6d048b9cd3be/round-1.json.gz",
+      "sha256": "c185a6e3ce88b3f10106c42f080312948e20b575660d724b9cf9f2ffc16d7a8a",
+      "p": {
+        "gap": 1.2,
+        "gain": 1.3,
+        "turn": 2.8,
+        "speed": 0.85,
+        "accel": 1.0,
+        "delay": 0.2,
+        "noise": 0.01,
+        "pace": 0.55,
+        "ff": 1.0,
+        "grip": 0.85,
+        "mass": 16.0,
+        "brake": 1.0,
+        "spring": 3600,
+        "damping": 145,
+        "rough": 26
+      },
+      "sync": {
+        "lidar_edge_deg": 35,
+        "lidar_track_after_s": 0.25
+      },
+      "conf": 0.25,
+      "goals": {
+        "gap": 1.2,
+        "tol": 0.3,
+        "band": 85,
+        "rmse": 0.26,
+        "rounds": 3
+      },
+      "seed": 42,
+      "passed": 0,
+      "scores": {
+        "slalom": {
+          "rmse": 0.8701954633653602,
+          "coverage": 55.74043261231281,
+          "passed": false,
+          "contact": false,
+          "hits": 125.0,
+          "fused_frames": 138.0,
+          "lost_state_s": 3.85,
+          "min_gap": 0.819671,
+          "max_gap": 3.144294
+        },
+        "straight": {
+          "rmse": 6.307419535181278,
+          "coverage": 15.806988352745424,
+          "passed": false,
+          "contact": false,
+          "hits": 145.0,
+          "fused_frames": 29.0,
+          "lost_state_s": 23.85,
+          "min_gap": 0.819671,
+          "max_gap": 11.155818
+        },
+        "stop": {
+          "rmse": 0.5426478195017035,
+          "coverage": 60.89850249584027,
+          "passed": false,
+          "contact": false,
+          "hits": 132.0,
+          "fused_frames": 121.0,
+          "lost_state_s": 6.5,
+          "min_gap": 0.819671,
+          "max_gap": 2.337662
+        },
+        "bend": {
+          "rmse": 5.759365295275763,
+          "coverage": 15.806988352745424,
+          "passed": false,
+          "contact": false,
+          "hits": 115.0,
+          "fused_frames": 29.0,
+          "lost_state_s": 23.85,
+          "min_gap": 0.819671,
+          "max_gap": 10.311124
+        },
+        "loss": {
+          "rmse": 6.307419535181278,
+          "coverage": 15.806988352745424,
+          "passed": false,
+          "contact": false,
+          "hits": 120.0,
+          "fused_frames": 29.0,
+          "lost_state_s": 23.85,
+          "min_gap": 0.819671,
+          "max_gap": 11.155818,
+          "gap_during_dropout": [
+            3.440457,
+            5.629065
+          ],
+          "fusion_frames_during_dropout": 0.0
+        }
+      }
+    },
+    {
+      "file": "experiments/6d048b9cd3be/round-2.json.gz",
+      "sha256": "5ac075bbb91405ca123f5aba1de5bdd11429912d4db1f7ef5a3bb47af1223f32",
+      "p": {
+        "gap": 1.2,
+        "gain": 1.0,
+        "turn": 3.4,
+        "speed": 0.85,
+        "accel": 1.0,
+        "delay": 0.2,
+        "noise": 0.01,
+        "pace": 0.55,
+        "ff": 1.35,
+        "grip": 0.85,
+        "mass": 16.0,
+        "brake": 1.0,
+        "spring": 3600,
+        "damping": 145,
+        "rough": 26
+      },
+      "sync": {
+        "lidar_edge_deg": 35,
+        "lidar_track_after_s": 0.2
+      },
+      "conf": 0.15,
+      "goals": {
+        "gap": 1.2,
+        "tol": 0.3,
+        "band": 85,
+        "rmse": 0.26,
+        "rounds": 3
+      },
+      "seed": 42,
+      "passed": 0,
+      "scores": {
+        "slalom": {
+          "rmse": 4.897411276021917,
+          "coverage": 22.795341098169718,
+          "passed": false,
+          "contact": false,
+          "hits": 126.0,
+          "fused_frames": 43.0,
+          "lost_state_s": 22.05,
+          "min_gap": 0.819671,
+          "max_gap": 9.142799
+        },
+        "straight": {
+          "rmse": 5.269667134332553,
+          "coverage": 20.632279534109816,
+          "passed": false,
+          "contact": false,
+          "hits": 127.0,
+          "fused_frames": 43.0,
+          "lost_state_s": 21.450000000000003,
+          "min_gap": 0.819671,
+          "max_gap": 9.817693
+        },
+        "stop": {
+          "rmse": 0.740175924884225,
+          "coverage": 60.89850249584027,
+          "passed": false,
+          "contact": false,
+          "hits": 146.0,
+          "fused_frames": 124.0,
+          "lost_state_s": 5.2,
+          "min_gap": 0.819671,
+          "max_gap": 3.012819
+        },
+        "bend": {
+          "rmse": 4.927848541327611,
+          "coverage": 20.632279534109816,
+          "passed": false,
+          "contact": false,
+          "hits": 80.0,
+          "fused_frames": 43.0,
+          "lost_state_s": 21.450000000000003,
+          "min_gap": 0.819671,
+          "max_gap": 9.297509
+        },
+        "loss": {
+          "rmse": 5.269667134332553,
+          "coverage": 20.632279534109816,
+          "passed": false,
+          "contact": false,
+          "hits": 110.0,
+          "fused_frames": 43.0,
+          "lost_state_s": 21.450000000000003,
+          "min_gap": 0.819671,
+          "max_gap": 9.817693,
+          "gap_during_dropout": [
+            2.10227,
+            4.265698
+          ],
+          "fusion_frames_during_dropout": 0.0
+        }
+      }
+    },
+    {
+      "file": "experiments/6d048b9cd3be/round-3.json.gz",
+      "sha256": "2167644ed17bb13ac1d1ac8f59802d7e4c15332b06ce51bde003dd97089f83cd",
+      "p": {
+        "gap": 1.2,
+        "gain": 1.15,
+        "turn": 1.2,
+        "speed": 0.85,
+        "accel": 1.0,
+        "delay": 0.2,
+        "noise": 0.01,
+        "pace": 0.55,
+        "ff": 1.4,
+        "grip": 0.85,
+        "mass": 16.0,
+        "brake": 1.0,
+        "spring": 3600,
+        "damping": 145,
+        "rough": 26
+      },
+      "sync": {
+        "lidar_edge_deg": 35,
+        "lidar_track_after_s": 0.2
+      },
+      "conf": 0.45,
+      "goals": {
+        "gap": 1.2,
+        "tol": 0.3,
+        "band": 85,
+        "rmse": 0.26,
+        "rounds": 3
+      },
+      "seed": 42,
+      "passed": 5,
+      "scores": {
+        "slalom": {
+          "rmse": 0.2315939794742417,
+          "coverage": 95.34109816971714,
+          "passed": true,
+          "contact": false,
+          "hits": 132.0,
+          "fused_frames": 163.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.537003
+        },
+        "straight": {
+          "rmse": 0.25447549550469706,
+          "coverage": 91.18136439267887,
+          "passed": true,
+          "contact": false,
+          "hits": 148.0,
+          "fused_frames": 153.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.547479
+        },
+        "stop": {
+          "rmse": 0.22819433855971064,
+          "coverage": 87.52079866888519,
+          "passed": true,
+          "contact": false,
+          "hits": 148.0,
+          "fused_frames": 155.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.548169
+        },
+        "bend": {
+          "rmse": 0.24942359398423664,
+          "coverage": 94.50915141430949,
+          "passed": true,
+          "contact": false,
+          "hits": 125.0,
+          "fused_frames": 167.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.547479
+        },
+        "loss": {
+          "rmse": 0.25408621781105617,
+          "coverage": 93.34442595673877,
+          "passed": true,
+          "contact": false,
+          "hits": 128.0,
+          "fused_frames": 173.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.547479,
+          "gap_during_dropout": [
+            1.480854,
+            1.506195
+          ],
+          "fusion_frames_during_dropout": 39.0
+        }
+      }
+    },
+    {
+      "file": "experiments/08eba9a11c94/round-1.json.gz",
+      "sha256": "6913ef3a4c4baa1eeb4ff52c7f4f723fe53ada490432cd3776bf7523ba788e50",
+      "p": {
+        "gap": 1.2,
+        "gain": 1.15,
+        "turn": 1.2,
+        "speed": 0.85,
+        "accel": 1.0,
+        "delay": 0.2,
+        "noise": 0.01,
+        "pace": 0.55,
+        "ff": 1.4,
+        "grip": 0.85,
+        "mass": 16.0,
+        "brake": 1.0,
+        "spring": 3600,
+        "damping": 145,
+        "rough": 26
+      },
+      "sync": {
+        "lidar_edge_deg": 35,
+        "lidar_track_after_s": 0.2
+      },
+      "conf": 0.45,
+      "goals": {
+        "gap": 1.2,
+        "tol": 0.3,
+        "band": 85,
+        "rmse": 0.26,
+        "rounds": 3
+      },
+      "seed": 42,
+      "passed": 5,
+      "scores": {
+        "slalom": {
+          "rmse": 0.2315939794742417,
+          "coverage": 95.34109816971714,
+          "passed": true,
+          "contact": false,
+          "hits": 132.0,
+          "fused_frames": 163.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.537003
+        },
+        "straight": {
+          "rmse": 0.25447549550469706,
+          "coverage": 91.18136439267887,
+          "passed": true,
+          "contact": false,
+          "hits": 148.0,
+          "fused_frames": 153.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.547479
+        },
+        "stop": {
+          "rmse": 0.22819433855971064,
+          "coverage": 87.52079866888519,
+          "passed": true,
+          "contact": false,
+          "hits": 148.0,
+          "fused_frames": 155.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.548169
+        },
+        "bend": {
+          "rmse": 0.24942359398423664,
+          "coverage": 94.50915141430949,
+          "passed": true,
+          "contact": false,
+          "hits": 125.0,
+          "fused_frames": 167.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.547479
+        },
+        "loss": {
+          "rmse": 0.25408621781105617,
+          "coverage": 93.34442595673877,
+          "passed": true,
+          "contact": false,
+          "hits": 128.0,
+          "fused_frames": 173.0,
+          "lost_state_s": 0.0,
+          "min_gap": 0.819671,
+          "max_gap": 1.547479,
+          "gap_during_dropout": [
+            1.480854,
+            1.506195
+          ],
+          "fusion_frames_during_dropout": 39.0
+        }
+      }
+    }
+  ]
+}
